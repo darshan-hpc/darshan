@@ -610,7 +610,8 @@ class DarshanReport(object):
             3989511027826779520: "heatmap:STDIO",
             3668870418325792824: "heatmap:MPIIO",
             1597927878319380788: "heatmap:DFS",
-            4131494093108637317: "heatmap:DAOS"
+            4131494093108637317: "heatmap:DAOS",
+            1798785992287395262: "heatmap:GDS"
         }
 
         def heatmap_rec_to_module_name(rec, nrecs=None):

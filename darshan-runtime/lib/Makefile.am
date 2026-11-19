@@ -76,6 +76,11 @@ if BUILD_DAOS_MODULE
    AM_CPPFLAGS += -DDARSHAN_DAOS
 endif
 
+if BUILD_GDS_MODULE
+   C_SRCS += darshan-gds.c
+   AM_CPPFLAGS += -DDARSHAN_GDS
+endif
+
 .m4.c:
 	$(M4) $(AM_M4FLAGS) $(M4FLAGS) $< >$@
 
@@ -134,5 +139,7 @@ EXTRA_DIST = $(H_SRCS) \
              darshan-mdhim.c \
 	     darshan-heatmap.c \
 	     darshan-dfs.c \
-	     darshan-daos.c
+	     darshan-daos.c \
+	     darshan-gds.c \
+	     darshan-gds-types.h
 

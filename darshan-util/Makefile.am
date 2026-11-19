@@ -24,6 +24,7 @@ libdarshan_util_la_SOURCES = darshan-null-logutils.c \
                              darshan-mdhim-logutils.c \
 			     darshan-dfs-logutils.c \
 			     darshan-daos-logutils.c \
+			     darshan-gds-logutils.c \
 			     darshan-logutils-accumulator.c
 
 include_HEADERS = darshan-null-logutils.h \
@@ -40,6 +41,7 @@ include_HEADERS = darshan-null-logutils.h \
                   darshan-mdhim-logutils.h \
                   darshan-dfs-logutils.h \
                   darshan-daos-logutils.h \
+                  darshan-gds-logutils.h \
 		  ../include/darshan-bgq-log-format.h \
                   ../include/darshan-dxt-log-format.h \
                   ../include/darshan-heatmap-log-format.h \
@@ -53,7 +55,8 @@ include_HEADERS = darshan-null-logutils.h \
                   ../include/darshan-posix-log-format.h \
                   ../include/darshan-stdio-log-format.h \
                   ../include/darshan-dfs-log-format.h \
-                  ../include/darshan-daos-log-format.h
+                  ../include/darshan-daos-log-format.h \
+                  ../include/darshan-gds-log-format.h
 
 bin_PROGRAMS = darshan-analyzer \
                darshan-convert \
