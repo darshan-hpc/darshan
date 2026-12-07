@@ -221,6 +221,26 @@ Compilation
        enabled.
      * When ``--enable-daos-mod`` is set but not ``--with-daos=DIR``, Darshan
        will search for the DAOS installation location available on the system.
+* ``--enable-gds-mod``: enables compilation and use of Darshan's GDS module,
+  which instruments NVIDIA GPUDirect Storage (the cuFile API)
+  (default=disabled)
+* ``--with-cuda=DIR``:
+  installation directory for CUDA, used to locate ``cufile.h``
+
+  .. note::
+     * When ``--with-cuda=DIR`` is set, building the GDS module is automatically
+       enabled.
+     * The GDS module has no link-time dependency on libcufile or CUDA; wrapped
+       cuFile symbols are resolved at run time (or via ``--wrap`` for static
+       linking). If ``cufile.h`` compiles, configure uses it; otherwise a private
+       copy of the few needed cuFile types is used, and the module still builds.
+       The configure summary reports which was chosen.
+     * GDS records share a record ID with the POSIX record for the same file. In
+       cuFile compatibility mode, libcufile's internal ``pread``/``pwrite`` calls
+       are also counted by the POSIX module, so POSIX time includes work that
+       happens beneath GDS (as with MPI-IO over POSIX).
+     * Applications that ``dlopen`` libcufile (e.g., RAPIDS KvikIO) and call it
+       through ``dlsym`` pointers bypass instrumentation.
 * ``--enable-mdhim-mod``: enables compilation and use of Darshan's MDHIM module
   (default=disabled)
 * ``--enable-ldms-mod``:  enables compilation and use of Darshan’s LDMS runtime

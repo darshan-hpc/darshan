@@ -1004,6 +1004,153 @@ The number of BIN fields present in each record may vary depending on the job's
 execution time and the configurable maximum number of bins chosen at execution
 time.
 
+**GDS (NVIDIA GPUDirect Storage, cuFile API) module (if enabled)**
+
+The GDS module instruments the cuFile API (``cuFileHandleRegister``,
+``cuFileHandleDeregister``, ``cuFileRead``, ``cuFileWrite``,
+``cuFileBatchIOSubmit``, ``cuFileReadAsync`` and ``cuFileWriteAsync``).
+Records use the same record ID as the POSIX record for the same file, so GDS
+and POSIX records can be joined. "Open" and "close" timestamps correspond to
+handle register and deregister. Batch and async operations are counted at
+submission only: byte counts are *requested* sizes and no completion time or
+bytes transferred is tracked. When libcufile runs in compatibility mode its
+internal ``pread``/``pwrite`` calls are also seen by the POSIX module, so POSIX
+counters include the traffic underneath GDS. Applications that ``dlopen``
+libcufile and resolve symbols with ``dlsym`` bypass instrumentation.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30, 70
+   :class: longtable
+   :align: left
+
+   * - counter name
+     - description
+   * - GDS_HANDLE_REGISTERS
+     - count of cuFileHandleRegister calls
+   * - GDS_HANDLE_DEREGISTERS
+     - count of cuFileHandleDeregister calls
+   * - GDS_READS
+     - count of cuFileRead calls
+   * - GDS_WRITES
+     - count of cuFileWrite calls
+   * - GDS_READ_ERRORS
+     - count of cuFileRead calls that returned an error
+   * - GDS_WRITE_ERRORS
+     - count of cuFileWrite calls that returned an error
+   * - GDS_BATCH_READS
+     - count of read operations submitted via cuFileBatchIOSubmit
+   * - GDS_BATCH_WRITES
+     - count of write operations submitted via cuFileBatchIOSubmit
+   * - GDS_ASYNC_READS
+     - count of cuFileReadAsync calls
+   * - GDS_ASYNC_WRITES
+     - count of cuFileWriteAsync calls
+   * - GDS_BYTES_READ
+     - total bytes read by cuFileRead
+   * - GDS_BYTES_WRITTEN
+     - total bytes written by cuFileWrite
+   * - GDS_BATCH_BYTES_READ
+     - total bytes requested by batch read operations
+   * - GDS_BATCH_BYTES_WRITTEN
+     - total bytes requested by batch write operations
+   * - GDS_ASYNC_BYTES_REQ_READ
+     - total bytes requested by async reads (upper bound; completion not tracked)
+   * - GDS_ASYNC_BYTES_REQ_WRITTEN
+     - total bytes requested by async writes (upper bound; completion not tracked)
+   * - GDS_MAX_BYTE_READ
+     - highest offset byte read
+   * - GDS_MAX_BYTE_WRITTEN
+     - highest offset byte written
+   * - GDS_CONSEC_READS
+     - count of consecutive reads
+   * - GDS_CONSEC_WRITES
+     - count of consecutive writes
+   * - GDS_SEQ_READS
+     - count of sequential reads
+   * - GDS_SEQ_WRITES
+     - count of sequential writes
+   * - GDS_RW_SWITCHES
+     - number of times switched between read and write
+   * - GDS_MAX_READ_TIME_SIZE
+     - size of the slowest read
+   * - GDS_MAX_WRITE_TIME_SIZE
+     - size of the slowest write
+   * - GDS_SIZE_READ_0_100
+     - histogram of read access sizes (0-100 bytes, 100-1K, 1K-10K, 10K-100K, 100K-1M, 1M-4M, 4M-10M, 10M-100M, 100M-1G, 1G+); includes sync and batch reads
+   * - GDS_SIZE_WRITE_0_100
+     - histogram of write access sizes, same bins as read; includes sync and batch writes
+   * - GDS_ACCESS1_ACCESS
+     - the four most common access sizes (GDS_ACCESS1_ACCESS through GDS_ACCESS4_ACCESS)
+   * - GDS_ACCESS1_COUNT
+     - count of the four most common access sizes (GDS_ACCESS1_COUNT through GDS_ACCESS4_COUNT)
+   * - GDS_FASTEST_RANK
+     - rank of the process with the smallest I/O time, for shared records (GDS_SLOWEST_RANK is the slowest)
+   * - GDS_FASTEST_RANK_BYTES
+     - bytes moved by the fastest rank, for shared records (GDS_SLOWEST_RANK_BYTES for the slowest)
+   * - GDS_F_OPEN_START_TIMESTAMP
+     - 
+   * - GDS_F_READ_START_TIMESTAMP
+     - 
+   * - GDS_F_WRITE_START_TIMESTAMP
+     - 
+   * - GDS_F_CLOSE_START_TIMESTAMP
+     - 
+   * - GDS_F_OPEN_END_TIMESTAMP
+     - 
+   * - GDS_F_READ_END_TIMESTAMP
+     - 
+   * - GDS_F_WRITE_END_TIMESTAMP
+     - 
+   * - GDS_F_CLOSE_END_TIMESTAMP
+     - 
+   * - GDS_F_READ_TIME
+     - 
+   * - GDS_F_WRITE_TIME
+     - 
+   * - GDS_F_META_TIME
+     - 
+   * - GDS_F_MAX_READ_TIME
+     - 
+   * - GDS_F_MAX_WRITE_TIME
+     - 
+   * - GDS_F_FASTEST_RANK_TIME
+     - 
+   * - GDS_F_SLOWEST_RANK_TIME
+     - 
+   * - GDS_F_NUM_INDICES
+     - end of counters
+   * - GDS_F_OPEN_START_TIMESTAMP
+     - timestamp of first handle register
+   * - GDS_F_READ_START_TIMESTAMP
+     - timestamp of first read
+   * - GDS_F_WRITE_START_TIMESTAMP
+     - timestamp of first write
+   * - GDS_F_CLOSE_START_TIMESTAMP
+     - timestamp of first handle deregister
+   * - GDS_F_OPEN_END_TIMESTAMP
+     - timestamp of last handle register completion
+   * - GDS_F_READ_END_TIMESTAMP
+     - timestamp of last read completion
+   * - GDS_F_WRITE_END_TIMESTAMP
+     - timestamp of last write completion
+   * - GDS_F_CLOSE_END_TIMESTAMP
+     - timestamp of last handle deregister completion
+   * - GDS_F_READ_TIME
+     - cumulative time spent in cuFileRead
+   * - GDS_F_WRITE_TIME
+     - cumulative time spent in cuFileWrite
+   * - GDS_F_META_TIME
+     - cumulative time spent in handle register/deregister
+   * - GDS_F_MAX_READ_TIME
+     - duration of the slowest cuFileRead
+   * - GDS_F_MAX_WRITE_TIME
+     - duration of the slowest cuFileWrite
+   * - GDS_F_FASTEST_RANK_TIME
+     - I/O time of the fastest rank, for shared records
+   * - GDS_F_SLOWEST_RANK_TIME
+     - I/O time of the slowest rank, for shared records
+
 **Table 11. HEATMAP module**
 
 .. list-table::

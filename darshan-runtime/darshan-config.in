@@ -38,6 +38,7 @@ enable_apmpi_coll_sync="@ENABLE_APMPI_COLL_SYNC@"
 enable_hdf5_mod="@ENABLE_HDF5_MOD@"
 enable_pnetcdf_mod="@ENABLE_PNETCDF_MOD@"
 enable_daos_mod="@ENABLE_DAOS_MOD@"
+enable_gds_mod="@ENABLE_GDS_MOD@"
 enable_bgq_mod="@ENABLE_BGQ_MOD@"
 enable_lustre_mod="@ENABLE_LUSTRE_MOD@"
 enable_mdhim_mod="@ENABLE_MDHIM_MOD@"
@@ -85,6 +86,7 @@ all()
         echo "  --hdf5-mod              -> $enable_hdf5_mod"
         echo "  --pnetcdf-mod           -> $enable_pnetcdf_mod"
         echo "  --daos-mod              -> $enable_daos_mod"
+        echo "  --gds-mod               -> $enable_gds_mod"
         echo "  --bgq-mod               -> $enable_bgq_mod"
         echo "  --lustre-mod            -> $enable_lustre_mod"
         echo "  --mdhim-mod             -> $enable_mdhim_mod"
@@ -198,6 +200,7 @@ Available values for OPTION include:
   --hdf5-mod             Whether HDF5 module is enabled
   --pnetcdf-mod          Whether PnetCDF module is enabled
   --daos-mod             Whether DAOS module is enabled
+  --gds-mod              Whether GDS (cuFile API) module is enabled
   --bgq-mod              Whether BG/Q module is enabled
   --lustre-mod           Whether Lustre module is enabled
   --mdhim-mod            Whether mdhim module is enabled
@@ -263,6 +266,7 @@ while test $# -gt 0; do
     --hdf5-mod)            echo "$enable_hdf5_mod" ;;
     --pnetcdf-mod)         echo "$enable_pnetcdf_mod" ;;
     --daos-mod)            echo "$enable_daos_mod" ;;
+    --gds-mod)             echo "$enable_gds_mod" ;;
     --bgq-mod)             echo "$enable_bgq_mod" ;;
     --lustre-mod)          echo "$enable_lustre_mod" ;;
     --mdhim-mod)           echo "$enable_mdhim_mod" ;;

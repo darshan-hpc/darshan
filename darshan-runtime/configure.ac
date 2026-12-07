@@ -575,6 +575,45 @@ if test "x$enable_darshan_runtime" = xyes ; then
                    use --with-daos to provide the DAOS install prefix, if needed.]))
    fi
 
+   # inform about CUDA installs (for cufile.h) not found in default locations
+   AC_ARG_WITH([cuda],
+      [AS_HELP_STRING([--with-cuda@<:@=DIR@:>@],
+                      [Installation directory for CUDA (used to find cufile.h for the GDS module).])]
+   )
+
+   # GDS (NVIDIA GPUDirect Storage, cuFile API) module (disabled by default)
+   AC_ARG_ENABLE([gds-mod],
+      [AS_HELP_STRING([--enable-gds-mod],
+                      [Enables compilation and use of GDS (cuFile API) module])]
+   )
+
+   # When --with-cuda is set, we automatically enable enable_gds_mod
+   if test "x$enable_gds_mod" = x ; then
+      if test "x$with_cuda" != x ; then
+         enable_gds_mod=yes
+      else
+         enable_gds_mod=no
+      fi
+   fi
+
+   gds_types=n/a
+   if test "x$enable_gds_mod" = xyes ; then
+      if test "x$with_cuda" != x -a "x$with_cuda" != xyes -a "x$with_cuda" != xno ; then
+         CPPFLAGS="$CPPFLAGS -I$with_cuda/include"
+      fi
+      # compile test: fails if <cuda.h> (included by cufile.h) is unavailable.
+      # That is not an error; the module falls back to private cuFile types.
+      AC_CHECK_HEADERS([cufile.h], [], [], [[#include <stdbool.h>]])
+      if test "x$ac_cv_header_cufile_h" = xyes ; then
+         gds_types="cufile.h"
+      else
+         gds_types="private"
+      fi
+   elif test "x$enable_gds_mod" != xno ; then
+      AC_MSG_ERROR(m4_normalize([--enable-gds-mod does not take any argument,
+                   use --with-cuda to provide the CUDA install prefix, if needed.]))
+   fi
+
    # BG/Q module
    AC_ARG_ENABLE([bgq-mod],
       [AS_HELP_STRING([--disable-bgq-mod],
@@ -1017,6 +1056,7 @@ AC_SUBST(ENABLE_APMPI_COLL_SYNC, ["$enable_apmpi_coll_sync"])
 AC_SUBST(ENABLE_HDF5_MOD, ["$enable_hdf5_mod"])
 AC_SUBST(ENABLE_PNETCDF_MOD, ["$enable_pnetcdf_mod"])
 AC_SUBST(ENABLE_DAOS_MOD, ["$enable_daos_mod"])
+AC_SUBST(ENABLE_GDS_MOD, ["$enable_gds_mod"])
 AC_SUBST(ENABLE_BGQ_MOD, ["$enable_bgq_mod"])
 AC_SUBST(ENABLE_LUSTRE_MOD, ["$enable_lustre_mod"])
 AC_SUBST(ENABLE_MDHIM_MOD, ["$enable_mdhim_mod"])
@@ -1053,6 +1093,7 @@ AM_CONDITIONAL(BUILD_MDHIM_MODULE,  [test "x$enable_mdhim_mod"   = xyes])
 AM_CONDITIONAL(BUILD_APMPI_MODULE,  [test "x$enable_apmpi_mod"   = xyes])
 AM_CONDITIONAL(BUILD_HEATMAP_MODULE,[test "x$enable_heatmap_mod" = xyes])
 AM_CONDITIONAL(BUILD_DAOS_MODULE,   [test "x$enable_daos_mod"    = xyes])
+AM_CONDITIONAL(BUILD_GDS_MODULE,    [test "x$enable_gds_mod"     = xyes])
 AM_CONDITIONAL(HAVE_LDMS,           [test "x$enable_ldms_mod"    = xyes])
 
 AC_CONFIG_FILES(Makefile \
@@ -1128,6 +1169,8 @@ if test "x$enable_darshan_runtime" = xyes ; then
            HDF5          module support  - $enable_hdf5_mod
            Lustre        module support  - $enable_lustre_mod
            DAOS          module support  - $enable_daos_mod
+           GDS           module support  - $enable_gds_mod
+           GDS module types              - $gds_types
            BG/Q          module support  - $enable_bgq_mod
            MDHIM         module support  - $enable_mdhim_mod
            HEATMAP       module support  - $enable_heatmap_mod

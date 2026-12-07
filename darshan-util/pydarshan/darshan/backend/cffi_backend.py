@@ -72,6 +72,7 @@ _mod_names = [
     "HEATMAP",
     "DFS",
     "DAOS",
+    "GDS",
 ]
 def mod_name_to_idx(mod_name):
     return _mod_names.index(mod_name)
@@ -90,6 +91,7 @@ _structdefs = {
     "POSIX": "struct darshan_posix_file **",
     "DFS": "struct darshan_dfs_file **",
     "DAOS": "struct darshan_daos_object **",
+    "GDS": "struct darshan_gds_file **",
     "STDIO": "struct darshan_stdio_file **",
     "APXC-HEADER": "struct darshan_apxc_header_record **",
     "APXC-PERF": "struct darshan_apxc_perf_record **",
