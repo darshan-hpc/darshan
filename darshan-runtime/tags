@@ -1,0 +1,1023 @@
+!_TAG_FILE_FORMAT	2	/extended format; --format=1 will not append ;" to lines/
+!_TAG_FILE_SORTED	1	/0=unsorted, 1=sorted, 2=foldcase/
+!_TAG_PROGRAM_AUTHOR	Darren Hiebert	/dhiebert@users.sourceforge.net/
+!_TAG_PROGRAM_NAME	Exuberant Ctags	//
+!_TAG_PROGRAM_URL	http://ctags.sourceforge.net	/official site/
+!_TAG_PROGRAM_VERSION	5.9~svn20110310	//
+BGQ_LOCK	lib/darshan-bgq.c	63;"	d	file:
+BGQ_UNLOCK	lib/darshan-bgq.c	64;"	d	file:
+BUILD_BGQ_MODULE	build/Makefile	/^BUILD_BGQ_MODULE = $/;"	m
+BUILD_DXT_MODULE	build/Makefile	/^BUILD_DXT_MODULE = 1$/;"	m
+BUILD_HDF5_MODULE	build-mdhim/Makefile	/^BUILD_HDF5_MODULE = 1$/;"	m
+BUILD_HDF5_MODULE	build/Makefile	/^BUILD_HDF5_MODULE = 1$/;"	m
+BUILD_LUSTRE_MODULE	build/Makefile	/^BUILD_LUSTRE_MODULE = 1$/;"	m
+BUILD_MDHIM_MODULE	build-mdhim/Makefile	/^BUILD_MDHIM_MODULE = 1$/;"	m
+BUILD_MDHIM_MODULE	build/Makefile	/^BUILD_MDHIM_MODULE = $/;"	m
+BUILD_MPIIO_MODULE	build/Makefile	/^BUILD_MPIIO_MODULE = 1$/;"	m
+BUILD_NULL_MODULE	build/Makefile	/^BUILD_NULL_MODULE = 1$/;"	m
+BUILD_PNETCDF_MODULE	build/Makefile	/^BUILD_PNETCDF_MODULE = 1$/;"	m
+BUILD_POSIX_MODULE	build/Makefile	/^BUILD_POSIX_MODULE = 1$/;"	m
+BUILD_STDIO_MODULE	build/Makefile	/^BUILD_STDIO_MODULE = 1$/;"	m
+CC	build-mdhim/Makefile	/^CC = \/home\/robl\/work\/soft\/mpich\/bin\/mpicc$/;"	m
+CC	build/Makefile	/^CC = \/home\/robl\/work\/soft\/mpich\/bin\/mpicc$/;"	m
+CDL_DELETE	utlist.h	456;"	d
+CDL_FOREACH	utlist.h	467;"	d
+CDL_FOREACH_SAFE	utlist.h	470;"	d
+CDL_PREPEND	utlist.h	442;"	d
+CDL_SEARCH	utlist.h	482;"	d
+CDL_SEARCH_SCALAR	utlist.h	475;"	d
+CDL_SORT	utlist.h	214;"	d
+CFLAGS	build-mdhim/Makefile	/^CFLAGS = -DDARSHAN_CONFIG_H=\\"darshan-runtime-config.h\\" -I . -I ..\/ -I $(srcdir) -I$(srcdir)\/..\/ -g -O2 -I\/home\/robl\/work\/soft\/hxhim\/include\/mdhim -D_LARGEFILE64_SOURCE$/;"	m
+CFLAGS	build/Makefile	/^CFLAGS = -DDARSHAN_CONFIG_H=\\"darshan-runtime-config.h\\" -I . -I ..\/ -I $(srcdir) -I$(srcdir)\/..\/ -g -O2  -D_LARGEFILE64_SOURCE$/;"	m
+CFLAGS_SHARED	build-mdhim/Makefile	/^CFLAGS_SHARED = -DDARSHAN_CONFIG_H=\\"darshan-runtime-config.h\\" -I . -I$(srcdir) -I$(srcdir)\/..\/ -g -O2 -I\/home\/robl\/work\/soft\/hxhim\/include\/mdhim -D_LARGEFILE64_SOURCE -shared -fpic -DPIC -DDARSHAN_PRELOAD$/;"	m
+CFLAGS_SHARED	build/Makefile	/^CFLAGS_SHARED = -DDARSHAN_CONFIG_H=\\"darshan-runtime-config.h\\" -I . -I$(srcdir) -I$(srcdir)\/..\/ -g -O2  -D_LARGEFILE64_SOURCE -shared -fpic -DPIC -DDARSHAN_PRELOAD$/;"	m
+DARSHAN_BUCKET_INC	darshan-common.h	47;"	d
+DARSHAN_CHECK_ERR	lib/darshan-core.c	169;"	d	file:
+DARSHAN_CHECK_ERR	lib/darshan-core.c	185;"	d	file:
+DARSHAN_COMMON_VAL_MAX_NCOUNTERS	darshan-common.h	73;"	d
+DARSHAN_COMMON_VAL_MAX_RUNTIME_COUNT	darshan-common.h	71;"	d
+DARSHAN_CORE_LOCK	lib/darshan-core.c	158;"	d	file:
+DARSHAN_CORE_UNLOCK	lib/darshan-core.c	159;"	d	file:
+DARSHAN_DECL	darshan.h	32;"	d
+DARSHAN_DECL	darshan.h	63;"	d
+DARSHAN_DEF_MMAP_LOG_PATH	darshan-core.h	48;"	d
+DARSHAN_DEF_MOD_REC_COUNT	darshan.h	80;"	d
+DARSHAN_DYNAMIC_MOD_OBJS	build-mdhim/Makefile	/^DARSHAN_DYNAMIC_MOD_OBJS = lib\/darshan-posix.po lib\/darshan-mpiio.po lib\/darshan-pnetcdf.po lib\/darshan-stdio.po lib\/darshan-dxt.po$/;"	m
+DARSHAN_DYNAMIC_MOD_OBJS	build/Makefile	/^DARSHAN_DYNAMIC_MOD_OBJS =$/;"	m
+DARSHAN_ENABLE_NONMPI	darshan-core.h	41;"	d
+DARSHAN_EXTERN_DECL	darshan-dynamic.h	12;"	d
+DARSHAN_FORWARD_DECL	darshan.h	29;"	d
+DARSHAN_FORWARD_DECL	darshan.h	60;"	d
+DARSHAN_HDF5_DATASET_DELIM	lib/darshan-hdf5.c	393;"	d	file:
+DARSHAN_HDF5_MAX_NAME_LEN	lib/darshan-hdf5.c	392;"	d	file:
+DARSHAN_IO_READ	darshan-common.h	/^    DARSHAN_IO_READ = 1,$/;"	e	enum:darshan_io_type
+DARSHAN_IO_WRITE	darshan-common.h	/^    DARSHAN_IO_WRITE = 2,$/;"	e	enum:darshan_io_type
+DARSHAN_JOBID_OVERRIDE	darshan-core.h	26;"	d
+DARSHAN_LOG_FORMAT	build-mdhim/Makefile	/^DARSHAN_LOG_FORMAT = $(srcdir)\/..\/darshan-log-format.h$/;"	m
+DARSHAN_LOG_FORMAT	build/Makefile	/^DARSHAN_LOG_FORMAT = $(srcdir)\/..\/darshan-log-format.h$/;"	m
+DARSHAN_LOG_HINTS_OVERRIDE	darshan-core.h	32;"	d
+DARSHAN_LOG_PATH_OVERRIDE	darshan-core.h	29;"	d
+DARSHAN_MAX_MNTS	darshan-core.h	72;"	d
+DARSHAN_MAX_MNT_PATH	darshan-core.h	73;"	d
+DARSHAN_MAX_MNT_TYPE	darshan-core.h	74;"	d
+DARSHAN_MEM_ALIGNMENT_OVERRIDE	darshan-core.h	35;"	d
+DARSHAN_MMAP_LOG_PATH_OVERRIDE	darshan-core.h	45;"	d
+DARSHAN_MOD_MEM_MAX	darshan-core.h	55;"	d
+DARSHAN_MOD_MEM_MAX	darshan-core.h	57;"	d
+DARSHAN_MOD_MEM_OVERRIDE	darshan-core.h	38;"	d
+DARSHAN_NAME_RECORD_BUF_SIZE	darshan-core.h	61;"	d
+DARSHAN_STATIC_MOD_OBJS	build-mdhim/Makefile	/^DARSHAN_STATIC_MOD_OBJS = lib\/darshan-posix.o lib\/darshan-mpiio.o lib\/darshan-pnetcdf.o lib\/darshan-stdio.o lib\/darshan-dxt.o$/;"	m
+DARSHAN_STATIC_MOD_OBJS	build/Makefile	/^DARSHAN_STATIC_MOD_OBJS =$/;"	m
+DARSHAN_TIMER_INC_NO_OVERLAP	darshan-common.h	18;"	d
+DARSHAN_UPDATE_COMMON_VAL_COUNTERS	darshan-common.h	89;"	d
+DARSHAN_USE_BGQ	build-mdhim/Makefile	/^DARSHAN_USE_BGQ = $/;"	m
+DARSHAN_USE_LUSTRE	build-mdhim/Makefile	/^DARSHAN_USE_LUSTRE = 1$/;"	m
+DARSHAN_VERSION	build-mdhim/Makefile	/^DARSHAN_VERSION = 3.1.6$/;"	m
+DARSHAN_VERSION	build/Makefile	/^DARSHAN_VERSION = 3.2.0-pre1$/;"	m
+DARSHAN_WARN	lib/darshan-core.c	161;"	d	file:
+DARSHAN_WRAPPER_MAP	darshan.h	41;"	d
+DARSHAN_WRAPPER_MAP	darshan.h	72;"	d
+DECLTYPE	uthash.h	36;"	d
+DECLTYPE	uthash.h	39;"	d
+DECLTYPE	uthash.h	42;"	d
+DECLTYPE_ASSIGN	uthash.h	46;"	d
+DECLTYPE_ASSIGN	uthash.h	52;"	d
+DESTDIR	build-mdhim/Makefile	/^DESTDIR =$/;"	m
+DISABLE_LDPRELOAD	build-mdhim/Makefile	/^DISABLE_LDPRELOAD = $/;"	m
+DISABLE_LDPRELOAD	build/Makefile	/^DISABLE_LDPRELOAD = $/;"	m
+DISABLE_STATIC_LIB	build/Makefile	/^DISABLE_STATIC_LIB = $/;"	m
+DL_APPEND	utlist.h	396;"	d
+DL_DELETE	utlist.h	410;"	d
+DL_FOREACH	utlist.h	428;"	d
+DL_FOREACH_SAFE	utlist.h	432;"	d
+DL_PREPEND	utlist.h	384;"	d
+DL_SEARCH	utlist.h	437;"	d
+DL_SEARCH_SCALAR	utlist.h	436;"	d
+DL_SORT	utlist.h	156;"	d
+DXT_FILE_TRIGGER	lib/darshan-dxt.c	/^    DXT_FILE_TRIGGER,$/;"	e	enum:dxt_trigger_type	file:
+DXT_IO_TRACE_MEM_MAX	lib/darshan-dxt.c	41;"	d	file:
+DXT_IO_TRACE_MEM_MAX	lib/darshan-dxt.c	43;"	d	file:
+DXT_LOCK	lib/darshan-dxt.c	180;"	d	file:
+DXT_RANK_TRIGGER	lib/darshan-dxt.c	/^    DXT_RANK_TRIGGER,$/;"	e	enum:dxt_trigger_type	file:
+DXT_SMALL_IO_TRIGGER	lib/darshan-dxt.c	/^    DXT_SMALL_IO_TRIGGER,$/;"	e	enum:dxt_trigger_type	file:
+DXT_UNALIGNED_IO_TRIGGER	lib/darshan-dxt.c	/^    DXT_UNALIGNED_IO_TRIGGER$/;"	e	enum:dxt_trigger_type	file:
+DXT_UNLOCK	lib/darshan-dxt.c	181;"	d	file:
+ELMT_FROM_HH	uthash.h	80;"	d
+ENABLE_MMAP_LOGS	build-mdhim/Makefile	/^ENABLE_MMAP_LOGS = $/;"	m
+ENABLE_MMAP_LOGS	build/Makefile	/^ENABLE_MMAP_LOGS = $/;"	m
+H5D_POST_RECORD	lib/darshan-hdf5.c	405;"	d	file:
+H5D_PRE_RECORD	lib/darshan-hdf5.c	395;"	d	file:
+H5D_RECORD_OPEN	lib/darshan-hdf5.c	409;"	d	file:
+H5Dclose	lib/darshan-hdf5.c	/^herr_t DARSHAN_DECL(H5Dclose)(hid_t dataset_id)$/;"	f
+H5Dcreate1	lib/darshan-hdf5.c	/^hid_t DARSHAN_DECL(H5Dcreate1)(hid_t loc_id, const char *name, hid_t type_id, hid_t space_id, hid_t dcpl_id)$/;"	f
+H5Dcreate2	lib/darshan-hdf5.c	/^hid_t DARSHAN_DECL(H5Dcreate2)(hid_t loc_id, const char *name, hid_t dtype_id, hid_t space_id,$/;"	f
+H5Dflush	lib/darshan-hdf5.c	/^herr_t DARSHAN_DECL(H5Dflush)(hid_t dataset_id)$/;"	f
+H5Dopen1	lib/darshan-hdf5.c	/^hid_t DARSHAN_DECL(H5Dopen1)(hid_t loc_id, const char *name)$/;"	f
+H5Dopen2	lib/darshan-hdf5.c	/^hid_t DARSHAN_DECL(H5Dopen2)(hid_t loc_id, const char *name, hid_t dapl_id)$/;"	f
+H5Dread	lib/darshan-hdf5.c	/^herr_t DARSHAN_DECL(H5Dread)(hid_t dataset_id, hid_t mem_type_id, hid_t mem_space_id,$/;"	f
+H5Dwrite	lib/darshan-hdf5.c	/^herr_t DARSHAN_DECL(H5Dwrite)(hid_t dataset_id, hid_t mem_type_id, hid_t mem_space_id,$/;"	f
+H5F_POST_RECORD	lib/darshan-hdf5.c	130;"	d	file:
+H5F_PRE_RECORD	lib/darshan-hdf5.c	120;"	d	file:
+H5F_RECORD_OPEN	lib/darshan-hdf5.c	134;"	d	file:
+H5Fclose	lib/darshan-hdf5.c	/^herr_t DARSHAN_DECL(H5Fclose)(hid_t file_id)$/;"	f
+H5Fcreate	lib/darshan-hdf5.c	/^hid_t DARSHAN_DECL(H5Fcreate)(const char *filename, unsigned flags,$/;"	f
+H5Fflush	lib/darshan-hdf5.c	/^herr_t DARSHAN_DECL(H5Fflush)(hid_t object_id, H5F_scope_t scope)$/;"	f
+H5Fopen	lib/darshan-hdf5.c	/^hid_t DARSHAN_DECL(H5Fopen)(const char *filename, unsigned flags,$/;"	f
+HASHLEN	lib/lookup8.c	289;"	d	file:
+HASHSTATE	lib/lookup8.c	288;"	d	file:
+HASH_ADD	uthash.h	147;"	d
+HASH_ADD_INT	uthash.h	235;"	d
+HASH_ADD_KEYPTR	uthash.h	150;"	d
+HASH_ADD_PTR	uthash.h	239;"	d
+HASH_ADD_STR	uthash.h	231;"	d
+HASH_ADD_TO_BKT	uthash.h	650;"	d
+HASH_BER	uthash.h	326;"	d
+HASH_BIG_ENDIAN	lib/lookup3.c	54;"	d	file:
+HASH_BIG_ENDIAN	lib/lookup3.c	59;"	d	file:
+HASH_BIG_ENDIAN	lib/lookup3.c	62;"	d	file:
+HASH_BKT_CAPACITY_THRESH	uthash.h	77;"	d
+HASH_BLOOM_ADD	uthash.h	115;"	d
+HASH_BLOOM_ADD	uthash.h	124;"	d
+HASH_BLOOM_BITLEN	uthash.h	96;"	d
+HASH_BLOOM_BITSET	uthash.h	112;"	d
+HASH_BLOOM_BITTEST	uthash.h	113;"	d
+HASH_BLOOM_BYTELEN	uthash.h	97;"	d
+HASH_BLOOM_FREE	uthash.h	107;"	d
+HASH_BLOOM_FREE	uthash.h	123;"	d
+HASH_BLOOM_MAKE	uthash.h	122;"	d
+HASH_BLOOM_MAKE	uthash.h	98;"	d
+HASH_BLOOM_SIGNATURE	uthash.h	920;"	d
+HASH_BLOOM_TEST	uthash.h	118;"	d
+HASH_BLOOM_TEST	uthash.h	125;"	d
+HASH_CLEAR	uthash.h	880;"	d
+HASH_CNT	uthash.h	896;"	d
+HASH_COUNT	uthash.h	895;"	d
+HASH_DEL	uthash.h	241;"	d
+HASH_DELETE	uthash.h	192;"	d
+HASH_DEL_IN_BKT	uthash.h	664;"	d
+HASH_EMIT_KEY	uthash.h	308;"	d
+HASH_EMIT_KEY	uthash.h	315;"	d
+HASH_EXPAND_BUCKETS	uthash.h	705;"	d
+HASH_FCN	uthash.h	320;"	d
+HASH_FCN	uthash.h	322;"	d
+HASH_FIND	uthash.h	82;"	d
+HASH_FIND_INT	uthash.h	233;"	d
+HASH_FIND_IN_BKT	uthash.h	636;"	d
+HASH_FIND_PTR	uthash.h	237;"	d
+HASH_FIND_STR	uthash.h	229;"	d
+HASH_FNV	uthash.h	348;"	d
+HASH_FSCK	uthash.h	249;"	d
+HASH_FSCK	uthash.h	301;"	d
+HASH_INITIAL_NUM_BUCKETS	uthash.h	75;"	d
+HASH_INITIAL_NUM_BUCKETS_LOG2	uthash.h	76;"	d
+HASH_ITER	uthash.h	890;"	d
+HASH_JEN	uthash.h	387;"	d
+HASH_JEN_MIX	uthash.h	374;"	d
+HASH_KEYCMP	uthash.h	633;"	d
+HASH_LITTLE_ENDIAN	lib/lookup3.c	53;"	d	file:
+HASH_LITTLE_ENDIAN	lib/lookup3.c	58;"	d	file:
+HASH_LITTLE_ENDIAN	lib/lookup3.c	61;"	d	file:
+HASH_MAKE_TABLE	uthash.h	128;"	d
+HASH_MUR	uthash.h	495;"	d
+HASH_MUR	uthash.h	497;"	d
+HASH_MUR_ALIGNED	uthash.h	535;"	d
+HASH_MUR_UNALIGNED	uthash.h	501;"	d
+HASH_OAT	uthash.h	358;"	d
+HASH_OOPS	uthash.h	248;"	d
+HASH_SAX	uthash.h	338;"	d
+HASH_SELECT	uthash.h	842;"	d
+HASH_SFH	uthash.h	439;"	d
+HASH_SIGNATURE	uthash.h	919;"	d
+HASH_SORT	uthash.h	757;"	d
+HASH_SRT	uthash.h	758;"	d
+HASH_TO_BKT	uthash.h	175;"	d
+HAVE_AIOCB64	build-mdhim/darshan-runtime-config.h	8;"	d
+HAVE_AIOCB64	build/darshan-runtime-config.h	8;"	d
+HAVE_INTTYPES_H	build-mdhim/darshan-runtime-config.h	11;"	d
+HAVE_INTTYPES_H	build/darshan-runtime-config.h	14;"	d
+HAVE_LIBZ	build-mdhim/darshan-runtime-config.h	14;"	d
+HAVE_LIBZ	build/darshan-runtime-config.h	17;"	d
+HAVE_MDHIM_H	build-mdhim/darshan-runtime-config.h	17;"	d
+HAVE_MEMORY_H	build-mdhim/darshan-runtime-config.h	20;"	d
+HAVE_MEMORY_H	build/darshan-runtime-config.h	23;"	d
+HAVE_MNTENT_H	build-mdhim/darshan-runtime-config.h	23;"	d
+HAVE_MNTENT_H	build/darshan-runtime-config.h	26;"	d
+HAVE_MPI	build/darshan-runtime-config.h	29;"	d
+HAVE_MPIIO_CONST	build-mdhim/darshan-runtime-config.h	26;"	d
+HAVE_MPIIO_CONST	build/darshan-runtime-config.h	32;"	d
+HAVE_OFF64_T	build-mdhim/darshan-runtime-config.h	29;"	d
+HAVE_OFF64_T	build/darshan-runtime-config.h	35;"	d
+HAVE_STDINT_H	build-mdhim/darshan-runtime-config.h	32;"	d
+HAVE_STDINT_H	build/darshan-runtime-config.h	38;"	d
+HAVE_STDLIB_H	build-mdhim/darshan-runtime-config.h	35;"	d
+HAVE_STDLIB_H	build/darshan-runtime-config.h	41;"	d
+HAVE_STRINGS_H	build-mdhim/darshan-runtime-config.h	38;"	d
+HAVE_STRINGS_H	build/darshan-runtime-config.h	44;"	d
+HAVE_STRING_H	build-mdhim/darshan-runtime-config.h	41;"	d
+HAVE_STRING_H	build/darshan-runtime-config.h	47;"	d
+HAVE_SYS_MOUNT_H	build-mdhim/darshan-runtime-config.h	44;"	d
+HAVE_SYS_MOUNT_H	build/darshan-runtime-config.h	50;"	d
+HAVE_SYS_STAT_H	build-mdhim/darshan-runtime-config.h	47;"	d
+HAVE_SYS_STAT_H	build/darshan-runtime-config.h	53;"	d
+HAVE_SYS_TYPES_H	build-mdhim/darshan-runtime-config.h	50;"	d
+HAVE_SYS_TYPES_H	build/darshan-runtime-config.h	56;"	d
+HAVE_UNISTD_H	build-mdhim/darshan-runtime-config.h	53;"	d
+HAVE_UNISTD_H	build/darshan-runtime-config.h	59;"	d
+HDF5_LOCK	lib/darshan-hdf5.c	113;"	d	file:
+HDF5_UNLOCK	lib/darshan-hdf5.c	114;"	d	file:
+IO_TRACE_BUF_SIZE	lib/darshan-dxt.c	48;"	d	file:
+LD	build-mdhim/Makefile	/^LD = @LD@$/;"	m
+LD	build/Makefile	/^LD = @LD@$/;"	m
+LDECLTYPE	utlist.h	66;"	d
+LDECLTYPE	utlist.h	69;"	d
+LDECLTYPE	utlist.h	72;"	d
+LDFLAGS	build-mdhim/Makefile	/^LDFLAGS = $/;"	m
+LDFLAGS	build/Makefile	/^LDFLAGS = $/;"	m
+LIBS	build-mdhim/Makefile	/^LIBS = -lz @LIBBZ2@$/;"	m
+LIBS	build/Makefile	/^LIBS = -lz @LIBBZ2@$/;"	m
+LL_APPEND	utlist.h	293;"	d
+LL_APPEND	utlist.h	354;"	d
+LL_APPEND	utlist.h	355;"	d
+LL_APPEND_VS2008	utlist.h	323;"	d
+LL_DELETE	utlist.h	306;"	d
+LL_DELETE	utlist.h	356;"	d
+LL_DELETE	utlist.h	357;"	d
+LL_DELETE_VS2008	utlist.h	335;"	d
+LL_FOREACH	utlist.h	361;"	d
+LL_FOREACH_SAFE	utlist.h	364;"	d
+LL_PREPEND	utlist.h	287;"	d
+LL_SEARCH	utlist.h	374;"	d
+LL_SEARCH_SCALAR	utlist.h	367;"	d
+LL_SORT	utlist.h	100;"	d
+LL_SUPER_MAGIC	lib/darshan-core.c	927;"	d	file:
+LUSTRE_LOCK	lib/darshan-lustre.c	51;"	d	file:
+LUSTRE_UNLOCK	lib/darshan-lustre.c	52;"	d	file:
+MAP_OR_FAIL	darshan.h	48;"	d
+MAP_OR_FAIL	darshan.h	75;"	d
+MAXLEN	lib/lookup8.c	291;"	d	file:
+MAXPAIR	lib/lookup8.c	290;"	d	file:
+MAX_DXT_TRIGGERS	lib/darshan-dxt.c	172;"	d	file:
+MDHIM_LOCK	lib/darshan-mdhim.c	117;"	d	file:
+MDHIM_POST_RECORD	lib/darshan-mdhim.c	137;"	d	file:
+MDHIM_PRE_RECORD	lib/darshan-mdhim.c	125;"	d	file:
+MDHIM_RECORD_GET	lib/darshan-mdhim.c	171;"	d	file:
+MDHIM_RECORD_PUT	lib/darshan-mdhim.c	142;"	d	file:
+MDHIM_UNLOCK	lib/darshan-mdhim.c	118;"	d	file:
+MPIIO_LOCK	lib/darshan-mpiio.c	183;"	d	file:
+MPIIO_POST_RECORD	lib/darshan-mpiio.c	198;"	d	file:
+MPIIO_PRE_RECORD	lib/darshan-mpiio.c	186;"	d	file:
+MPIIO_RECORD_OPEN	lib/darshan-mpiio.c	202;"	d	file:
+MPIIO_RECORD_READ	lib/darshan-mpiio.c	239;"	d	file:
+MPIIO_RECORD_WRITE	lib/darshan-mpiio.c	278;"	d	file:
+MPIIO_UNLOCK	lib/darshan-mpiio.c	184;"	d	file:
+MPI_File_close	lib/darshan-mpiio.c	/^int DARSHAN_DECL(MPI_File_close)(MPI_File *fh)$/;"	f
+MPI_File_iread	lib/darshan-mpiio.c	/^int DARSHAN_DECL(MPI_File_iread)(MPI_File fh, void * buf, int count, MPI_Datatype datatype, __D_MPI_REQUEST * request)$/;"	f
+MPI_File_iread_at	lib/darshan-mpiio.c	/^int DARSHAN_DECL(MPI_File_iread_at)(MPI_File fh, MPI_Offset offset, void * buf,$/;"	f
+MPI_File_iread_shared	lib/darshan-mpiio.c	/^int DARSHAN_DECL(MPI_File_iread_shared)(MPI_File fh, void * buf, int count,$/;"	f
+MPI_File_iwrite	lib/darshan-mpiio.c	/^int DARSHAN_DECL(MPI_File_iwrite)(MPI_File fh, const void * buf, int count,$/;"	f
+MPI_File_iwrite_at	lib/darshan-mpiio.c	/^int DARSHAN_DECL(MPI_File_iwrite_at)(MPI_File fh, MPI_Offset offset, const void * buf,$/;"	f
+MPI_File_iwrite_shared	lib/darshan-mpiio.c	/^int DARSHAN_DECL(MPI_File_iwrite_shared)(MPI_File fh, const void * buf, int count,$/;"	f
+MPI_File_open	lib/darshan-mpiio.c	/^int DARSHAN_DECL(MPI_File_open)(MPI_Comm comm, const char *filename, int amode, MPI_Info info, MPI_File *fh) $/;"	f
+MPI_File_read	lib/darshan-mpiio.c	/^int DARSHAN_DECL(MPI_File_read)(MPI_File fh, void *buf, int count,$/;"	f
+MPI_File_read_all	lib/darshan-mpiio.c	/^int DARSHAN_DECL(MPI_File_read_all)(MPI_File fh, void * buf, int count, MPI_Datatype datatype, MPI_Status *status)$/;"	f
+MPI_File_read_all_begin	lib/darshan-mpiio.c	/^int DARSHAN_DECL(MPI_File_read_all_begin)(MPI_File fh, void * buf, int count, MPI_Datatype datatype)$/;"	f
+MPI_File_read_at	lib/darshan-mpiio.c	/^int DARSHAN_DECL(MPI_File_read_at)(MPI_File fh, MPI_Offset offset, void *buf,$/;"	f
+MPI_File_read_at_all	lib/darshan-mpiio.c	/^int DARSHAN_DECL(MPI_File_read_at_all)(MPI_File fh, MPI_Offset offset, void * buf,$/;"	f
+MPI_File_read_at_all_begin	lib/darshan-mpiio.c	/^int DARSHAN_DECL(MPI_File_read_at_all_begin)(MPI_File fh, MPI_Offset offset, void * buf,$/;"	f
+MPI_File_read_ordered	lib/darshan-mpiio.c	/^int DARSHAN_DECL(MPI_File_read_ordered)(MPI_File fh, void * buf, int count,$/;"	f
+MPI_File_read_ordered_begin	lib/darshan-mpiio.c	/^int DARSHAN_DECL(MPI_File_read_ordered_begin)(MPI_File fh, void * buf, int count, MPI_Datatype datatype)$/;"	f
+MPI_File_read_shared	lib/darshan-mpiio.c	/^int DARSHAN_DECL(MPI_File_read_shared)(MPI_File fh, void * buf, int count, MPI_Datatype datatype, MPI_Status *status)$/;"	f
+MPI_File_set_view	lib/darshan-mpiio.c	/^int DARSHAN_DECL(MPI_File_set_view)(MPI_File fh, MPI_Offset disp, MPI_Datatype etype,$/;"	f
+MPI_File_sync	lib/darshan-mpiio.c	/^int DARSHAN_DECL(MPI_File_sync)(MPI_File fh)$/;"	f
+MPI_File_write	lib/darshan-mpiio.c	/^int DARSHAN_DECL(MPI_File_write)(MPI_File fh, const void *buf, int count,$/;"	f
+MPI_File_write_all	lib/darshan-mpiio.c	/^int DARSHAN_DECL(MPI_File_write_all)(MPI_File fh, const void * buf, int count, MPI_Datatype datatype, MPI_Status *status)$/;"	f
+MPI_File_write_all_begin	lib/darshan-mpiio.c	/^int DARSHAN_DECL(MPI_File_write_all_begin)(MPI_File fh, const void * buf, int count, MPI_Datatype datatype)$/;"	f
+MPI_File_write_at	lib/darshan-mpiio.c	/^int DARSHAN_DECL(MPI_File_write_at)(MPI_File fh, MPI_Offset offset, const void *buf,$/;"	f
+MPI_File_write_at_all	lib/darshan-mpiio.c	/^int DARSHAN_DECL(MPI_File_write_at_all)(MPI_File fh, MPI_Offset offset, const void * buf,$/;"	f
+MPI_File_write_at_all_begin	lib/darshan-mpiio.c	/^int DARSHAN_DECL(MPI_File_write_at_all_begin)(MPI_File fh, MPI_Offset offset, const void * buf,$/;"	f
+MPI_File_write_ordered	lib/darshan-mpiio.c	/^int DARSHAN_DECL(MPI_File_write_ordered)(MPI_File fh, const void * buf, int count,$/;"	f
+MPI_File_write_ordered_begin	lib/darshan-mpiio.c	/^int DARSHAN_DECL(MPI_File_write_ordered_begin)(MPI_File fh, const void * buf, int count, MPI_Datatype datatype)$/;"	f
+MPI_File_write_shared	lib/darshan-mpiio.c	/^int DARSHAN_DECL(MPI_File_write_shared)(MPI_File fh, const void * buf, int count, MPI_Datatype datatype, MPI_Status *status)$/;"	f
+MPI_Finalize	lib/darshan-core-init-finalize.c	/^int DARSHAN_DECL(MPI_Finalize)(void)$/;"	f
+MPI_Init	lib/darshan-core-init-finalize.c	/^int DARSHAN_DECL(MPI_Init)(int *argc, char ***argv)$/;"	f
+MPI_Init_thread	lib/darshan-core-init-finalize.c	/^int DARSHAN_DECL(MPI_Init_thread)(int *argc, char ***argv, int required, int *provided)$/;"	f
+NO_DECLTYPE	uthash.h	38;"	d
+NO_DECLTYPE	utlist.h	68;"	d
+NULL_LOCK	lib/darshan-null.c	106;"	d	file:
+NULL_POST_RECORD	lib/darshan-null.c	127;"	d	file:
+NULL_PRE_RECORD	lib/darshan-null.c	114;"	d	file:
+NULL_RECORD_FOO	lib/darshan-null.c	132;"	d	file:
+NULL_UNLOCK	lib/darshan-null.c	107;"	d	file:
+OUTPUT	doc/Makefile	/^OUTPUT=darshan-runtime.pdf darshan-runtime.html$/;"	m
+PACKAGE_BUGREPORT	build-mdhim/darshan-runtime-config.h	56;"	d
+PACKAGE_BUGREPORT	build/darshan-runtime-config.h	62;"	d
+PACKAGE_NAME	build-mdhim/darshan-runtime-config.h	59;"	d
+PACKAGE_NAME	build/darshan-runtime-config.h	65;"	d
+PACKAGE_STRING	build-mdhim/darshan-runtime-config.h	62;"	d
+PACKAGE_STRING	build/darshan-runtime-config.h	68;"	d
+PACKAGE_TARNAME	build-mdhim/darshan-runtime-config.h	65;"	d
+PACKAGE_TARNAME	build/darshan-runtime-config.h	71;"	d
+PACKAGE_URL	build-mdhim/darshan-runtime-config.h	68;"	d
+PACKAGE_URL	build/darshan-runtime-config.h	74;"	d
+PACKAGE_VERSION	build-mdhim/darshan-runtime-config.h	71;"	d
+PACKAGE_VERSION	build/darshan-runtime-config.h	77;"	d
+PNETCDF_LOCK	lib/darshan-pnetcdf.c	65;"	d	file:
+PNETCDF_POST_RECORD	lib/darshan-pnetcdf.c	78;"	d	file:
+PNETCDF_PRE_RECORD	lib/darshan-pnetcdf.c	68;"	d	file:
+PNETCDF_RECORD_OPEN	lib/darshan-pnetcdf.c	82;"	d	file:
+PNETCDF_UNLOCK	lib/darshan-pnetcdf.c	66;"	d	file:
+POSIX_LOCK	lib/darshan-posix.c	199;"	d	file:
+POSIX_LOOKUP_RECORD_STAT	lib/darshan-posix.c	390;"	d	file:
+POSIX_POST_RECORD	lib/darshan-posix.c	214;"	d	file:
+POSIX_PRE_RECORD	lib/darshan-posix.c	202;"	d	file:
+POSIX_RECORD_OPEN	lib/darshan-posix.c	218;"	d	file:
+POSIX_RECORD_READ	lib/darshan-posix.c	264;"	d	file:
+POSIX_RECORD_REFOPEN	lib/darshan-posix.c	241;"	d	file:
+POSIX_RECORD_STAT	lib/darshan-posix.c	408;"	d	file:
+POSIX_RECORD_WRITE	lib/darshan-posix.c	327;"	d	file:
+POSIX_UNLOCK	lib/darshan-posix.c	200;"	d	file:
+Purpose	build-mdhim/darshan-gen-cc.pl	/^Purpose:$/;"	l
+Purpose	build-mdhim/darshan-gen-cxx.pl	/^Purpose:$/;"	l
+Purpose	build-mdhim/darshan-gen-fortran.pl	/^Purpose:$/;"	l
+Purpose	build/darshan-gen-cc.pl	/^Purpose:$/;"	l
+Purpose	build/darshan-gen-cxx.pl	/^Purpose:$/;"	l
+Purpose	build/darshan-gen-fortran.pl	/^Purpose:$/;"	l
+RECORD_STRING	lib/darshan-mdhim.c	24;"	d	file:
+S	darshan-common.h	/^    double S;$/;"	m	struct:darshan_variance_dt
+SET_DXT_MOD_PARTIAL_FLAG	lib/darshan-dxt.c	59;"	d	file:
+STDC_HEADERS	build-mdhim/darshan-runtime-config.h	77;"	d
+STDC_HEADERS	build/darshan-runtime-config.h	83;"	d
+STDIO_LOCK	lib/darshan-stdio.c	180;"	d	file:
+STDIO_POST_RECORD	lib/darshan-stdio.c	193;"	d	file:
+STDIO_PRE_RECORD	lib/darshan-stdio.c	183;"	d	file:
+STDIO_RECORD_OPEN	lib/darshan-stdio.c	197;"	d	file:
+STDIO_RECORD_READ	lib/darshan-stdio.c	241;"	d	file:
+STDIO_RECORD_REFOPEN	lib/darshan-stdio.c	223;"	d	file:
+STDIO_RECORD_WRITE	lib/darshan-stdio.c	259;"	d	file:
+STDIO_UNLOCK	lib/darshan-stdio.c	181;"	d	file:
+T	darshan-common.h	/^    double T;$/;"	m	struct:darshan_variance_dt
+UTHASH_H	uthash.h	25;"	d
+UTHASH_VERSION	uthash.h	65;"	d
+UTLIST_H	utlist.h	25;"	d
+UTLIST_VERSION	utlist.h	27;"	d
+UT_hash_bucket	uthash.h	/^typedef struct UT_hash_bucket {$/;"	s
+UT_hash_bucket	uthash.h	/^} UT_hash_bucket;$/;"	t	typeref:struct:UT_hash_bucket
+UT_hash_handle	uthash.h	/^typedef struct UT_hash_handle {$/;"	s
+UT_hash_handle	uthash.h	/^} UT_hash_handle;$/;"	t	typeref:struct:UT_hash_handle
+UT_hash_table	uthash.h	/^typedef struct UT_hash_table {$/;"	s
+UT_hash_table	uthash.h	/^} UT_hash_table;$/;"	t	typeref:struct:UT_hash_table
+Usage	build-mdhim/darshan-gen-cc.pl	/^Usage: $PROGRAM_NAME <stock mpicc> --output <modified mpicc>$/;"	l
+Usage	build-mdhim/darshan-gen-cxx.pl	/^Usage: $PROGRAM_NAME <stock mpicxx> --output <modified mpicc>$/;"	l
+Usage	build-mdhim/darshan-gen-fortran.pl	/^Usage: $PROGRAM_NAME <stock mpi fortran script> --output <modified mpi fortran script>$/;"	l
+Usage	build/darshan-gen-cc.pl	/^Usage: $PROGRAM_NAME <stock mpicc> --output <modified mpicc>$/;"	l
+Usage	build/darshan-gen-cxx.pl	/^Usage: $PROGRAM_NAME <stock mpicxx> --output <modified mpicc>$/;"	l
+Usage	build/darshan-gen-fortran.pl	/^Usage: $PROGRAM_NAME <stock mpi fortran script> --output <modified mpi fortran script>$/;"	l
+VPATH	build-mdhim/Makefile	/^VPATH = $(srcdir)$/;"	m
+VPATH	build/Makefile	/^VPATH = $(srcdir)$/;"	m
+WORDS_BIGENDIAN	build-mdhim/darshan-runtime-config.h	83;"	d
+WORDS_BIGENDIAN	build/darshan-runtime-config.h	89;"	d
+_CASTASGN	utlist.h	85;"	d
+_CASTASGN	utlist.h	93;"	d
+_GNU_SOURCE	lib/darshan-bgq.c	8;"	d	file:
+_GNU_SOURCE	lib/darshan-common.c	7;"	d	file:
+_GNU_SOURCE	lib/darshan-core-init-finalize.c	8;"	d	file:
+_GNU_SOURCE	lib/darshan-core.c	8;"	d	file:
+_GNU_SOURCE	lib/darshan-dxt.c	8;"	d	file:
+_GNU_SOURCE	lib/darshan-hdf5.c	8;"	d	file:
+_GNU_SOURCE	lib/darshan-lustre.c	8;"	d	file:
+_GNU_SOURCE	lib/darshan-mdhim.c	8;"	d	file:
+_GNU_SOURCE	lib/darshan-mpiio.c	8;"	d	file:
+_GNU_SOURCE	lib/darshan-null.c	8;"	d	file:
+_GNU_SOURCE	lib/darshan-pnetcdf.c	8;"	d	file:
+_GNU_SOURCE	lib/darshan-posix.c	8;"	d	file:
+_GNU_SOURCE	lib/darshan-stdio.c	62;"	d	file:
+_IO_getc	lib/darshan-stdio.c	/^int DARSHAN_DECL(_IO_getc)(FILE *stream)$/;"	f
+_IO_putc	lib/darshan-stdio.c	/^int DARSHAN_DECL(_IO_putc)(int c, FILE *stream)$/;"	f
+_NEXT	utlist.h	80;"	d
+_NEXT	utlist.h	88;"	d
+_NEXTASGN	utlist.h	81;"	d
+_NEXTASGN	utlist.h	89;"	d
+_POSIX_RECORD_OPEN	lib/darshan-posix.c	246;"	d	file:
+_PREV	utlist.h	82;"	d
+_PREV	utlist.h	90;"	d
+_PREVASGN	utlist.h	83;"	d
+_PREVASGN	utlist.h	91;"	d
+_RS	utlist.h	84;"	d
+_RS	utlist.h	92;"	d
+_STDIO_RECORD_OPEN	lib/darshan-stdio.c	228;"	d	file:
+_SV	utlist.h	79;"	d
+_SV	utlist.h	87;"	d
+_XOPEN_SOURCE	lib/darshan-bgq.c	7;"	d	file:
+_XOPEN_SOURCE	lib/darshan-common.c	6;"	d	file:
+_XOPEN_SOURCE	lib/darshan-core-init-finalize.c	7;"	d	file:
+_XOPEN_SOURCE	lib/darshan-core.c	7;"	d	file:
+_XOPEN_SOURCE	lib/darshan-dxt.c	7;"	d	file:
+_XOPEN_SOURCE	lib/darshan-hdf5.c	7;"	d	file:
+_XOPEN_SOURCE	lib/darshan-lustre.c	7;"	d	file:
+_XOPEN_SOURCE	lib/darshan-mdhim.c	7;"	d	file:
+_XOPEN_SOURCE	lib/darshan-mpiio.c	7;"	d	file:
+_XOPEN_SOURCE	lib/darshan-null.c	7;"	d	file:
+_XOPEN_SOURCE	lib/darshan-pnetcdf.c	7;"	d	file:
+_XOPEN_SOURCE	lib/darshan-posix.c	7;"	d	file:
+_XOPEN_SOURCE	lib/darshan-stdio.c	61;"	d	file:
+__DARSHAN_COMMON_H	darshan-common.h	8;"	d
+__DARSHAN_CORE_H	darshan-core.h	8;"	d
+__DARSHAN_DXT_H	darshan-dxt.h	8;"	d
+__DARSHAN_DYNAMIC_H	darshan-dynamic.h	8;"	d
+__DARSHAN_ENABLE_HDF5110	build-mdhim/darshan-runtime-config.h	95;"	d
+__DARSHAN_ENABLE_HDF5110	build/darshan-runtime-config.h	101;"	d
+__DARSHAN_H	darshan.h	8;"	d
+__DARSHAN_JOBID	build-mdhim/darshan-runtime-config.h	104;"	d
+__DARSHAN_JOBID	build/darshan-runtime-config.h	110;"	d
+__DARSHAN_LOG_HINTS	build-mdhim/darshan-runtime-config.h	110;"	d
+__DARSHAN_LOG_HINTS	build/darshan-runtime-config.h	116;"	d
+__DARSHAN_LOG_PATH	build-mdhim/darshan-runtime-config.h	113;"	d
+__DARSHAN_LOG_PATH	build/darshan-runtime-config.h	119;"	d
+__DARSHAN_MEM_ALIGNMENT	build-mdhim/darshan-runtime-config.h	116;"	d
+__DARSHAN_MEM_ALIGNMENT	build/darshan-runtime-config.h	122;"	d
+__D_MPI_REQUEST	build-mdhim/darshan-runtime-config.h	122;"	d
+__D_MPI_REQUEST	build/darshan-runtime-config.h	128;"	d
+__fxstat	lib/darshan-posix.c	/^int DARSHAN_DECL(__fxstat)(int vers, int fd, struct stat *buf)$/;"	f
+__fxstat64	lib/darshan-posix.c	/^int DARSHAN_DECL(__fxstat64)(int vers, int fd, struct stat64 *buf)$/;"	f
+__isoc99_fscanf	lib/darshan-stdio.c	/^int DARSHAN_DECL(__isoc99_fscanf)(FILE *stream, const char *format, ...)$/;"	f
+__lxstat	lib/darshan-posix.c	/^int DARSHAN_DECL(__lxstat)(int vers, const char *path, struct stat *buf)$/;"	f
+__lxstat64	lib/darshan-posix.c	/^int DARSHAN_DECL(__lxstat64)(int vers, const char *path, struct stat64 *buf)$/;"	f
+__open_2	lib/darshan-posix.c	/^int DARSHAN_DECL(__open_2)(const char *path, int oflag)$/;"	f
+__xstat	lib/darshan-posix.c	/^int DARSHAN_DECL(__xstat)(int vers, const char *path, struct stat *buf)$/;"	f
+__xstat64	lib/darshan-posix.c	/^int DARSHAN_DECL(__xstat64)(int vers, const char *path, struct stat64 *buf)$/;"	f
+ac_fn_c_check_func	configure	/^ac_fn_c_check_func ()$/;"	f
+ac_fn_c_check_header_compile	configure	/^ac_fn_c_check_header_compile ()$/;"	f
+ac_fn_c_check_header_mongrel	configure	/^ac_fn_c_check_header_mongrel ()$/;"	f
+ac_fn_c_check_type	configure	/^ac_fn_c_check_type ()$/;"	f
+ac_fn_c_try_compile	configure	/^ac_fn_c_try_compile ()$/;"	f
+ac_fn_c_try_cpp	configure	/^ac_fn_c_try_cpp ()$/;"	f
+ac_fn_c_try_link	configure	/^ac_fn_c_try_link ()$/;"	f
+ac_fn_c_try_run	configure	/^ac_fn_c_try_run ()$/;"	f
+access_count	lib/darshan-hdf5.c	/^    int access_count;$/;"	m	struct:hdf5_dataset_record_ref	file:
+access_count	lib/darshan-mpiio.c	/^    int access_count;$/;"	m	struct:mpiio_file_record_ref	file:
+access_count	lib/darshan-posix.c	/^    int access_count;$/;"	m	struct:posix_file_record_ref	file:
+access_root	lib/darshan-hdf5.c	/^    void *access_root;$/;"	m	struct:hdf5_dataset_record_ref	file:
+access_root	lib/darshan-mpiio.c	/^    void *access_root;$/;"	m	struct:mpiio_file_record_ref	file:
+access_root	lib/darshan-posix.c	/^    void *access_root;$/;"	m	struct:posix_file_record_ref	file:
+add_entry	lib/darshan-core.c	/^static void add_entry(char* buf, int* space_left, struct mntent* entry)$/;"	f	file:
+aio_list	lib/darshan-posix.c	/^    struct posix_aio_tracker* aio_list;$/;"	m	struct:posix_file_record_ref	typeref:struct:posix_file_record_ref::posix_aio_tracker	file:
+aio_read	lib/darshan-posix.c	/^int DARSHAN_DECL(aio_read)(struct aiocb *aiocbp)$/;"	f
+aio_read64	lib/darshan-posix.c	/^int DARSHAN_DECL(aio_read64)(struct aiocb64 *aiocbp)$/;"	f
+aio_return	lib/darshan-posix.c	/^ssize_t DARSHAN_DECL(aio_return)(struct aiocb *aiocbp)$/;"	f
+aio_return64	lib/darshan-posix.c	/^ssize_t DARSHAN_DECL(aio_return64)(struct aiocb64 *aiocbp)$/;"	f
+aio_write	lib/darshan-posix.c	/^int DARSHAN_DECL(aio_write)(struct aiocb *aiocbp)$/;"	f
+aio_write64	lib/darshan-posix.c	/^int DARSHAN_DECL(aio_write64)(struct aiocb64 *aiocbp)$/;"	f
+aiocb64	lib/darshan-posix.c	39;"	d	file:
+aiocbp	lib/darshan-posix.c	/^    void *aiocbp;$/;"	m	struct:posix_aio_tracker	file:
+as_fn_append	build-mdhim/config.status	/^  as_fn_append ()$/;"	f
+as_fn_append	build/config.status	/^  as_fn_append ()$/;"	f
+as_fn_append	configure	/^  as_fn_append ()$/;"	f
+as_fn_arith	build-mdhim/config.status	/^  as_fn_arith ()$/;"	f
+as_fn_arith	build/config.status	/^  as_fn_arith ()$/;"	f
+as_fn_arith	configure	/^  as_fn_arith ()$/;"	f
+as_fn_error	build-mdhim/config.status	/^as_fn_error ()$/;"	f
+as_fn_error	build/config.status	/^as_fn_error ()$/;"	f
+as_fn_error	configure	/^as_fn_error ()$/;"	f
+as_fn_executable_p	build-mdhim/config.status	/^as_fn_executable_p ()$/;"	f
+as_fn_executable_p	build/config.status	/^as_fn_executable_p ()$/;"	f
+as_fn_executable_p	configure	/^as_fn_executable_p ()$/;"	f
+as_fn_exit	build-mdhim/config.status	/^as_fn_exit ()$/;"	f
+as_fn_exit	build/config.status	/^as_fn_exit ()$/;"	f
+as_fn_exit	configure	/^as_fn_exit ()$/;"	f
+as_fn_failure	configure	/^as_fn_failure () { as_fn_return 1; }$/;"	f
+as_fn_mkdir_p	build-mdhim/config.status	/^as_fn_mkdir_p ()$/;"	f
+as_fn_mkdir_p	build/config.status	/^as_fn_mkdir_p ()$/;"	f
+as_fn_mkdir_p	configure	/^as_fn_mkdir_p ()$/;"	f
+as_fn_ret_failure	configure	/^as_fn_ret_failure () { return 1; }$/;"	f
+as_fn_ret_success	configure	/^as_fn_ret_success () { return 0; }$/;"	f
+as_fn_set_status	build-mdhim/config.status	/^as_fn_set_status ()$/;"	f
+as_fn_set_status	build/config.status	/^as_fn_set_status ()$/;"	f
+as_fn_set_status	configure	/^as_fn_set_status ()$/;"	f
+as_fn_success	configure	/^as_fn_success () { as_fn_return 0; }$/;"	f
+as_fn_unset	build-mdhim/config.status	/^as_fn_unset ()$/;"	f
+as_fn_unset	build/config.status	/^as_fn_unset ()$/;"	f
+as_fn_unset	configure	/^as_fn_unset ()$/;"	f
+bgq_mpi_redux	lib/darshan-bgq.c	/^static void bgq_mpi_redux($/;"	f	file:
+bgq_runtime	lib/darshan-bgq.c	/^static struct bgq_runtime *bgq_runtime = NULL;$/;"	v	typeref:struct:bgq_runtime	file:
+bgq_runtime	lib/darshan-bgq.c	/^struct bgq_runtime$/;"	s	file:
+bgq_runtime_initialize	lib/darshan-bgq.c	/^void bgq_runtime_initialize()$/;"	f
+bgq_runtime_mutex	lib/darshan-bgq.c	/^static pthread_mutex_t bgq_runtime_mutex = PTHREAD_RECURSIVE_MUTEX_INITIALIZER_NP;$/;"	v	file:
+bgq_shutdown	lib/darshan-bgq.c	/^static void bgq_shutdown($/;"	f	file:
+bindir	build-mdhim/Makefile	/^bindir = $(DESTDIR)${exec_prefix}\/bin$/;"	m
+bindir	build/Makefile	/^bindir = ${exec_prefix}\/bin$/;"	m
+block_size	darshan.h	/^    int block_size;$/;"	m	struct:darshan_fs_info
+bloom_bv	uthash.h	/^   uint8_t *bloom_bv;$/;"	m	struct:UT_hash_table
+bloom_nbits	uthash.h	/^   char bloom_nbits;$/;"	m	struct:UT_hash_table
+bloom_sig	uthash.h	/^   uint32_t bloom_sig; \/* used only to test bloom exists in external analysis *\/$/;"	m	struct:UT_hash_table
+buckets	uthash.h	/^   UT_hash_bucket *buckets;$/;"	m	struct:UT_hash_table
+capture	lib/darshan-bgq.c	/^static void capture(struct darshan_bgq_record *rec, darshan_record_id rec_id)$/;"	f	file:
+check_rd_trace_buf	lib/darshan-dxt.c	/^static void check_rd_trace_buf(struct dxt_file_record_ref *rec_ref)$/;"	f	file:
+check_wr_trace_buf	lib/darshan-dxt.c	/^static void check_wr_trace_buf(struct dxt_file_record_ref *rec_ref)$/;"	f	file:
+close	lib/darshan-posix.c	/^int DARSHAN_DECL(close)(int fd)$/;"	f
+cmpr	lib/darshan-bgq.c	/^static int cmpr(const void *p1, const void *p2)$/;"	f	file:
+comp_buf	darshan-core.h	/^    char *comp_buf;$/;"	m	struct:darshan_core_runtime
+count	uthash.h	/^   unsigned count;$/;"	m	struct:UT_hash_bucket
+creat	lib/darshan-posix.c	/^int DARSHAN_DECL(creat)(const char* path, mode_t mode)$/;"	f
+creat64	lib/darshan-posix.c	/^int DARSHAN_DECL(creat64)(const char* path, mode_t mode)$/;"	f
+darshan_add_name_record_ref	lib/darshan-core.c	/^static int darshan_add_name_record_ref(struct darshan_core_runtime *core,$/;"	f	file:
+darshan_add_record_ref	lib/darshan-common.c	/^int darshan_add_record_ref(void **hash_head_p, void *handle, size_t handle_sz,$/;"	f
+darshan_base_record_compare	lib/darshan-common.c	/^static int darshan_base_record_compare(const void* a_p, const void* b_p)$/;"	f	file:
+darshan_clean_file_path	lib/darshan-common.c	/^char* darshan_clean_file_path(const char* path)$/;"	f
+darshan_clear_record_refs	lib/darshan-common.c	/^void darshan_clear_record_refs(void **hash_head_p, int free_flag)$/;"	f
+darshan_common_val_counter	darshan-common.h	/^struct darshan_common_val_counter$/;"	s
+darshan_common_vals_compare	lib/darshan-common.c	/^static int darshan_common_vals_compare(const void *a_p, const void *b_p)$/;"	f	file:
+darshan_core	lib/darshan-core.c	/^static struct darshan_core_runtime *darshan_core = NULL;$/;"	v	typeref:struct:darshan_core_runtime	file:
+darshan_core_cleanup	lib/darshan-core.c	/^static void darshan_core_cleanup(struct darshan_core_runtime* core)$/;"	f	file:
+darshan_core_disabled_instrumentation	lib/darshan-core.c	/^int darshan_core_disabled_instrumentation()$/;"	f
+darshan_core_excluded_path	lib/darshan-core.c	/^int darshan_core_excluded_path(const char *path)$/;"	f
+darshan_core_fprintf	lib/darshan-core.c	/^void darshan_core_fprintf($/;"	f
+darshan_core_gen_record_id	lib/darshan-core.c	/^darshan_record_id darshan_core_gen_record_id($/;"	f
+darshan_core_initialize	lib/darshan-core.c	/^void darshan_core_initialize(int argc, char **argv)$/;"	f
+darshan_core_log_fh	darshan-core.h	/^} darshan_core_log_fh;$/;"	t	typeref:union:__anon1
+darshan_core_lookup_record_name	lib/darshan-core.c	/^char *darshan_core_lookup_record_name(darshan_record_id rec_id)$/;"	f
+darshan_core_mnt_data	darshan-core.h	/^struct darshan_core_mnt_data$/;"	s
+darshan_core_module	darshan-core.h	/^struct darshan_core_module$/;"	s
+darshan_core_mutex	lib/darshan-core.c	/^static pthread_mutex_t darshan_core_mutex = PTHREAD_RECURSIVE_MUTEX_INITIALIZER_NP;$/;"	v	file:
+darshan_core_name_record_ref	darshan-core.h	/^struct darshan_core_name_record_ref$/;"	s
+darshan_core_register_module	lib/darshan-core.c	/^void darshan_core_register_module($/;"	f
+darshan_core_register_record	lib/darshan-core.c	/^void *darshan_core_register_record($/;"	f
+darshan_core_runtime	darshan-core.h	/^struct darshan_core_runtime$/;"	s
+darshan_core_shutdown	lib/darshan-core.c	/^void darshan_core_shutdown()$/;"	f
+darshan_core_unregister_module	lib/darshan-core.c	/^void darshan_core_unregister_module($/;"	f
+darshan_core_wtime	lib/darshan-core.c	/^double darshan_core_wtime()$/;"	f
+darshan_core_wtime_absolute	lib/darshan-core.c	/^static double darshan_core_wtime_absolute(void)$/;"	f	file:
+darshan_deflate_buffer	lib/darshan-core.c	/^static int darshan_deflate_buffer(void **pointers, int *lengths, int count,$/;"	f	file:
+darshan_delete_record_ref	lib/darshan-common.c	/^void *darshan_delete_record_ref(void **hash_head_p, void *handle, size_t handle_sz)$/;"	f
+darshan_fs_info	darshan.h	/^struct darshan_fs_info$/;"	s
+darshan_fs_info_from_path	lib/darshan-core.c	/^static void darshan_fs_info_from_path(const char *path, struct darshan_fs_info *fs_info)$/;"	f	file:
+darshan_get_exe_and_mounts	lib/darshan-core.c	/^static void darshan_get_exe_and_mounts(struct darshan_core_runtime *core,$/;"	f	file:
+darshan_get_logfile_name	lib/darshan-core.c	/^static void darshan_get_logfile_name($/;"	f	file:
+darshan_get_shared_records	lib/darshan-core.c	/^static void darshan_get_shared_records(struct darshan_core_runtime *core,$/;"	f	file:
+darshan_get_user_name	lib/darshan-core.c	/^static void darshan_get_user_name(char *cuser)$/;"	f	file:
+darshan_hash	lib/lookup8.c	/^ub8 darshan_hash( k, length, level)$/;"	f
+darshan_hashlittle	lib/lookup3.c	/^uint32_t darshan_hashlittle( const void *key, size_t length, uint32_t initval)$/;"	f
+darshan_init_mmap_log	lib/darshan-core.c	/^static void *darshan_init_mmap_log(struct darshan_core_runtime* core, int jobid)$/;"	f	file:
+darshan_instrument_fs_data	lib/darshan-core.c	/^void darshan_instrument_fs_data(int fs_type, const char *path, int fd)$/;"	f
+darshan_instrument_lustre_file	lib/darshan-lustre.c	/^void darshan_instrument_lustre_file(const char* filepath, int fd)$/;"	f
+darshan_io_type	darshan-common.h	/^enum darshan_io_type$/;"	g
+darshan_iter_record_refs	lib/darshan-common.c	/^void darshan_iter_record_refs(void *hash_head, void (*iter_action)(void *, void *),$/;"	f
+darshan_log_append	lib/darshan-core.c	/^static int darshan_log_append(darshan_core_log_fh log_fh, struct darshan_core_runtime *core,$/;"	f	file:
+darshan_log_close	lib/darshan-core.c	/^void darshan_log_close(darshan_core_log_fh log_fh)$/;"	f
+darshan_log_finalize	lib/darshan-core.c	/^void darshan_log_finalize(char *logfile_name, double start_log_time)$/;"	f
+darshan_log_open	lib/darshan-core.c	/^static int darshan_log_open(char *logfile_name, struct darshan_core_runtime *core,$/;"	f	file:
+darshan_log_record_hints_and_ver	lib/darshan-core.c	/^static void darshan_log_record_hints_and_ver(struct darshan_core_runtime* core)$/;"	f	file:
+darshan_log_write_header	lib/darshan-core.c	/^static int darshan_log_write_header(darshan_core_log_fh log_fh,$/;"	f	file:
+darshan_log_write_job_record	lib/darshan-core.c	/^static int darshan_log_write_job_record(darshan_core_log_fh log_fh,$/;"	f	file:
+darshan_log_write_name_record_hash	lib/darshan-core.c	/^static int darshan_log_write_name_record_hash(darshan_core_log_fh log_fh,$/;"	f	file:
+darshan_lookup_record_ref	lib/darshan-common.c	/^void *darshan_lookup_record_ref(void *hash_head, void *handle, size_t handle_sz)$/;"	f
+darshan_mem_alignment	lib/darshan-core.c	/^static int darshan_mem_alignment = 1;$/;"	v	file:
+darshan_mem_alignment	lib/darshan-posix.c	/^static int darshan_mem_alignment = 1;$/;"	v	file:
+darshan_mem_alignment	lib/darshan-stdio.c	/^static int darshan_mem_alignment = 1;$/;"	v	file:
+darshan_mod_mem_quota	lib/darshan-core.c	/^static size_t darshan_mod_mem_quota = DARSHAN_MOD_MEM_MAX;$/;"	v	file:
+darshan_module_funcs	darshan.h	/^typedef struct darshan_module_funcs$/;"	s
+darshan_module_funcs	darshan.h	/^} darshan_module_funcs;$/;"	t	typeref:struct:darshan_module_funcs
+darshan_module_redux	darshan.h	/^typedef void (*darshan_module_redux)($/;"	t
+darshan_module_shutdown	darshan.h	/^typedef void (*darshan_module_shutdown)($/;"	t
+darshan_mpiio_shutdown_bench_setup	lib/darshan-mpiio.c	/^void darshan_mpiio_shutdown_bench_setup(int test_case)$/;"	f
+darshan_path_exclusions	lib/darshan-core.c	/^char* darshan_path_exclusions[] = {$/;"	v
+darshan_path_inclusions	lib/darshan-core.c	/^char* darshan_path_inclusions[] = {$/;"	v
+darshan_posix_lookup_record_name	lib/darshan-posix.c	/^char *darshan_posix_lookup_record_name(int fd)$/;"	f
+darshan_posix_rec_id_to_file	lib/darshan-posix.c	/^static struct darshan_posix_file *darshan_posix_rec_id_to_file(darshan_record_id rec_id)$/;"	f	file:
+darshan_posix_shutdown_bench_setup	lib/darshan-posix.c	/^void darshan_posix_shutdown_bench_setup(int test_case)$/;"	f
+darshan_record_ref_tracker	lib/darshan-common.c	/^struct darshan_record_ref_tracker$/;"	s	file:
+darshan_record_sort	lib/darshan-common.c	/^void darshan_record_sort(void *rec_buf, int rec_count, int rec_size)$/;"	f
+darshan_shutdown_bench	lib/darshan-core.c	/^void darshan_shutdown_bench(int argc, char **argv)$/;"	f
+darshan_stdio_lookup_record_name	lib/darshan-stdio.c	/^char *darshan_stdio_lookup_record_name(FILE *stream)$/;"	f
+darshan_track_common_val_counters	lib/darshan-common.c	/^struct darshan_common_val_counter *darshan_track_common_val_counters($/;"	f
+darshan_variance_dt	darshan-common.h	/^struct darshan_variance_dt$/;"	s
+darshan_variance_reduce	lib/darshan-common.c	/^void darshan_variance_reduce(void *invec, void *inoutvec, int *len,$/;"	f
+datarootdir	build-mdhim/Makefile	/^datarootdir = $(DESTDIR)${prefix}\/share$/;"	m
+datarootdir	build/Makefile	/^datarootdir = ${prefix}\/share$/;"	m
+dataset_rec	lib/darshan-hdf5.c	/^    struct darshan_hdf5_dataset* dataset_rec;$/;"	m	struct:hdf5_dataset_record_ref	typeref:struct:hdf5_dataset_record_ref::darshan_hdf5_dataset	file:
+driver1	lib/lookup8.c	/^void driver1()$/;"	f
+driver2	lib/lookup8.c	/^void driver2()$/;"	f
+driver3	lib/lookup8.c	/^void driver3()$/;"	f
+driver4	lib/lookup8.c	/^ void driver4()$/;"	f
+dup	lib/darshan-posix.c	/^int DARSHAN_DECL(dup)(int oldfd)$/;"	f
+dup2	lib/darshan-posix.c	/^int DARSHAN_DECL(dup2)(int oldfd, int newfd)$/;"	f
+dup3	lib/darshan-posix.c	/^int DARSHAN_DECL(dup3)(int oldfd, int newfd, int flags)$/;"	f
+dxt_file_record_ref	lib/darshan-dxt.c	/^struct dxt_file_record_ref$/;"	s	file:
+dxt_free_record_data	lib/darshan-dxt.c	/^static void dxt_free_record_data(void *rec_ref_p, void *user_ptr)$/;"	f	file:
+dxt_load_trigger_conf	lib/darshan-dxt.c	/^void dxt_load_trigger_conf($/;"	f
+dxt_mem_remaining	lib/darshan-dxt.c	/^static size_t dxt_mem_remaining = 0;$/;"	v	file:
+dxt_mpiio_cleanup_runtime	lib/darshan-dxt.c	/^static void dxt_mpiio_cleanup_runtime()$/;"	f	file:
+dxt_mpiio_read	lib/darshan-dxt.c	/^void dxt_mpiio_read(darshan_record_id rec_id, int64_t offset,$/;"	f
+dxt_mpiio_runtime	lib/darshan-dxt.c	/^static struct dxt_mpiio_runtime *dxt_mpiio_runtime = NULL;$/;"	v	typeref:struct:dxt_mpiio_runtime	file:
+dxt_mpiio_runtime	lib/darshan-dxt.c	/^struct dxt_mpiio_runtime$/;"	s	file:
+dxt_mpiio_runtime_initialize	lib/darshan-dxt.c	/^void dxt_mpiio_runtime_initialize()$/;"	f
+dxt_mpiio_shutdown	lib/darshan-dxt.c	/^static void dxt_mpiio_shutdown($/;"	f	file:
+dxt_mpiio_track_new_file_record	lib/darshan-dxt.c	/^static struct dxt_file_record_ref *dxt_mpiio_track_new_file_record($/;"	f	file:
+dxt_mpiio_write	lib/darshan-dxt.c	/^void dxt_mpiio_write(darshan_record_id rec_id, int64_t offset,$/;"	f
+dxt_my_rank	lib/darshan-dxt.c	/^static int dxt_my_rank = -1;$/;"	v	file:
+dxt_posix_cleanup_runtime	lib/darshan-dxt.c	/^static void dxt_posix_cleanup_runtime()$/;"	f	file:
+dxt_posix_filter_dynamic_traces	lib/darshan-dxt.c	/^void dxt_posix_filter_dynamic_traces($/;"	f
+dxt_posix_filter_dynamic_traces_iterator	lib/darshan-dxt.c	/^static void dxt_posix_filter_dynamic_traces_iterator(void *rec_ref_p, void *user_ptr)$/;"	f	file:
+dxt_posix_read	lib/darshan-dxt.c	/^void dxt_posix_read(darshan_record_id rec_id, int64_t offset,$/;"	f
+dxt_posix_runtime	lib/darshan-dxt.c	/^static struct dxt_posix_runtime *dxt_posix_runtime = NULL;$/;"	v	typeref:struct:dxt_posix_runtime	file:
+dxt_posix_runtime	lib/darshan-dxt.c	/^struct dxt_posix_runtime$/;"	s	file:
+dxt_posix_runtime_initialize	lib/darshan-dxt.c	/^void dxt_posix_runtime_initialize()$/;"	f
+dxt_posix_shutdown	lib/darshan-dxt.c	/^static void dxt_posix_shutdown($/;"	f	file:
+dxt_posix_track_new_file_record	lib/darshan-dxt.c	/^static struct dxt_file_record_ref *dxt_posix_track_new_file_record($/;"	f	file:
+dxt_posix_write	lib/darshan-dxt.c	/^void dxt_posix_write(darshan_record_id rec_id, int64_t offset,$/;"	f
+dxt_runtime_mutex	lib/darshan-dxt.c	/^static pthread_mutex_t dxt_runtime_mutex =$/;"	v	file:
+dxt_serialize_mpiio_records	lib/darshan-dxt.c	/^static void dxt_serialize_mpiio_records(void *rec_ref_p, void *user_ptr)$/;"	f	file:
+dxt_serialize_posix_records	lib/darshan-dxt.c	/^static void dxt_serialize_posix_records(void *rec_ref_p, void *user_ptr)$/;"	f	file:
+dxt_should_trace_file	lib/darshan-dxt.c	/^static int dxt_should_trace_file(darshan_record_id rec_id)$/;"	f	file:
+dxt_should_trace_rank	lib/darshan-dxt.c	/^static int dxt_should_trace_rank(int my_rank)$/;"	f	file:
+dxt_total_mem	lib/darshan-dxt.c	/^static size_t dxt_total_mem = DXT_IO_TRACE_MEM_MAX;$/;"	v	file:
+dxt_trace_all	lib/darshan-dxt.c	/^static int dxt_trace_all = 0;$/;"	v	file:
+dxt_trigger_info	lib/darshan-dxt.c	/^struct dxt_trigger_info$/;"	s	file:
+dxt_trigger_type	lib/darshan-dxt.c	/^enum dxt_trigger_type$/;"	g	file:
+dxt_triggers	lib/darshan-dxt.c	/^static struct dxt_trigger_info dxt_triggers[MAX_DXT_TRIGGERS];$/;"	v	typeref:struct:dxt_trigger_info	file:
+dxt_use_dynamic_triggers	lib/darshan-dxt.c	/^static int dxt_use_dynamic_triggers = 0;$/;"	v	file:
+dxt_use_file_triggers	lib/darshan-dxt.c	/^static int dxt_use_file_triggers = 0;$/;"	v	file:
+dxt_use_rank_triggers	lib/darshan-dxt.c	/^static int dxt_use_rank_triggers = 0;$/;"	v	file:
+exec_prefix	build-mdhim/Makefile	/^exec_prefix = ${prefix}$/;"	m
+exec_prefix	build/Makefile	/^exec_prefix = ${prefix}$/;"	m
+expand_mult	uthash.h	/^   unsigned expand_mult;$/;"	m	struct:UT_hash_bucket
+fclose	lib/darshan-stdio.c	/^int DARSHAN_DECL(fclose)(FILE *fp)$/;"	f
+fd_hash	lib/darshan-posix.c	/^    void *fd_hash;$/;"	m	struct:posix_runtime	file:
+fdatasync	lib/darshan-posix.c	/^int DARSHAN_DECL(fdatasync)(int fd)$/;"	f
+fdopen	lib/darshan-stdio.c	/^FILE* DARSHAN_DECL(fdopen)(int fd, const char *mode)$/;"	f
+fflush	lib/darshan-stdio.c	/^int DARSHAN_DECL(fflush)(FILE *fp)$/;"	f
+fgetc	lib/darshan-stdio.c	/^int DARSHAN_DECL(fgetc)(FILE *stream)$/;"	f
+fgets	lib/darshan-stdio.c	/^char* DARSHAN_DECL(fgets)(char *s, int size, FILE *stream)$/;"	f
+fh_hash	lib/darshan-mpiio.c	/^    void *fh_hash;$/;"	m	struct:mpiio_runtime	file:
+file	lib/darshan-dxt.c	/^        } file;$/;"	m	union:dxt_trigger_info::__anon2	typeref:struct:dxt_trigger_info::__anon2::__anon3	file:
+file_rec	lib/darshan-dxt.c	/^    struct dxt_file_record *file_rec;$/;"	m	struct:dxt_file_record_ref	typeref:struct:dxt_file_record_ref::dxt_file_record	file:
+file_rec	lib/darshan-hdf5.c	/^    struct darshan_hdf5_file* file_rec;$/;"	m	struct:hdf5_file_record_ref	typeref:struct:hdf5_file_record_ref::darshan_hdf5_file	file:
+file_rec	lib/darshan-mpiio.c	/^    struct darshan_mpiio_file *file_rec;$/;"	m	struct:mpiio_file_record_ref	typeref:struct:mpiio_file_record_ref::darshan_mpiio_file	file:
+file_rec	lib/darshan-pnetcdf.c	/^    struct darshan_pnetcdf_file* file_rec;$/;"	m	struct:pnetcdf_file_record_ref	typeref:struct:pnetcdf_file_record_ref::darshan_pnetcdf_file	file:
+file_rec	lib/darshan-posix.c	/^    struct darshan_posix_file *file_rec;$/;"	m	struct:posix_file_record_ref	typeref:struct:posix_file_record_ref::darshan_posix_file	file:
+file_rec	lib/darshan-stdio.c	/^    struct darshan_stdio_file* file_rec;$/;"	m	struct:stdio_file_record_ref	typeref:struct:stdio_file_record_ref::darshan_stdio_file	file:
+file_rec_count	lib/darshan-dxt.c	/^    int file_rec_count;$/;"	m	struct:dxt_mpiio_runtime	file:
+file_rec_count	lib/darshan-dxt.c	/^    int file_rec_count;$/;"	m	struct:dxt_posix_runtime	file:
+file_rec_count	lib/darshan-mpiio.c	/^    int file_rec_count;$/;"	m	struct:mpiio_runtime	file:
+file_rec_count	lib/darshan-pnetcdf.c	/^    int file_rec_count;$/;"	m	struct:pnetcdf_runtime	file:
+file_rec_count	lib/darshan-posix.c	/^    int file_rec_count;$/;"	m	struct:posix_runtime	file:
+file_rec_count	lib/darshan-stdio.c	/^    int file_rec_count;$/;"	m	struct:stdio_runtime	file:
+fileno	lib/darshan-posix.c	/^int DARSHAN_DECL(fileno)(FILE *stream)$/;"	f
+final	lib/lookup3.c	148;"	d	file:
+foo	lib/darshan-null.c	/^int DARSHAN_DECL(foo)(const char* name, int arg1)$/;"	f
+fopen	lib/darshan-stdio.c	/^FILE* DARSHAN_DECL(fopen)(const char *path, const char *mode)$/;"	f
+fopen64	lib/darshan-stdio.c	/^FILE* DARSHAN_DECL(fopen64)(const char *path, const char *mode)$/;"	f
+fprintf	lib/darshan-stdio.c	/^int DARSHAN_DECL(fprintf)(FILE *stream, const char *format, ...)$/;"	f
+fputc	lib/darshan-stdio.c	/^int DARSHAN_DECL(fputc)(int c, FILE *stream)$/;"	f
+fputs	lib/darshan-stdio.c	/^int DARSHAN_DECL(fputs)(const char *s, FILE *stream)$/;"	f
+fread	lib/darshan-stdio.c	/^size_t DARSHAN_DECL(fread)(void *ptr, size_t size, size_t nmemb, FILE *stream)$/;"	f
+freopen	lib/darshan-stdio.c	/^FILE* DARSHAN_DECL(freopen)(const char *path, const char *mode, FILE *stream)$/;"	f
+freopen64	lib/darshan-stdio.c	/^FILE* DARSHAN_DECL(freopen64)(const char *path, const char *mode, FILE *stream)$/;"	f
+freq	darshan-common.h	/^    int freq;$/;"	m	struct:darshan_common_val_counter
+fs_info	darshan-core.h	/^    struct darshan_fs_info fs_info;$/;"	m	struct:darshan_core_mnt_data	typeref:struct:darshan_core_mnt_data::darshan_fs_info
+fs_type	darshan.h	/^    int fs_type;$/;"	m	struct:darshan_fs_info
+fs_type	lib/darshan-posix.c	/^    int fs_type; \/* same as darshan_fs_info->fs_type *\/$/;"	m	struct:posix_file_record_ref	file:
+fs_type	lib/darshan-stdio.c	/^    int fs_type;$/;"	m	struct:stdio_file_record_ref	file:
+fscanf	lib/darshan-stdio.c	/^int DARSHAN_DECL(fscanf)(FILE *stream, const char *format, ...)$/;"	f
+fseek	lib/darshan-stdio.c	/^int DARSHAN_DECL(fseek)(FILE *stream, long offset, int whence)$/;"	f
+fseeko	lib/darshan-stdio.c	/^int DARSHAN_DECL(fseeko)(FILE *stream, off_t offset, int whence)$/;"	f
+fseeko64	lib/darshan-stdio.c	/^int DARSHAN_DECL(fseeko64)(FILE *stream, off64_t offset, int whence)$/;"	f
+fsetpos	lib/darshan-stdio.c	/^int DARSHAN_DECL(fsetpos)(FILE *stream, const fpos_t *pos)$/;"	f
+fsetpos64	lib/darshan-stdio.c	/^int DARSHAN_DECL(fsetpos64)(FILE *stream, const fpos64_t *pos)$/;"	f
+fsync	lib/darshan-posix.c	/^int DARSHAN_DECL(fsync)(int fd)$/;"	f
+fwrite	lib/darshan-stdio.c	/^size_t DARSHAN_DECL(fwrite)(const void *ptr, size_t size, size_t nmemb, FILE *stream)$/;"	f
+get16bits	uthash.h	429;"	d
+get16bits	uthash.h	432;"	d
+get16bits	uthash.h	436;"	d
+getw	lib/darshan-stdio.c	/^int DARSHAN_DECL(getw)(FILE *stream)$/;"	f
+global_mod_flags	darshan-core.h	/^    uint64_t global_mod_flags;$/;"	m	struct:darshan_core_name_record_ref
+hash2	lib/lookup8.c	/^ub8 hash2( k, length, level)$/;"	f
+hash3	lib/lookup8.c	/^ub8 hash3( k, length, level)$/;"	f
+hashbig	lib/lookup3.c	/^uint32_t hashbig( const void *key, size_t length, uint32_t initval)$/;"	f
+hashlittle2	lib/lookup3.c	/^void hashlittle2( $/;"	f
+hashmask	lib/lookup3.c	66;"	d	file:
+hashmask	lib/lookup8.c	18;"	d	file:
+hashsize	lib/lookup3.c	65;"	d	file:
+hashsize	lib/lookup8.c	17;"	d	file:
+hashv	uthash.h	/^   unsigned hashv;                   \/* result of hash-fcn(key)        *\/$/;"	m	struct:UT_hash_handle
+hashword	lib/lookup3.c	/^uint32_t hashword($/;"	f
+hashword2	lib/lookup3.c	/^void hashword2 ($/;"	f
+hdf5_cleanup_dataset_runtime	lib/darshan-hdf5.c	/^static void hdf5_cleanup_dataset_runtime()$/;"	f	file:
+hdf5_cleanup_file_runtime	lib/darshan-hdf5.c	/^static void hdf5_cleanup_file_runtime()$/;"	f	file:
+hdf5_dataset_mpi_redux	lib/darshan-hdf5.c	/^static void hdf5_dataset_mpi_redux($/;"	f	file:
+hdf5_dataset_record_reduction_op	lib/darshan-hdf5.c	/^static void hdf5_dataset_record_reduction_op(void* inrec_v, void* inoutrec_v,$/;"	f	file:
+hdf5_dataset_record_ref	lib/darshan-hdf5.c	/^struct hdf5_dataset_record_ref$/;"	s	file:
+hdf5_dataset_runtime	lib/darshan-hdf5.c	/^static struct hdf5_runtime *hdf5_dataset_runtime = NULL;$/;"	v	typeref:struct:hdf5_runtime	file:
+hdf5_dataset_runtime_initialize	lib/darshan-hdf5.c	/^static void hdf5_dataset_runtime_initialize()$/;"	f	file:
+hdf5_dataset_shutdown	lib/darshan-hdf5.c	/^static void hdf5_dataset_shutdown($/;"	f	file:
+hdf5_file_mpi_redux	lib/darshan-hdf5.c	/^static void hdf5_file_mpi_redux($/;"	f	file:
+hdf5_file_record_reduction_op	lib/darshan-hdf5.c	/^static void hdf5_file_record_reduction_op(void* inrec_v, void* inoutrec_v,$/;"	f	file:
+hdf5_file_record_ref	lib/darshan-hdf5.c	/^struct hdf5_file_record_ref$/;"	s	file:
+hdf5_file_runtime	lib/darshan-hdf5.c	/^static struct hdf5_runtime *hdf5_file_runtime = NULL;$/;"	v	typeref:struct:hdf5_runtime	file:
+hdf5_file_runtime_initialize	lib/darshan-hdf5.c	/^static void hdf5_file_runtime_initialize()$/;"	f	file:
+hdf5_file_shutdown	lib/darshan-hdf5.c	/^static void hdf5_file_shutdown($/;"	f	file:
+hdf5_finalize_dataset_records	lib/darshan-hdf5.c	/^static void hdf5_finalize_dataset_records(void *rec_ref_p, void *user_ptr)$/;"	f	file:
+hdf5_runtime	lib/darshan-hdf5.c	/^struct hdf5_runtime$/;"	s	file:
+hdf5_runtime_mutex	lib/darshan-hdf5.c	/^static pthread_mutex_t hdf5_runtime_mutex = PTHREAD_RECURSIVE_MUTEX_INITIALIZER_NP;$/;"	v	file:
+hdf5_shared_dataset_record_variance	lib/darshan-hdf5.c	/^static void hdf5_shared_dataset_record_variance($/;"	f	file:
+hdf5_track_new_dataset_record	lib/darshan-hdf5.c	/^static struct hdf5_dataset_record_ref *hdf5_track_new_dataset_record($/;"	f	file:
+hdf5_track_new_file_record	lib/darshan-hdf5.c	/^static struct hdf5_file_record_ref *hdf5_track_new_file_record($/;"	f	file:
+hh_head	uthash.h	/^   struct UT_hash_handle *hh_head;$/;"	m	struct:UT_hash_bucket	typeref:struct:UT_hash_bucket::UT_hash_handle
+hh_next	uthash.h	/^   struct UT_hash_handle *hh_next;   \/* next hh in bucket order        *\/$/;"	m	struct:UT_hash_handle	typeref:struct:UT_hash_handle::UT_hash_handle
+hh_prev	uthash.h	/^   struct UT_hash_handle *hh_prev;   \/* previous hh in bucket order    *\/$/;"	m	struct:UT_hash_handle	typeref:struct:UT_hash_handle::UT_hash_handle
+hho	uthash.h	/^   ptrdiff_t hho; \/* hash handle offset (byte pos of hash handle in element *\/$/;"	m	struct:UT_hash_table
+hid_hash	lib/darshan-hdf5.c	/^    void *hid_hash;$/;"	m	struct:hdf5_runtime	file:
+hlink	darshan-core.h	/^    UT_hash_handle hlink;$/;"	m	struct:darshan_core_name_record_ref
+hlink	lib/darshan-common.c	/^    UT_hash_handle hlink;$/;"	m	struct:darshan_record_ref_tracker	file:
+ideal_chain_maxlen	uthash.h	/^   unsigned ideal_chain_maxlen;$/;"	m	struct:UT_hash_table
+includedir	build-mdhim/Makefile	/^includedir = $(DESTDIR)${prefix}\/include$/;"	m
+includedir	build/Makefile	/^includedir = ${prefix}\/include$/;"	m
+ineff_expands	uthash.h	/^   unsigned ineff_expands, noexpand;$/;"	m	struct:UT_hash_table
+key	uthash.h	/^   void *key;                        \/* ptr to enclosing struct's key  *\/$/;"	m	struct:UT_hash_handle
+keylen	uthash.h	/^   unsigned keylen;                  \/* enclosing struct's key len     *\/$/;"	m	struct:UT_hash_handle
+last_byte_read	lib/darshan-posix.c	/^    int64_t last_byte_read;$/;"	m	struct:posix_file_record_ref	file:
+last_byte_written	lib/darshan-posix.c	/^    int64_t last_byte_written;$/;"	m	struct:posix_file_record_ref	file:
+last_io_type	lib/darshan-hdf5.c	/^    enum darshan_io_type last_io_type;$/;"	m	struct:hdf5_dataset_record_ref	typeref:enum:hdf5_dataset_record_ref::darshan_io_type	file:
+last_io_type	lib/darshan-mpiio.c	/^    enum darshan_io_type last_io_type;$/;"	m	struct:mpiio_file_record_ref	typeref:enum:mpiio_file_record_ref::darshan_io_type	file:
+last_io_type	lib/darshan-posix.c	/^    enum darshan_io_type last_io_type;$/;"	m	struct:posix_file_record_ref	typeref:enum:posix_file_record_ref::darshan_io_type	file:
+last_meta_end	lib/darshan-hdf5.c	/^    double last_meta_end;$/;"	m	struct:hdf5_dataset_record_ref	file:
+last_meta_end	lib/darshan-hdf5.c	/^    double last_meta_end;$/;"	m	struct:hdf5_file_record_ref	file:
+last_meta_end	lib/darshan-mpiio.c	/^    double last_meta_end;$/;"	m	struct:mpiio_file_record_ref	file:
+last_meta_end	lib/darshan-posix.c	/^    double last_meta_end;$/;"	m	struct:posix_file_record_ref	file:
+last_meta_end	lib/darshan-stdio.c	/^    double last_meta_end;$/;"	m	struct:stdio_file_record_ref	file:
+last_read_end	lib/darshan-hdf5.c	/^    double last_read_end;$/;"	m	struct:hdf5_dataset_record_ref	file:
+last_read_end	lib/darshan-mpiio.c	/^    double last_read_end;$/;"	m	struct:mpiio_file_record_ref	file:
+last_read_end	lib/darshan-posix.c	/^    double last_read_end;$/;"	m	struct:posix_file_record_ref	file:
+last_read_end	lib/darshan-stdio.c	/^    double last_read_end;$/;"	m	struct:stdio_file_record_ref	file:
+last_write_end	lib/darshan-hdf5.c	/^    double last_write_end;$/;"	m	struct:hdf5_dataset_record_ref	file:
+last_write_end	lib/darshan-mpiio.c	/^    double last_write_end;$/;"	m	struct:mpiio_file_record_ref	file:
+last_write_end	lib/darshan-posix.c	/^    double last_write_end;$/;"	m	struct:posix_file_record_ref	file:
+last_write_end	lib/darshan-stdio.c	/^    double last_write_end;$/;"	m	struct:stdio_file_record_ref	file:
+libdir	build-mdhim/Makefile	/^libdir = $(DESTDIR)${exec_prefix}\/lib$/;"	m
+libdir	build/Makefile	/^libdir = ${exec_prefix}\/lib$/;"	m
+lio_listio	lib/darshan-posix.c	/^int DARSHAN_DECL(lio_listio)(int mode, struct aiocb *const aiocb_list[],$/;"	f
+lio_listio64	lib/darshan-posix.c	/^int DARSHAN_DECL(lio_listio64)(int mode, struct aiocb64 *const aiocb_list[],$/;"	f
+log2_num_buckets	uthash.h	/^   unsigned num_buckets, log2_num_buckets;$/;"	m	struct:UT_hash_table
+log_exemnt_p	darshan-core.h	/^    char *log_exemnt_p;$/;"	m	struct:darshan_core_runtime
+log_hdr_p	darshan-core.h	/^    struct darshan_header *log_hdr_p;$/;"	m	struct:darshan_core_runtime	typeref:struct:darshan_core_runtime::darshan_header
+log_job_p	darshan-core.h	/^    struct darshan_job *log_job_p;$/;"	m	struct:darshan_core_runtime	typeref:struct:darshan_core_runtime::darshan_job
+log_mod_p	darshan-core.h	/^    void *log_mod_p;$/;"	m	struct:darshan_core_runtime
+log_name_p	darshan-core.h	/^    void *log_name_p;$/;"	m	struct:darshan_core_runtime
+lseek	lib/darshan-posix.c	/^off_t DARSHAN_DECL(lseek)(int fd, off_t offset, int whence)$/;"	f
+lseek64	lib/darshan-posix.c	/^off64_t DARSHAN_DECL(lseek64)(int fd, off64_t offset, int whence)$/;"	f
+lustre_mpi_redux	lib/darshan-lustre.c	/^static void lustre_mpi_redux($/;"	f	file:
+lustre_record_compare	lib/darshan-lustre.c	/^static int lustre_record_compare(const void* a_p, const void* b_p)$/;"	f	file:
+lustre_record_ref	darshan-lustre.h	/^struct lustre_record_ref$/;"	s
+lustre_runtime	darshan-lustre.h	/^struct lustre_runtime$/;"	s
+lustre_runtime	lib/darshan-lustre.c	/^struct lustre_runtime *lustre_runtime = NULL;$/;"	v	typeref:struct:lustre_runtime
+lustre_runtime_initialize	lib/darshan-lustre.c	/^static void lustre_runtime_initialize()$/;"	f	file:
+lustre_runtime_mutex	lib/darshan-lustre.c	/^static pthread_mutex_t lustre_runtime_mutex = PTHREAD_RECURSIVE_MUTEX_INITIALIZER_NP;$/;"	v	file:
+lustre_set_rec_ref_pointers	lib/darshan-lustre.c	/^static void lustre_set_rec_ref_pointers(void *rec_ref_p, void *user_ptr)$/;"	f	file:
+lustre_shutdown	lib/darshan-lustre.c	/^static void lustre_shutdown($/;"	f	file:
+lustre_subtract_shared_rec_size	lib/darshan-lustre.c	/^static void lustre_subtract_shared_rec_size(void *rec_ref_p, void *user_ptr)$/;"	f	file:
+main	lib/lookup8.c	/^int main()$/;"	f
+mandir	build-mdhim/Makefile	/^mandir = $(DESTDIR)${datarootdir}\/man$/;"	m
+mandir	build/Makefile	/^mandir = ${datarootdir}\/man$/;"	m
+mdhimGet	lib/darshan-mdhim.c	/^mdhim_grm_t * DARSHAN_DECL(mdhimGet)(mdhim_t *md,$/;"	f
+mdhimInit	lib/darshan-mdhim.c	/^int DARSHAN_DECL(mdhimInit)(mdhim_t *md, mdhim_options_t *opts)$/;"	f
+mdhimPut	lib/darshan-mdhim.c	/^mdhim_rm_t *DARSHAN_DECL(mdhimPut)(mdhim_t *md,$/;"	f
+mdhim_cleanup_runtime	lib/darshan-mdhim.c	/^static void mdhim_cleanup_runtime()$/;"	f	file:
+mdhim_mpi_redux	lib/darshan-mdhim.c	/^static void mdhim_mpi_redux($/;"	f	file:
+mdhim_record_reduction_op	lib/darshan-mdhim.c	/^static void mdhim_record_reduction_op(void *infile_v, void *inoutfile_v,$/;"	f	file:
+mdhim_record_ref	lib/darshan-mdhim.c	/^struct mdhim_record_ref$/;"	s	file:
+mdhim_runtime	lib/darshan-mdhim.c	/^static struct mdhim_runtime *mdhim_runtime = NULL;$/;"	v	typeref:struct:mdhim_runtime	file:
+mdhim_runtime	lib/darshan-mdhim.c	/^struct mdhim_runtime$/;"	s	file:
+mdhim_runtime_initialize	lib/darshan-mdhim.c	/^static void mdhim_runtime_initialize()$/;"	f	file:
+mdhim_runtime_mutex	lib/darshan-mdhim.c	/^static pthread_mutex_t mdhim_runtime_mutex = PTHREAD_RECURSIVE_MUTEX_INITIALIZER_NP;$/;"	v	file:
+mdhim_shutdown	lib/darshan-mdhim.c	/^static void mdhim_shutdown($/;"	f	file:
+mdhim_track_new_record	lib/darshan-mdhim.c	/^static struct mdhim_record_ref *mdhim_track_new_record($/;"	f	file:
+mdt_count	darshan.h	/^    int mdt_count;$/;"	m	struct:darshan_fs_info
+mix	lib/lookup3.c	113;"	d	file:
+mix64	lib/lookup8.c	39;"	d	file:
+mkostemp	lib/darshan-posix.c	/^int DARSHAN_DECL(mkostemp)(char* template, int flags)$/;"	f
+mkostemps	lib/darshan-posix.c	/^int DARSHAN_DECL(mkostemps)(char* template, int suffixlen, int flags)$/;"	f
+mkstemp	lib/darshan-posix.c	/^int DARSHAN_DECL(mkstemp)(char* template)$/;"	f
+mkstemps	lib/darshan-posix.c	/^int DARSHAN_DECL(mkstemps)(char* template, int suffixlen)$/;"	f
+mmap	lib/darshan-posix.c	/^void* DARSHAN_DECL(mmap)(void *addr, size_t length, int prot, int flags,$/;"	f
+mmap64	lib/darshan-posix.c	/^void* DARSHAN_DECL(mmap64)(void *addr, size_t length, int prot, int flags,$/;"	f
+mmap_log_name	darshan-core.h	/^    char mmap_log_name[PATH_MAX];$/;"	m	struct:darshan_core_runtime
+mnt_data_array	lib/darshan-core.c	/^static struct darshan_core_mnt_data mnt_data_array[DARSHAN_MAX_MNTS];$/;"	v	typeref:struct:darshan_core_mnt_data	file:
+mnt_data_cmp	lib/darshan-core.c	/^static int mnt_data_cmp(const void* a, const void* b)$/;"	f	file:
+mnt_data_count	lib/darshan-core.c	/^static int mnt_data_count = 0;$/;"	v	file:
+mod_array	darshan-core.h	/^    struct darshan_core_module* mod_array[DARSHAN_MAX_MODS];$/;"	m	struct:darshan_core_runtime	typeref:struct:darshan_core_runtime::darshan_core_module
+mod_flags	darshan-core.h	/^    uint64_t mod_flags;$/;"	m	struct:darshan_core_name_record_ref
+mod_funcs	darshan-core.h	/^    darshan_module_funcs mod_funcs;$/;"	m	struct:darshan_core_module
+mod_mem_used	darshan-core.h	/^    size_t mod_mem_used;$/;"	m	struct:darshan_core_runtime
+mod_redux_func	darshan.h	/^    darshan_module_redux mod_redux_func;$/;"	m	struct:darshan_module_funcs
+mod_shutdown_func	darshan.h	/^    darshan_module_shutdown mod_shutdown_func;$/;"	m	struct:darshan_module_funcs
+mod_static_init_fns	lib/darshan-core.c	/^void (*mod_static_init_fns[])(void) =$/;"	v
+mpi_comm	darshan-core.h	/^    MPI_Comm mpi_comm;$/;"	m	struct:darshan_core_runtime
+mpi_fh	darshan-core.h	/^    MPI_File mpi_fh;$/;"	m	union:__anon1
+mpiio_cleanup_runtime	lib/darshan-mpiio.c	/^static void mpiio_cleanup_runtime()$/;"	f	file:
+mpiio_file_record_ref	lib/darshan-mpiio.c	/^struct mpiio_file_record_ref$/;"	s	file:
+mpiio_finalize_file_records	lib/darshan-mpiio.c	/^static void mpiio_finalize_file_records(void *rec_ref_p, void *user_ptr)$/;"	f	file:
+mpiio_mpi_redux	lib/darshan-mpiio.c	/^static void mpiio_mpi_redux($/;"	f	file:
+mpiio_record_reduction_op	lib/darshan-mpiio.c	/^static void mpiio_record_reduction_op(void* infile_v, void* inoutfile_v,$/;"	f	file:
+mpiio_runtime	lib/darshan-mpiio.c	/^static struct mpiio_runtime *mpiio_runtime = NULL;$/;"	v	typeref:struct:mpiio_runtime	file:
+mpiio_runtime	lib/darshan-mpiio.c	/^struct mpiio_runtime$/;"	s	file:
+mpiio_runtime_initialize	lib/darshan-mpiio.c	/^static void mpiio_runtime_initialize()$/;"	f	file:
+mpiio_runtime_mutex	lib/darshan-mpiio.c	/^static pthread_mutex_t mpiio_runtime_mutex = PTHREAD_RECURSIVE_MUTEX_INITIALIZER_NP;$/;"	v	file:
+mpiio_shared_record_variance	lib/darshan-mpiio.c	/^static void mpiio_shared_record_variance(MPI_Comm mod_comm,$/;"	f	file:
+mpiio_shutdown	lib/darshan-mpiio.c	/^static void mpiio_shutdown($/;"	f	file:
+mpiio_track_new_file_record	lib/darshan-mpiio.c	/^static struct mpiio_file_record_ref *mpiio_track_new_file_record($/;"	f	file:
+my_rank	lib/darshan-bgq.c	/^static int my_rank = -1;$/;"	v	file:
+my_rank	lib/darshan-core.c	/^static int my_rank = 0;$/;"	v	file:
+my_rank	lib/darshan-hdf5.c	/^static int my_rank = -1;$/;"	v	file:
+my_rank	lib/darshan-lustre.c	/^static int my_rank = -1;$/;"	v	file:
+my_rank	lib/darshan-mdhim.c	/^static int my_rank = -1;$/;"	v	file:
+my_rank	lib/darshan-mpiio.c	/^static int my_rank = -1;$/;"	v	file:
+my_rank	lib/darshan-null.c	/^static int my_rank = -1;$/;"	v	file:
+my_rank	lib/darshan-pnetcdf.c	/^static int my_rank = -1;$/;"	v	file:
+my_rank	lib/darshan-posix.c	/^static int my_rank = -1;$/;"	v	file:
+my_rank	lib/darshan-stdio.c	/^static int my_rank = -1;$/;"	v	file:
+n	darshan-common.h	/^    double n;$/;"	m	struct:darshan_variance_dt
+name_hash	darshan-core.h	/^    struct darshan_core_name_record_ref *name_hash;$/;"	m	struct:darshan_core_runtime	typeref:struct:darshan_core_runtime::darshan_core_name_record_ref
+name_mem_used	darshan-core.h	/^    size_t name_mem_used;$/;"	m	struct:darshan_core_runtime
+name_record	darshan-core.h	/^    struct darshan_name_record *name_record;$/;"	m	struct:darshan_core_name_record_ref	typeref:struct:darshan_core_name_record_ref::darshan_name_record
+ncid_hash	lib/darshan-pnetcdf.c	/^    void *ncid_hash;$/;"	m	struct:pnetcdf_runtime	file:
+ncmpi_close	lib/darshan-pnetcdf.c	/^int DARSHAN_DECL(ncmpi_close)(int ncid)$/;"	f
+ncmpi_create	lib/darshan-pnetcdf.c	/^int DARSHAN_DECL(ncmpi_create)(MPI_Comm comm, const char *path,$/;"	f
+ncmpi_open	lib/darshan-pnetcdf.c	/^int DARSHAN_DECL(ncmpi_open)(MPI_Comm comm, const char *path,$/;"	f
+next	lib/darshan-posix.c	/^    struct posix_aio_tracker *next;$/;"	m	struct:posix_aio_tracker	typeref:struct:posix_aio_tracker::posix_aio_tracker	file:
+next	uthash.h	/^   void *next;                       \/* next element in app order      *\/$/;"	m	struct:UT_hash_handle
+noexpand	uthash.h	/^   unsigned ineff_expands, noexpand;$/;"	m	struct:UT_hash_table
+nompi_fd	darshan-core.h	/^    int nompi_fd;$/;"	m	union:__anon1
+nonideal_items	uthash.h	/^   unsigned nonideal_items;$/;"	m	struct:UT_hash_table
+nprocs	lib/darshan-core.c	/^static int nprocs = 1;$/;"	v	file:
+null_cleanup_runtime	lib/darshan-null.c	/^static void null_cleanup_runtime()$/;"	f	file:
+null_record_ref	lib/darshan-null.c	/^struct null_record_ref$/;"	s	file:
+null_runtime	lib/darshan-null.c	/^static struct null_runtime *null_runtime = NULL;$/;"	v	typeref:struct:null_runtime	file:
+null_runtime	lib/darshan-null.c	/^struct null_runtime$/;"	s	file:
+null_runtime_initialize	lib/darshan-null.c	/^static void null_runtime_initialize()$/;"	f	file:
+null_runtime_mutex	lib/darshan-null.c	/^static pthread_mutex_t null_runtime_mutex = PTHREAD_RECURSIVE_MUTEX_INITIALIZER_NP;$/;"	v	file:
+null_shutdown	lib/darshan-null.c	/^static void null_shutdown($/;"	f	file:
+null_track_new_record	lib/darshan-null.c	/^static struct null_record_ref *null_track_new_record($/;"	f	file:
+num_buckets	uthash.h	/^   unsigned num_buckets, log2_num_buckets;$/;"	m	struct:UT_hash_table
+num_dxt_triggers	lib/darshan-dxt.c	/^static int num_dxt_triggers = 0;$/;"	v	file:
+num_items	uthash.h	/^   unsigned num_items;$/;"	m	struct:UT_hash_table
+nvals	darshan-common.h	/^    int nvals;$/;"	m	struct:darshan_common_val_counter
+off64_t	lib/darshan-dxt.c	/^typedef int64_t off64_t;$/;"	t	file:
+off64_t	lib/darshan-posix.c	/^typedef int64_t off64_t;$/;"	t	file:
+off64_t	lib/darshan-stdio.c	/^typedef int64_t off64_t;$/;"	t	file:
+offset	lib/darshan-posix.c	/^    int64_t offset;$/;"	m	struct:posix_file_record_ref	file:
+offset	lib/darshan-stdio.c	/^    int64_t offset;$/;"	m	struct:stdio_file_record_ref	file:
+open	lib/darshan-posix.c	/^int DARSHAN_DECL(open)(const char *path, int flags, ...)$/;"	f
+open64	lib/darshan-posix.c	/^int DARSHAN_DECL(open64)(const char *path, int flags, ...)$/;"	f
+openat	lib/darshan-posix.c	/^int DARSHAN_DECL(openat)(int dirfd, const char *pathname, int flags, ...)$/;"	f
+openat64	lib/darshan-posix.c	/^int DARSHAN_DECL(openat64)(int dirfd, const char *pathname, int flags, ...)$/;"	f
+ost_count	darshan.h	/^    int ost_count;$/;"	m	struct:darshan_fs_info
+path	darshan-core.h	/^    char path[DARSHAN_MAX_MNT_PATH];$/;"	m	struct:darshan_core_mnt_data
+pnetcdf_cleanup_runtime	lib/darshan-pnetcdf.c	/^static void pnetcdf_cleanup_runtime()$/;"	f	file:
+pnetcdf_file_record_ref	lib/darshan-pnetcdf.c	/^struct pnetcdf_file_record_ref$/;"	s	file:
+pnetcdf_mpi_redux	lib/darshan-pnetcdf.c	/^static void pnetcdf_mpi_redux($/;"	f	file:
+pnetcdf_record_reduction_op	lib/darshan-pnetcdf.c	/^static void pnetcdf_record_reduction_op(void* infile_v, void* inoutfile_v,$/;"	f	file:
+pnetcdf_runtime	lib/darshan-pnetcdf.c	/^static struct pnetcdf_runtime *pnetcdf_runtime = NULL;$/;"	v	typeref:struct:pnetcdf_runtime	file:
+pnetcdf_runtime	lib/darshan-pnetcdf.c	/^struct pnetcdf_runtime$/;"	s	file:
+pnetcdf_runtime_initialize	lib/darshan-pnetcdf.c	/^static void pnetcdf_runtime_initialize()$/;"	f	file:
+pnetcdf_runtime_mutex	lib/darshan-pnetcdf.c	/^static pthread_mutex_t pnetcdf_runtime_mutex = PTHREAD_RECURSIVE_MUTEX_INITIALIZER_NP;$/;"	v	file:
+pnetcdf_shutdown	lib/darshan-pnetcdf.c	/^static void pnetcdf_shutdown($/;"	f	file:
+pnetcdf_track_new_file_record	lib/darshan-pnetcdf.c	/^static struct pnetcdf_file_record_ref *pnetcdf_track_new_file_record($/;"	f	file:
+posix_aio_tracker	lib/darshan-posix.c	/^struct posix_aio_tracker$/;"	s	file:
+posix_aio_tracker_add	lib/darshan-posix.c	/^static void posix_aio_tracker_add(int fd, void *aiocbp)$/;"	f	file:
+posix_aio_tracker_del	lib/darshan-posix.c	/^static struct posix_aio_tracker* posix_aio_tracker_del(int fd, void *aiocbp)$/;"	f	file:
+posix_cleanup_runtime	lib/darshan-posix.c	/^static void posix_cleanup_runtime()$/;"	f	file:
+posix_file_record_ref	lib/darshan-posix.c	/^struct posix_file_record_ref$/;"	s	file:
+posix_finalize_file_records	lib/darshan-posix.c	/^static void posix_finalize_file_records(void *rec_ref_p, void *user_ptr)$/;"	f	file:
+posix_mpi_redux	lib/darshan-posix.c	/^static void posix_mpi_redux($/;"	f	file:
+posix_record_reduction_op	lib/darshan-posix.c	/^static void posix_record_reduction_op(void* infile_v, void* inoutfile_v,$/;"	f	file:
+posix_runtime	lib/darshan-posix.c	/^static struct posix_runtime *posix_runtime = NULL;$/;"	v	typeref:struct:posix_runtime	file:
+posix_runtime	lib/darshan-posix.c	/^struct posix_runtime$/;"	s	file:
+posix_runtime_initialize	lib/darshan-posix.c	/^static void posix_runtime_initialize()$/;"	f	file:
+posix_runtime_mutex	lib/darshan-posix.c	/^static pthread_mutex_t posix_runtime_mutex = PTHREAD_RECURSIVE_MUTEX_INITIALIZER_NP;$/;"	v	file:
+posix_shared_record_variance	lib/darshan-posix.c	/^static void posix_shared_record_variance(MPI_Comm mod_comm,$/;"	f	file:
+posix_shutdown	lib/darshan-posix.c	/^static void posix_shutdown($/;"	f	file:
+posix_track_new_file_record	lib/darshan-posix.c	/^static struct posix_file_record_ref *posix_track_new_file_record($/;"	f	file:
+pread	lib/darshan-posix.c	/^ssize_t DARSHAN_DECL(pread)(int fd, void *buf, size_t count, off_t offset)$/;"	f
+pread64	lib/darshan-posix.c	/^ssize_t DARSHAN_DECL(pread64)(int fd, void *buf, size_t count, off64_t offset)$/;"	f
+preadv	lib/darshan-posix.c	/^ssize_t DARSHAN_DECL(preadv)(int fd, const struct iovec *iov, int iovcnt, off_t offset)$/;"	f
+preadv2	lib/darshan-posix.c	/^ssize_t DARSHAN_DECL(preadv2)(int fd, const struct iovec *iov, int iovcnt, off_t offset, int flags)$/;"	f
+preadv64	lib/darshan-posix.c	/^ssize_t DARSHAN_DECL(preadv64)(int fd, const struct iovec *iov, int iovcnt, off64_t offset)$/;"	f
+preadv64v2	lib/darshan-posix.c	/^ssize_t DARSHAN_DECL(preadv64v2)(int fd, const struct iovec *iov, int iovcnt, off64_t offset, int flags)$/;"	f
+prefix	build-mdhim/Makefile	/^prefix = \/home\/robl\/work\/soft\/darshan$/;"	m
+prefix	build/Makefile	/^prefix = \/home\/robl\/work\/soft\/darshan$/;"	m
+prev	uthash.h	/^   void *prev;                       \/* prev element in app order      *\/$/;"	m	struct:UT_hash_handle
+print_help	build-mdhim/darshan-gen-cc.pl	/^sub print_help$/;"	s
+print_help	build-mdhim/darshan-gen-cxx.pl	/^sub print_help$/;"	s
+print_help	build-mdhim/darshan-gen-fortran.pl	/^sub print_help$/;"	s
+print_help	build/darshan-gen-cc.pl	/^sub print_help$/;"	s
+print_help	build/darshan-gen-cxx.pl	/^sub print_help$/;"	s
+print_help	build/darshan-gen-fortran.pl	/^sub print_help$/;"	s
+printf	lib/darshan-stdio.c	/^int DARSHAN_DECL(printf)(const char *format, ...)$/;"	f
+process_args	build-mdhim/darshan-gen-cc.pl	/^sub process_args$/;"	s
+process_args	build-mdhim/darshan-gen-cxx.pl	/^sub process_args$/;"	s
+process_args	build-mdhim/darshan-gen-fortran.pl	/^sub process_args$/;"	s
+process_args	build/darshan-gen-cc.pl	/^sub process_args$/;"	s
+process_args	build/darshan-gen-cxx.pl	/^sub process_args$/;"	s
+process_args	build/darshan-gen-fortran.pl	/^sub process_args$/;"	s
+prototypes	configure	/^   function prototypes and stuff, but not '\\xHH' hex character constants.$/;"	f
+putw	lib/darshan-stdio.c	/^int DARSHAN_DECL(putw)(int w, FILE *stream)$/;"	f
+pwrite	lib/darshan-posix.c	/^ssize_t DARSHAN_DECL(pwrite)(int fd, const void *buf, size_t count, off_t offset)$/;"	f
+pwrite64	lib/darshan-posix.c	/^ssize_t DARSHAN_DECL(pwrite64)(int fd, const void *buf, size_t count, off64_t offset)$/;"	f
+pwritev	lib/darshan-posix.c	/^ssize_t DARSHAN_DECL(pwritev)(int fd, const struct iovec *iov, int iovcnt, off_t offset)$/;"	f
+pwritev2	lib/darshan-posix.c	/^ssize_t DARSHAN_DECL(pwritev2)(int fd, const struct iovec *iov, int iovcnt, off_t offset, int flags)$/;"	f
+pwritev64	lib/darshan-posix.c	/^ssize_t DARSHAN_DECL(pwritev64)(int fd, const struct iovec *iov, int iovcnt, off64_t offset)$/;"	f
+pwritev64v2	lib/darshan-posix.c	/^ssize_t DARSHAN_DECL(pwritev64v2)(int fd, const struct iovec *iov, int iovcnt, off64_t offset, int flags)$/;"	f
+rank	lib/darshan-dxt.c	/^        } rank;$/;"	m	union:dxt_trigger_info::__anon2	typeref:struct:dxt_trigger_info::__anon2::__anon4	file:
+read	lib/darshan-posix.c	/^ssize_t DARSHAN_DECL(read)(int fd, void *buf, size_t count)$/;"	f
+read_available_buf	lib/darshan-dxt.c	/^    int64_t read_available_buf;$/;"	m	struct:dxt_file_record_ref	file:
+read_traces	lib/darshan-dxt.c	/^    segment_info *read_traces;$/;"	m	struct:dxt_file_record_ref	file:
+readv	lib/darshan-posix.c	/^ssize_t DARSHAN_DECL(readv)(int fd, const struct iovec *iov, int iovcnt)$/;"	f
+rec_buf_p	darshan-core.h	/^    void *rec_buf_p;$/;"	m	struct:darshan_core_module
+rec_buf_start	darshan-core.h	/^    void *rec_buf_start;$/;"	m	struct:darshan_core_module
+rec_count	lib/darshan-hdf5.c	/^    int rec_count;$/;"	m	struct:hdf5_runtime	file:
+rec_count	lib/darshan-mdhim.c	/^    int rec_count;$/;"	m	struct:mdhim_runtime	file:
+rec_count	lib/darshan-null.c	/^    int rec_count;$/;"	m	struct:null_runtime	file:
+rec_id_hash	lib/darshan-dxt.c	/^    void *rec_id_hash;$/;"	m	struct:dxt_mpiio_runtime	file:
+rec_id_hash	lib/darshan-dxt.c	/^    void *rec_id_hash;$/;"	m	struct:dxt_posix_runtime	file:
+rec_id_hash	lib/darshan-hdf5.c	/^    void *rec_id_hash;$/;"	m	struct:hdf5_runtime	file:
+rec_id_hash	lib/darshan-mdhim.c	/^    void *rec_id_hash;$/;"	m	struct:mdhim_runtime	file:
+rec_id_hash	lib/darshan-mpiio.c	/^    void *rec_id_hash;$/;"	m	struct:mpiio_runtime	file:
+rec_id_hash	lib/darshan-null.c	/^    void *rec_id_hash;$/;"	m	struct:null_runtime	file:
+rec_id_hash	lib/darshan-pnetcdf.c	/^    void *rec_id_hash;$/;"	m	struct:pnetcdf_runtime	file:
+rec_id_hash	lib/darshan-posix.c	/^    void *rec_id_hash;$/;"	m	struct:posix_runtime	file:
+rec_id_hash	lib/darshan-stdio.c	/^    void *rec_id_hash;$/;"	m	struct:stdio_runtime	file:
+rec_mem_avail	darshan-core.h	/^    size_t rec_mem_avail;$/;"	m	struct:darshan_core_module
+rec_ref_p	lib/darshan-common.c	/^    void *rec_ref_p;$/;"	m	struct:darshan_record_ref_tracker	file:
+record	darshan-lustre.h	/^    struct darshan_lustre_record *record;$/;"	m	struct:lustre_record_ref	typeref:struct:lustre_record_ref::darshan_lustre_record
+record	lib/darshan-bgq.c	/^    struct darshan_bgq_record *record;$/;"	m	struct:bgq_runtime	typeref:struct:bgq_runtime::darshan_bgq_record	file:
+record_buf	lib/darshan-dxt.c	/^    char *record_buf;$/;"	m	struct:dxt_mpiio_runtime	file:
+record_buf	lib/darshan-dxt.c	/^    char *record_buf;$/;"	m	struct:dxt_posix_runtime	file:
+record_buf_size	lib/darshan-dxt.c	/^    int record_buf_size;$/;"	m	struct:dxt_mpiio_runtime	file:
+record_buf_size	lib/darshan-dxt.c	/^    int record_buf_size;$/;"	m	struct:dxt_posix_runtime	file:
+record_buffer	darshan-lustre.h	/^    void *record_buffer;$/;"	m	struct:lustre_runtime
+record_buffer_size	darshan-lustre.h	/^    int   record_buffer_size;   \/* size of record_buffer in bytes *\/$/;"	m	struct:lustre_runtime
+record_count	darshan-lustre.h	/^    int   record_count;         \/* number of records stored in record_id_hash *\/$/;"	m	struct:lustre_runtime
+record_id_hash	darshan-lustre.h	/^    void *record_id_hash;$/;"	m	struct:lustre_runtime
+record_p	lib/darshan-mdhim.c	/^    struct darshan_mdhim_record *record_p;$/;"	m	struct:mdhim_record_ref	typeref:struct:mdhim_record_ref::darshan_mdhim_record	file:
+record_p	lib/darshan-null.c	/^    struct darshan_null_record *record_p;$/;"	m	struct:null_record_ref	typeref:struct:null_record_ref::darshan_null_record	file:
+record_ref_array	darshan-lustre.h	/^    struct lustre_record_ref **record_ref_array;     $/;"	m	struct:lustre_runtime	typeref:struct:lustre_runtime::lustre_record_ref
+record_ref_array_ndx	darshan-lustre.h	/^    int   record_ref_array_ndx; \/* current index into record_ref_array *\/$/;"	m	struct:lustre_runtime
+record_size	darshan-lustre.h	/^    size_t record_size;$/;"	m	struct:lustre_record_ref
+record_size	lib/darshan-mdhim.c	/^    int record_size;$/;"	m	struct:mdhim_runtime	file:
+regex	lib/darshan-dxt.c	/^            regex_t regex;$/;"	m	struct:dxt_trigger_info::__anon2::__anon3	file:
+regex	lib/darshan-dxt.c	/^            regex_t regex;$/;"	m	struct:dxt_trigger_info::__anon2::__anon4	file:
+rename	lib/darshan-posix.c	/^int DARSHAN_DECL(rename)(const char *oldpath, const char *newpath)$/;"	f
+rewind	lib/darshan-stdio.c	/^void DARSHAN_DECL(rewind)(FILE *stream)$/;"	f
+rot	lib/lookup3.c	67;"	d	file:
+sbindir	build-mdhim/Makefile	/^sbindir = $(DESTDIR)${exec_prefix}\/sbin$/;"	m
+sbindir	build/Makefile	/^sbindir = ${exec_prefix}\/sbin$/;"	m
+serial_finalize	lib/darshan-core-init-finalize.c	/^__attribute__((destructor)) void serial_finalize(void)$/;"	f
+serial_init	lib/darshan-core-init-finalize.c	/^__attribute__((constructor)) void serial_init(void)$/;"	f
+signature	uthash.h	/^   uint32_t signature; \/* used only to find hash tables in external analysis *\/$/;"	m	struct:UT_hash_table
+small_io	lib/darshan-dxt.c	/^        } small_io;$/;"	m	union:dxt_trigger_info::__anon2	typeref:struct:dxt_trigger_info::__anon2::__anon5	file:
+sort_lustre_records	lib/darshan-lustre.c	/^int sort_lustre_records()$/;"	f
+srcdir	build-mdhim/Makefile	/^srcdir = ..$/;"	m
+srcdir	build/Makefile	/^srcdir = ..$/;"	m
+stdio_cleanup_runtime	lib/darshan-stdio.c	/^static void stdio_cleanup_runtime()$/;"	f	file:
+stdio_file_record_ref	lib/darshan-stdio.c	/^struct stdio_file_record_ref$/;"	s	file:
+stdio_mpi_redux	lib/darshan-stdio.c	/^static void stdio_mpi_redux($/;"	f	file:
+stdio_record_reduction_op	lib/darshan-stdio.c	/^static void stdio_record_reduction_op(void* infile_v, void* inoutfile_v,$/;"	f	file:
+stdio_runtime	lib/darshan-stdio.c	/^static struct stdio_runtime *stdio_runtime = NULL;$/;"	v	typeref:struct:stdio_runtime	file:
+stdio_runtime	lib/darshan-stdio.c	/^struct stdio_runtime$/;"	s	file:
+stdio_runtime_initialize	lib/darshan-stdio.c	/^static void stdio_runtime_initialize()$/;"	f	file:
+stdio_runtime_mutex	lib/darshan-stdio.c	/^static pthread_mutex_t stdio_runtime_mutex = PTHREAD_RECURSIVE_MUTEX_INITIALIZER_NP;$/;"	v	file:
+stdio_shared_record_variance	lib/darshan-stdio.c	/^static void stdio_shared_record_variance(MPI_Comm mod_comm,$/;"	f	file:
+stdio_shutdown	lib/darshan-stdio.c	/^static void stdio_shutdown($/;"	f	file:
+stdio_track_new_file_record	lib/darshan-stdio.c	/^static struct stdio_file_record_ref *stdio_track_new_file_record($/;"	f	file:
+stream_hash	lib/darshan-stdio.c	/^    void *stream_hash;$/;"	m	struct:stdio_runtime	file:
+stride_count	lib/darshan-posix.c	/^    int stride_count;$/;"	m	struct:posix_file_record_ref	file:
+stride_root	lib/darshan-posix.c	/^    void *stride_root;$/;"	m	struct:posix_file_record_ref	file:
+tail	uthash.h	/^   struct UT_hash_handle *tail; \/* tail hh in app order, for fast append    *\/$/;"	m	struct:UT_hash_table	typeref:struct:UT_hash_table::UT_hash_handle
+tbl	uthash.h	/^   struct UT_hash_table *tbl;$/;"	m	struct:UT_hash_handle	typeref:struct:UT_hash_handle::UT_hash_table
+thresh_pct	lib/darshan-dxt.c	/^            double thresh_pct;$/;"	m	struct:dxt_trigger_info::__anon2::__anon5	file:
+thresh_pct	lib/darshan-dxt.c	/^            double thresh_pct;$/;"	m	struct:dxt_trigger_info::__anon2::__anon6	file:
+tm1	lib/darshan-posix.c	/^    double tm1;$/;"	m	struct:posix_aio_tracker	file:
+trace_enabled	lib/darshan-dxt.c	/^    char trace_enabled;$/;"	m	struct:dxt_file_record_ref	file:
+type	darshan-core.h	/^    char type[DARSHAN_MAX_MNT_TYPE];$/;"	m	struct:darshan_core_mnt_data
+type	lib/darshan-dxt.c	/^    int type;$/;"	m	struct:dxt_trigger_info	file:
+u	lib/darshan-dxt.c	/^    } u;$/;"	m	struct:dxt_trigger_info	typeref:union:dxt_trigger_info::__anon2	file:
+ub1	lib/lookup8.c	/^typedef  unsigned       char ub1;$/;"	t	file:
+ub4	lib/lookup8.c	/^typedef  unsigned long  int  ub4;   \/* unsigned 4-byte quantities *\/$/;"	t	file:
+ub8	lib/lookup8.c	/^typedef  unsigned long  long ub8;   \/* unsigned 8-byte quantities *\/$/;"	t	file:
+uint32_t	uthash.h	/^typedef unsigned int uint32_t;$/;"	t
+unaligned_io	lib/darshan-dxt.c	/^        } unaligned_io;$/;"	m	union:dxt_trigger_info::__anon2	typeref:struct:dxt_trigger_info::__anon2::__anon6	file:
+user_darshan_path_exclusions	lib/darshan-core.c	/^char** user_darshan_path_exclusions = NULL;$/;"	v
+using_mpi	lib/darshan-core.c	/^static int using_mpi = 0;$/;"	v	file:
+uthash_expand_fyi	uthash.h	72;"	d
+uthash_fatal	uthash.h	67;"	d
+uthash_free	uthash.h	69;"	d
+uthash_malloc	uthash.h	68;"	d
+uthash_noexpand_fyi	uthash.h	71;"	d
+vals	darshan-common.h	/^    int64_t vals[DARSHAN_COMMON_VAL_MAX_NCOUNTERS];$/;"	m	struct:darshan_common_val_counter
+vfprintf	lib/darshan-stdio.c	/^int DARSHAN_DECL(vfprintf)(FILE *stream, const char *format, va_list ap)$/;"	f
+vfscanf	lib/darshan-stdio.c	/^int DARSHAN_DECL(vfscanf)(FILE *stream, const char *format, va_list ap)$/;"	f
+vprintf	lib/darshan-stdio.c	/^int DARSHAN_DECL(vprintf)(const char *format, va_list ap)$/;"	f
+write	lib/darshan-posix.c	/^ssize_t DARSHAN_DECL(write)(int fd, const void *buf, size_t count)$/;"	f
+write_available_buf	lib/darshan-dxt.c	/^    int64_t write_available_buf;$/;"	m	struct:dxt_file_record_ref	file:
+write_traces	lib/darshan-dxt.c	/^    segment_info *write_traces;$/;"	m	struct:dxt_file_record_ref	file:
+writev	lib/darshan-posix.c	/^ssize_t DARSHAN_DECL(writev)(int fd, const struct iovec *iov, int iovcnt)$/;"	f
+wtime_offset	darshan-core.h	/^    double wtime_offset;$/;"	m	struct:darshan_core_runtime

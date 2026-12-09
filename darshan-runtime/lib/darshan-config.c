@@ -104,6 +104,9 @@ void darshan_init_config(struct darshan_config *cfg)
 #ifndef DARSHAN_LUSTRE
     DARSHAN_MOD_FLAG_SET(cfg->mod_disabled, DARSHAN_LUSTRE_MOD);
 #endif
+#ifndef DARSHAN_XRDCL
+    DARSHAN_MOD_FLAG_SET(cfg->mod_disabled, DARSHAN_XRDCL_MOD);
+#endif
 #ifndef DARSHAN_HDF5
     DARSHAN_MOD_FLAG_SET(cfg->mod_disabled, DARSHAN_H5F_MOD);
     DARSHAN_MOD_FLAG_SET(cfg->mod_disabled, DARSHAN_H5D_MOD);
