@@ -53,6 +53,7 @@ void posix_print_total_file(struct darshan_posix_file *pfile, int posix_ver);
 void mpiio_print_total_file(struct darshan_mpiio_file *mfile, int mpiio_ver);
 void stdio_print_total_file(struct darshan_stdio_file *pfile, int stdio_ver);
 void dfs_print_total_file(struct darshan_dfs_file *pfile, int dfs_ver);
+void xrdcl_print_total_file(struct darshan_xrdcl_file *pfile, int xrdcl_ver);
 void daos_print_total_file(struct darshan_daos_object *pfile, int daos_ver);
 
 int usage (char *exename)
@@ -332,7 +333,8 @@ int main(int argc, char **argv)
          */
         else if((i != DARSHAN_POSIX_MOD) && (i != DARSHAN_MPIIO_MOD) &&
                 (i != DARSHAN_STDIO_MOD) && (i != DARSHAN_DFS_MOD) &&
-                (i != DARSHAN_DAOS_MOD) && !(mask & OPTION_BASE))
+                (i != DARSHAN_DAOS_MOD) && (i != DARSHAN_XRDCL_MOD) &&
+                !(mask & OPTION_BASE))
             continue;
 
         /* this module has data to be parsed and printed */
@@ -466,7 +468,8 @@ int main(int argc, char **argv)
          * if the parser is executed with more than the base option
          */
         if(i != DARSHAN_POSIX_MOD && i != DARSHAN_MPIIO_MOD && i != DARSHAN_STDIO_MOD &&
-           i != DARSHAN_DFS_MOD && i != DARSHAN_DAOS_MOD)
+           i != DARSHAN_DFS_MOD && i != DARSHAN_DAOS_MOD &&
+           i != DARSHAN_XRDCL_MOD)
             continue;
 
         /* Total Calc */
@@ -491,6 +494,10 @@ int main(int argc, char **argv)
             else if(i == DARSHAN_DAOS_MOD)
             {
                 daos_print_total_file((struct darshan_daos_object*)mod_buf, fd->mod_ver[i]);
+            }
+            else if(i == DARSHAN_XRDCL_MOD)
+            {
+                xrdcl_print_total_file((struct darshan_xrdcl_file*)mod_buf, fd->mod_ver[i]);
             }
         }
 
@@ -671,6 +678,25 @@ void dfs_print_total_file(struct darshan_dfs_file *pfile, int dfs_ver)
     {
         printf("total_%s: %lf\n",
             dfs_f_counter_names[i], pfile->fcounters[i]);
+    }
+    return;
+}
+
+void xrdcl_print_total_file(struct darshan_xrdcl_file *pfile, int xrdcl_ver)
+{
+    int i;
+
+    mod_logutils[DARSHAN_XRDCL_MOD]->log_print_description(xrdcl_ver);
+    printf("\n");
+    for(i = 0; i < XRDCL_NUM_INDICES; i++)
+    {
+        printf("total_%s: %"PRId64"\n",
+            xrdcl_counter_names[i], pfile->counters[i]);
+    }
+    for(i = 0; i < XRDCL_F_NUM_INDICES; i++)
+    {
+        printf("total_%s: %lf\n",
+            xrdcl_f_counter_names[i], pfile->fcounters[i]);
     }
     return;
 }
