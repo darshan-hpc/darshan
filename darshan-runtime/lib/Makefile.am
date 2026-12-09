@@ -76,6 +76,10 @@ if BUILD_DAOS_MODULE
    AM_CPPFLAGS += -DDARSHAN_DAOS
 endif
 
+if BUILD_XRDCL_MODULE
+   AM_CPPFLAGS += -DDARSHAN_XRDCL
+endif
+
 .m4.c:
 	$(M4) $(AM_M4FLAGS) $(M4FLAGS) $< >$@
 
@@ -97,6 +101,14 @@ darshan-apmpi.c:
 	$(LN_S) $(apmpi_root)/lib/darshan-apmpi.c .
 
 libdarshan_la_SOURCES  = $(C_SRCS)
+
+# The XRDCL module is only built into the dynamic library. Its C++ part
+# interposes XrdCl::File methods and needs libstdc++, but not libXrdCl (the
+# real methods are found with dlsym(RTLD_NEXT, ...)).
+if BUILD_XRDCL_MODULE
+libdarshan_la_SOURCES  += darshan-xrdcl.c darshan-xrdcl-wrappers.cc
+libdarshan_la_CXXFLAGS  = $(XRDCL_CPPFLAGS) -std=c++17
+endif
 libdarshan_la_LIBADD   = -lpthread -lrt -lz -ldl $(DARSHAN_LUSTRE_LD_FLAGS)
 libdarshan_la_CPPFLAGS = $(AM_CPPFLAGS) -D_LARGEFILE64_SOURCE -DDARSHAN_PRELOAD
 
@@ -117,7 +129,8 @@ H_SRCS = darshan-common.h \
          uthash.h \
          darshan-dynamic.h \
          utlist.h \
-         darshan-heatmap.h
+         darshan-heatmap.h \
+         darshan-xrdcl.h
 
 EXTRA_DIST = $(H_SRCS) \
              darshan-null.c \
@@ -134,5 +147,7 @@ EXTRA_DIST = $(H_SRCS) \
              darshan-mdhim.c \
 	     darshan-heatmap.c \
 	     darshan-dfs.c \
-	     darshan-daos.c
+	     darshan-daos.c \
+	     darshan-xrdcl.c \
+	     darshan-xrdcl-wrappers.cc
 
