@@ -2332,7 +2332,11 @@ static int darshan_core_name_is_excluded(const char *name, darshan_module_id mod
     if(!name)
         return(0);
 
-    /* set flag if this module's record names are based on file paths */
+    /* set flag if this module's record names are based on file paths
+     * NOTE: XRDCL record names are URLs (e.g. root://host//path), which are
+     * treated as paths here; the default exclusions are prefix matches on
+     * directories like "/etc/", so they never match a URL.
+     */
     name_is_path = 1;
     if((mod_id == DARSHAN_APMPI_MOD) ||
        (mod_id == DARSHAN_HEATMAP_MOD) || (mod_id == DARSHAN_MDHIM_MOD))
