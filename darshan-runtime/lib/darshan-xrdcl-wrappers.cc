@@ -43,11 +43,18 @@ struct DepthGuard
     ~DepthGuard() { --xrdcl_depth; }
 };
 
-/* DARSHAN_XRDCL_DEBUG=1 prints one line per intercepted call */
-void dbg(const char *op, const char *kind)
+/* DARSHAN_XRDCL_DEBUG=1 prints one line per intercepted call and per async
+ * completion
+ */
+bool dbg_on()
 {
     static const bool on = (getenv("DARSHAN_XRDCL_DEBUG") != nullptr);
-    if(on)
+    return on;
+}
+
+void dbg(const char *op, const char *kind)
+{
+    if(dbg_on())
         fprintf(stderr, "darshan-xrdcl: %s(%s) depth=%d\n", op, kind, xrdcl_depth);
 }
 
@@ -148,14 +155,16 @@ struct DarshanHandler : XrdCl::ResponseHandler
     DarshanHandler(XrdCl::ResponseHandler *h, OpInfo &&i)
         : inner(h), info(std::move(i)), t1(darshan_xrdcl_wtime()) {}
 
+    /* XrdCl delivers completions through either of these two entry points
+     * (some code paths call HandleResponse directly), so both must record
+     * the operation and forward to the same entry point on the caller's
+     * handler. Forgetting one means the base-class no-op swallows the
+     * completion and the caller waits forever.
+     */
     void HandleResponseWithHosts(XrdCl::XRootDStatus *st, XrdCl::AnyObject *rsp,
         XrdCl::HostList *hosts) override
     {
-        double t2 = darshan_xrdcl_wtime();
-        bool ok = (st && st->IsOK());
-        try { dispatch(info, ok, 1, t1, t2); } catch(...) {}
-        XrdCl::ResponseHandler *h = inner;
-        delete this;
+        XrdCl::ResponseHandler *h = record_and_release(st, rsp, "WithHosts");
         if(h)
             h->HandleResponseWithHosts(st, rsp, hosts);
         else
@@ -164,6 +173,36 @@ struct DarshanHandler : XrdCl::ResponseHandler
             delete rsp;
             delete hosts;
         }
+    }
+
+    void HandleResponse(XrdCl::XRootDStatus *st, XrdCl::AnyObject *rsp) override
+    {
+        XrdCl::ResponseHandler *h = record_and_release(st, rsp, "plain");
+        if(h)
+            h->HandleResponse(st, rsp);
+        else
+        {
+            delete st;
+            delete rsp;
+        }
+    }
+
+private:
+    /* Record the completed operation, then delete this handler. Returns the
+     * caller's handler (may be null). Must be the last use of 'this'.
+     */
+    XrdCl::ResponseHandler *record_and_release(XrdCl::XRootDStatus *st,
+        XrdCl::AnyObject *, const char *via)
+    {
+        double t2 = darshan_xrdcl_wtime();
+        bool ok = (st && st->IsOK());
+        if(dbg_on())
+            fprintf(stderr, "darshan-xrdcl: async completion (%s) kind=%d ok=%d\n",
+                via, (int)info.kind, (int)ok);
+        try { dispatch(info, ok, 1, t1, t2); } catch(...) {}
+        XrdCl::ResponseHandler *h = inner;
+        delete this;
+        return h;
     }
 };
 
@@ -204,6 +243,9 @@ XrdCl::XRootDStatus run_async(const char *name, XrdCl::ResponseHandler *h,
     catch(...) { delete dh; return call(h); }
 
     XrdCl::XRootDStatus st = call(dh);
+    if(dbg_on() && !st.IsOK())
+        fprintf(stderr, "darshan-xrdcl: %s(async) real call returned: %s\n",
+            name, st.ToStr().c_str());
     if(!st.IsOK())
     {
         /* XrdCl will never call the handler, so record the failure here.
