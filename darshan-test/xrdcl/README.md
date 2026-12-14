@@ -46,7 +46,7 @@ top of the repository for the design.
 
 ## Result
 
-Last run: XRootD 5.8.4, GCC 15.2, non-MPI build, one local server:
+Last run: XRootD 6.1.0, GCC 15.2, non-MPI build, one local server:
 **96 checks passed, 0 failed.** This covers the plan's 6.1 to 6.8, including the
 optional monitoring-hook cross-check (6.7), plus the DXT tracing checks in 6.9.
 

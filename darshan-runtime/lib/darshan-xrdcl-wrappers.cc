@@ -25,10 +25,29 @@
 #include <cstdio>
 #include <cstdlib>
 #include <string>
+#include <type_traits>
+#include <typeinfo>
 #include <utility>
 #include <vector>
 
 #include "darshan-xrdcl.h"
+
+/* XRootD 6 changed the trailing timeout parameter of every XrdCl::File
+ * method from uint16_t to time_t. Work out from the header which one we are
+ * building against: a member pointer cast only compiles if Close(T) exists
+ * with exactly that parameter type.
+ */
+template <class T, class = void>
+struct xrdcl_close_takes : std::false_type {};
+template <class T>
+struct xrdcl_close_takes<T, std::void_t<decltype(
+    static_cast<XrdCl::XRootDStatus (XrdCl::File::*)(T)>(&XrdCl::File::Close))>>
+    : std::true_type {};
+
+using xrdcl_timeout_t = std::conditional_t<xrdcl_close_takes<time_t>::value,
+                                           time_t, uint16_t>;
+static_assert(xrdcl_close_takes<xrdcl_timeout_t>::value,
+              "XrdCl::File::Close takes neither time_t nor uint16_t");
 
 namespace {
 
@@ -271,10 +290,16 @@ XrdCl::XRootDStatus run_async(const char *name, XrdCl::ResponseHandler *h,
 /* Resolve the real function (once) and bail out with an error status if
  * it can't be found. The remaining arguments are the real function's
  * parameter types, including the leading File*.
+ *
+ * SYM is the mangled name minus the code for the trailing timeout
+ * parameter; every wrapped method ends with one. The Itanium ABI code for a
+ * builtin type is exactly its typeid name ("t" for uint16_t, "l" for time_t
+ * on LP64), so append that.
  */
 #define REAL(SYM, ...) \
     using fn_t = XrdCl::XRootDStatus (*)(__VA_ARGS__); \
-    static fn_t real = resolve<fn_t>(SYM); \
+    static fn_t real = resolve<fn_t>( \
+        (std::string(SYM) + typeid(xrdcl_timeout_t).name()).c_str()); \
     if(!real) return XrdCl::XRootDStatus(XrdCl::stError, XrdCl::errInternal)
 
 namespace XrdCl {
@@ -282,10 +307,10 @@ namespace XrdCl {
 /* ---- Open ------------------------------------------------------------- */
 
 XRootDStatus File::Open(const std::string &url, OpenFlags::Flags f,
-    Access::Mode m, uint16_t to)
+    Access::Mode m, xrdcl_timeout_t to)
 {
-    REAL("_ZN5XrdCl4File4OpenERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_9OpenFlags5FlagsENS_6Access4ModeEt",
-        File *, const std::string &, OpenFlags::Flags, Access::Mode, uint16_t);
+    REAL("_ZN5XrdCl4File4OpenERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_9OpenFlags5FlagsENS_6Access4ModeE",
+        File *, const std::string &, OpenFlags::Flags, Access::Mode, xrdcl_timeout_t);
     return run_sync("Open",
         [&] { return real(this, url, f, m, to); },
         [&](bool ok, double t1, double t2) {
@@ -293,10 +318,10 @@ XRootDStatus File::Open(const std::string &url, OpenFlags::Flags f,
 }
 
 XRootDStatus File::Open(const std::string &url, OpenFlags::Flags f,
-    Access::Mode m, ResponseHandler *h, uint16_t to)
+    Access::Mode m, ResponseHandler *h, xrdcl_timeout_t to)
 {
-    REAL("_ZN5XrdCl4File4OpenERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_9OpenFlags5FlagsENS_6Access4ModeEPNS_15ResponseHandlerEt",
-        File *, const std::string &, OpenFlags::Flags, Access::Mode, ResponseHandler *, uint16_t);
+    REAL("_ZN5XrdCl4File4OpenERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_9OpenFlags5FlagsENS_6Access4ModeEPNS_15ResponseHandlerE",
+        File *, const std::string &, OpenFlags::Flags, Access::Mode, ResponseHandler *, xrdcl_timeout_t);
     return run_async("Open", h,
         [&] { return open_info(this, url); },
         [&](ResponseHandler *x) { return real(this, url, f, m, x, to); });
@@ -304,18 +329,18 @@ XRootDStatus File::Open(const std::string &url, OpenFlags::Flags f,
 
 /* ---- Close ------------------------------------------------------------ */
 
-XRootDStatus File::Close(uint16_t to)
+XRootDStatus File::Close(xrdcl_timeout_t to)
 {
-    REAL("_ZN5XrdCl4File5CloseEt", File *, uint16_t);
+    REAL("_ZN5XrdCl4File5CloseE", File *, xrdcl_timeout_t);
     return run_sync("Close",
         [&] { return real(this, to); },
         [&](bool ok, double t1, double t2) {
             darshan_xrdcl_record_close(this, ok, 0, t1, t2); });
 }
 
-XRootDStatus File::Close(ResponseHandler *h, uint16_t to)
+XRootDStatus File::Close(ResponseHandler *h, xrdcl_timeout_t to)
 {
-    REAL("_ZN5XrdCl4File5CloseEPNS_15ResponseHandlerEt", File *, ResponseHandler *, uint16_t);
+    REAL("_ZN5XrdCl4File5CloseEPNS_15ResponseHandlerE", File *, ResponseHandler *, xrdcl_timeout_t);
     return run_async("Close", h,
         [&] { return close_info(this); },
         [&](ResponseHandler *x) { return real(this, x, to); });
@@ -323,18 +348,18 @@ XRootDStatus File::Close(ResponseHandler *h, uint16_t to)
 
 /* ---- Stat ------------------------------------------------------------- */
 
-XRootDStatus File::Stat(bool force, StatInfo *&resp, uint16_t to)
+XRootDStatus File::Stat(bool force, StatInfo *&resp, xrdcl_timeout_t to)
 {
-    REAL("_ZN5XrdCl4File4StatEbRPNS_8StatInfoEt", File *, bool, StatInfo *&, uint16_t);
+    REAL("_ZN5XrdCl4File4StatEbRPNS_8StatInfoE", File *, bool, StatInfo *&, xrdcl_timeout_t);
     return run_sync("Stat",
         [&] { return real(this, force, resp, to); },
         [&](bool ok, double t1, double t2) {
             darshan_xrdcl_record_meta(this, DARSHAN_XRDCL_OP_STAT, ok, 0, t1, t2); });
 }
 
-XRootDStatus File::Stat(bool force, ResponseHandler *h, uint16_t to)
+XRootDStatus File::Stat(bool force, ResponseHandler *h, xrdcl_timeout_t to)
 {
-    REAL("_ZN5XrdCl4File4StatEbPNS_15ResponseHandlerEt", File *, bool, ResponseHandler *, uint16_t);
+    REAL("_ZN5XrdCl4File4StatEbPNS_15ResponseHandlerE", File *, bool, ResponseHandler *, xrdcl_timeout_t);
     return run_async("Stat", h,
         [&] { return meta_info(this, DARSHAN_XRDCL_OP_STAT); },
         [&](ResponseHandler *x) { return real(this, force, x, to); });
@@ -342,36 +367,36 @@ XRootDStatus File::Stat(bool force, ResponseHandler *h, uint16_t to)
 
 /* ---- Sync / Truncate -------------------------------------------------- */
 
-XRootDStatus File::Sync(uint16_t to)
+XRootDStatus File::Sync(xrdcl_timeout_t to)
 {
-    REAL("_ZN5XrdCl4File4SyncEt", File *, uint16_t);
+    REAL("_ZN5XrdCl4File4SyncE", File *, xrdcl_timeout_t);
     return run_sync("Sync",
         [&] { return real(this, to); },
         [&](bool ok, double t1, double t2) {
             darshan_xrdcl_record_meta(this, DARSHAN_XRDCL_OP_SYNC, ok, 0, t1, t2); });
 }
 
-XRootDStatus File::Sync(ResponseHandler *h, uint16_t to)
+XRootDStatus File::Sync(ResponseHandler *h, xrdcl_timeout_t to)
 {
-    REAL("_ZN5XrdCl4File4SyncEPNS_15ResponseHandlerEt", File *, ResponseHandler *, uint16_t);
+    REAL("_ZN5XrdCl4File4SyncEPNS_15ResponseHandlerE", File *, ResponseHandler *, xrdcl_timeout_t);
     return run_async("Sync", h,
         [&] { return meta_info(this, DARSHAN_XRDCL_OP_SYNC); },
         [&](ResponseHandler *x) { return real(this, x, to); });
 }
 
-XRootDStatus File::Truncate(uint64_t size, uint16_t to)
+XRootDStatus File::Truncate(uint64_t size, xrdcl_timeout_t to)
 {
-    REAL("_ZN5XrdCl4File8TruncateEmt", File *, uint64_t, uint16_t);
+    REAL("_ZN5XrdCl4File8TruncateEm", File *, uint64_t, xrdcl_timeout_t);
     return run_sync("Truncate",
         [&] { return real(this, size, to); },
         [&](bool ok, double t1, double t2) {
             darshan_xrdcl_record_meta(this, DARSHAN_XRDCL_OP_TRUNCATE, ok, 0, t1, t2); });
 }
 
-XRootDStatus File::Truncate(uint64_t size, ResponseHandler *h, uint16_t to)
+XRootDStatus File::Truncate(uint64_t size, ResponseHandler *h, xrdcl_timeout_t to)
 {
-    REAL("_ZN5XrdCl4File8TruncateEmPNS_15ResponseHandlerEt",
-        File *, uint64_t, ResponseHandler *, uint16_t);
+    REAL("_ZN5XrdCl4File8TruncateEmPNS_15ResponseHandlerE",
+        File *, uint64_t, ResponseHandler *, xrdcl_timeout_t);
     return run_async("Truncate", h,
         [&] { return meta_info(this, DARSHAN_XRDCL_OP_TRUNCATE); },
         [&](ResponseHandler *x) { return real(this, size, x, to); });
@@ -379,9 +404,9 @@ XRootDStatus File::Truncate(uint64_t size, ResponseHandler *h, uint16_t to)
 
 /* ---- Read / PgRead / ReadV ------------------------------------------- */
 
-XRootDStatus File::Read(uint64_t off, uint32_t size, void *buf, uint32_t &got, uint16_t to)
+XRootDStatus File::Read(uint64_t off, uint32_t size, void *buf, uint32_t &got, xrdcl_timeout_t to)
 {
-    REAL("_ZN5XrdCl4File4ReadEmjPvRjt", File *, uint64_t, uint32_t, void *, uint32_t &, uint16_t);
+    REAL("_ZN5XrdCl4File4ReadEmjPvRj", File *, uint64_t, uint32_t, void *, uint32_t &, xrdcl_timeout_t);
     return run_sync("Read",
         [&] { return real(this, off, size, buf, got, to); },
         [&](bool ok, double t1, double t2) {
@@ -389,10 +414,10 @@ XRootDStatus File::Read(uint64_t off, uint32_t size, void *buf, uint32_t &got, u
                 ok ? got : size, ok, 0, t1, t2, 0); });
 }
 
-XRootDStatus File::Read(uint64_t off, uint32_t size, void *buf, ResponseHandler *h, uint16_t to)
+XRootDStatus File::Read(uint64_t off, uint32_t size, void *buf, ResponseHandler *h, xrdcl_timeout_t to)
 {
-    REAL("_ZN5XrdCl4File4ReadEmjPvPNS_15ResponseHandlerEt",
-        File *, uint64_t, uint32_t, void *, ResponseHandler *, uint16_t);
+    REAL("_ZN5XrdCl4File4ReadEmjPvPNS_15ResponseHandlerE",
+        File *, uint64_t, uint32_t, void *, ResponseHandler *, xrdcl_timeout_t);
     /* TODO: async completions record the requested size, not the number of
      * bytes actually returned (differs near EOF). The real count is in the
      * ChunkInfo carried by the response object.
@@ -403,10 +428,10 @@ XRootDStatus File::Read(uint64_t off, uint32_t size, void *buf, ResponseHandler 
 }
 
 XRootDStatus File::PgRead(uint64_t off, uint32_t size, void *buf,
-    std::vector<uint32_t> &cksums, uint32_t &got, uint16_t to)
+    std::vector<uint32_t> &cksums, uint32_t &got, xrdcl_timeout_t to)
 {
-    REAL("_ZN5XrdCl4File6PgReadEmjPvRSt6vectorIjSaIjEERjt",
-        File *, uint64_t, uint32_t, void *, std::vector<uint32_t> &, uint32_t &, uint16_t);
+    REAL("_ZN5XrdCl4File6PgReadEmjPvRSt6vectorIjSaIjEERj",
+        File *, uint64_t, uint32_t, void *, std::vector<uint32_t> &, uint32_t &, xrdcl_timeout_t);
     return run_sync("PgRead",
         [&] { return real(this, off, size, buf, cksums, got, to); },
         [&](bool ok, double t1, double t2) {
@@ -414,19 +439,19 @@ XRootDStatus File::PgRead(uint64_t off, uint32_t size, void *buf,
                 ok ? got : size, ok, 0, t1, t2, 0); });
 }
 
-XRootDStatus File::PgRead(uint64_t off, uint32_t size, void *buf, ResponseHandler *h, uint16_t to)
+XRootDStatus File::PgRead(uint64_t off, uint32_t size, void *buf, ResponseHandler *h, xrdcl_timeout_t to)
 {
-    REAL("_ZN5XrdCl4File6PgReadEmjPvPNS_15ResponseHandlerEt",
-        File *, uint64_t, uint32_t, void *, ResponseHandler *, uint16_t);
+    REAL("_ZN5XrdCl4File6PgReadEmjPvPNS_15ResponseHandlerE",
+        File *, uint64_t, uint32_t, void *, ResponseHandler *, xrdcl_timeout_t);
     return run_async("PgRead", h,
         [&] { return rw_info(this, DARSHAN_XRDCL_OP_PGREAD, off, size); },
         [&](ResponseHandler *x) { return real(this, off, size, buf, x, to); });
 }
 
-XRootDStatus File::ReadV(uint64_t off, struct iovec *iov, int cnt, uint32_t &got, uint16_t to)
+XRootDStatus File::ReadV(uint64_t off, struct iovec *iov, int cnt, uint32_t &got, xrdcl_timeout_t to)
 {
-    REAL("_ZN5XrdCl4File5ReadVEmP5ioveciRjt",
-        File *, uint64_t, struct iovec *, int, uint32_t &, uint16_t);
+    REAL("_ZN5XrdCl4File5ReadVEmP5ioveciRj",
+        File *, uint64_t, struct iovec *, int, uint32_t &, xrdcl_timeout_t);
     return run_sync("ReadV",
         [&] { return real(this, off, iov, cnt, got, to); },
         [&](bool ok, double t1, double t2) {
@@ -434,10 +459,10 @@ XRootDStatus File::ReadV(uint64_t off, struct iovec *iov, int cnt, uint32_t &got
                 ok ? got : iov_total(iov, cnt), ok, 0, t1, t2, 0); });
 }
 
-XRootDStatus File::ReadV(uint64_t off, struct iovec *iov, int cnt, ResponseHandler *h, uint16_t to)
+XRootDStatus File::ReadV(uint64_t off, struct iovec *iov, int cnt, ResponseHandler *h, xrdcl_timeout_t to)
 {
-    REAL("_ZN5XrdCl4File5ReadVEmP5ioveciPNS_15ResponseHandlerEt",
-        File *, uint64_t, struct iovec *, int, ResponseHandler *, uint16_t);
+    REAL("_ZN5XrdCl4File5ReadVEmP5ioveciPNS_15ResponseHandlerE",
+        File *, uint64_t, struct iovec *, int, ResponseHandler *, xrdcl_timeout_t);
     return run_async("ReadV", h,
         [&] { return rw_info(this, DARSHAN_XRDCL_OP_READV, off, iov_total(iov, cnt)); },
         [&](ResponseHandler *x) { return real(this, off, iov, cnt, x, to); });
@@ -445,29 +470,29 @@ XRootDStatus File::ReadV(uint64_t off, struct iovec *iov, int cnt, ResponseHandl
 
 /* ---- Write / PgWrite / WriteV ---------------------------------------- */
 
-XRootDStatus File::Write(uint64_t off, uint32_t size, const void *buf, uint16_t to)
+XRootDStatus File::Write(uint64_t off, uint32_t size, const void *buf, xrdcl_timeout_t to)
 {
-    REAL("_ZN5XrdCl4File5WriteEmjPKvt", File *, uint64_t, uint32_t, const void *, uint16_t);
+    REAL("_ZN5XrdCl4File5WriteEmjPKv", File *, uint64_t, uint32_t, const void *, xrdcl_timeout_t);
     return run_sync("Write",
         [&] { return real(this, off, size, buf, to); },
         [&](bool ok, double t1, double t2) {
             darshan_xrdcl_record_rw(this, DARSHAN_XRDCL_OP_WRITE, off, size, ok, 0, t1, t2, 0); });
 }
 
-XRootDStatus File::Write(uint64_t off, uint32_t size, const void *buf, ResponseHandler *h, uint16_t to)
+XRootDStatus File::Write(uint64_t off, uint32_t size, const void *buf, ResponseHandler *h, xrdcl_timeout_t to)
 {
-    REAL("_ZN5XrdCl4File5WriteEmjPKvPNS_15ResponseHandlerEt",
-        File *, uint64_t, uint32_t, const void *, ResponseHandler *, uint16_t);
+    REAL("_ZN5XrdCl4File5WriteEmjPKvPNS_15ResponseHandlerE",
+        File *, uint64_t, uint32_t, const void *, ResponseHandler *, xrdcl_timeout_t);
     return run_async("Write", h,
         [&] { return rw_info(this, DARSHAN_XRDCL_OP_WRITE, off, size); },
         [&](ResponseHandler *x) { return real(this, off, size, buf, x, to); });
 }
 
 XRootDStatus File::PgWrite(uint64_t off, uint32_t size, const void *buf,
-    std::vector<uint32_t> &cksums, uint16_t to)
+    std::vector<uint32_t> &cksums, xrdcl_timeout_t to)
 {
-    REAL("_ZN5XrdCl4File7PgWriteEmjPKvRSt6vectorIjSaIjEEt",
-        File *, uint64_t, uint32_t, const void *, std::vector<uint32_t> &, uint16_t);
+    REAL("_ZN5XrdCl4File7PgWriteEmjPKvRSt6vectorIjSaIjEE",
+        File *, uint64_t, uint32_t, const void *, std::vector<uint32_t> &, xrdcl_timeout_t);
     return run_sync("PgWrite",
         [&] { return real(this, off, size, buf, cksums, to); },
         [&](bool ok, double t1, double t2) {
@@ -475,20 +500,20 @@ XRootDStatus File::PgWrite(uint64_t off, uint32_t size, const void *buf,
 }
 
 XRootDStatus File::PgWrite(uint64_t off, uint32_t size, const void *buf,
-    std::vector<uint32_t> &cksums, ResponseHandler *h, uint16_t to)
+    std::vector<uint32_t> &cksums, ResponseHandler *h, xrdcl_timeout_t to)
 {
-    REAL("_ZN5XrdCl4File7PgWriteEmjPKvRSt6vectorIjSaIjEEPNS_15ResponseHandlerEt",
+    REAL("_ZN5XrdCl4File7PgWriteEmjPKvRSt6vectorIjSaIjEEPNS_15ResponseHandlerE",
         File *, uint64_t, uint32_t, const void *, std::vector<uint32_t> &,
-        ResponseHandler *, uint16_t);
+        ResponseHandler *, xrdcl_timeout_t);
     return run_async("PgWrite", h,
         [&] { return rw_info(this, DARSHAN_XRDCL_OP_PGWRITE, off, size); },
         [&](ResponseHandler *x) { return real(this, off, size, buf, cksums, x, to); });
 }
 
-XRootDStatus File::WriteV(uint64_t off, const struct iovec *iov, int cnt, uint16_t to)
+XRootDStatus File::WriteV(uint64_t off, const struct iovec *iov, int cnt, xrdcl_timeout_t to)
 {
-    REAL("_ZN5XrdCl4File6WriteVEmPK5iovecit",
-        File *, uint64_t, const struct iovec *, int, uint16_t);
+    REAL("_ZN5XrdCl4File6WriteVEmPK5ioveci",
+        File *, uint64_t, const struct iovec *, int, xrdcl_timeout_t);
     return run_sync("WriteV",
         [&] { return real(this, off, iov, cnt, to); },
         [&](bool ok, double t1, double t2) {
@@ -496,10 +521,10 @@ XRootDStatus File::WriteV(uint64_t off, const struct iovec *iov, int cnt, uint16
                 iov_total(iov, cnt), ok, 0, t1, t2, 0); });
 }
 
-XRootDStatus File::WriteV(uint64_t off, const struct iovec *iov, int cnt, ResponseHandler *h, uint16_t to)
+XRootDStatus File::WriteV(uint64_t off, const struct iovec *iov, int cnt, ResponseHandler *h, xrdcl_timeout_t to)
 {
-    REAL("_ZN5XrdCl4File6WriteVEmPK5ioveciPNS_15ResponseHandlerEt",
-        File *, uint64_t, const struct iovec *, int, ResponseHandler *, uint16_t);
+    REAL("_ZN5XrdCl4File6WriteVEmPK5ioveciPNS_15ResponseHandlerE",
+        File *, uint64_t, const struct iovec *, int, ResponseHandler *, xrdcl_timeout_t);
     return run_async("WriteV", h,
         [&] { return rw_info(this, DARSHAN_XRDCL_OP_WRITEV, off, iov_total(iov, cnt)); },
         [&](ResponseHandler *x) { return real(this, off, iov, cnt, x, to); });
@@ -507,10 +532,10 @@ XRootDStatus File::WriteV(uint64_t off, const struct iovec *iov, int cnt, Respon
 
 /* ---- VectorRead / VectorWrite ---------------------------------------- */
 
-XRootDStatus File::VectorRead(const ChunkList &c, void *buf, VectorReadInfo *&vri, uint16_t to)
+XRootDStatus File::VectorRead(const ChunkList &c, void *buf, VectorReadInfo *&vri, xrdcl_timeout_t to)
 {
-    REAL("_ZN5XrdCl4File10VectorReadERKSt6vectorINS_9ChunkInfoESaIS2_EEPvRPNS_14VectorReadInfoEt",
-        File *, const ChunkList &, void *, VectorReadInfo *&, uint16_t);
+    REAL("_ZN5XrdCl4File10VectorReadERKSt6vectorINS_9ChunkInfoESaIS2_EEPvRPNS_14VectorReadInfoE",
+        File *, const ChunkList &, void *, VectorReadInfo *&, xrdcl_timeout_t);
     return run_sync("VectorRead",
         [&] { return real(this, c, buf, vri, to); },
         [&](bool ok, double t1, double t2) {
@@ -518,19 +543,19 @@ XRootDStatus File::VectorRead(const ChunkList &c, void *buf, VectorReadInfo *&vr
             dispatch(i, ok, 0, t1, t2); });
 }
 
-XRootDStatus File::VectorRead(const ChunkList &c, void *buf, ResponseHandler *h, uint16_t to)
+XRootDStatus File::VectorRead(const ChunkList &c, void *buf, ResponseHandler *h, xrdcl_timeout_t to)
 {
-    REAL("_ZN5XrdCl4File10VectorReadERKSt6vectorINS_9ChunkInfoESaIS2_EEPvPNS_15ResponseHandlerEt",
-        File *, const ChunkList &, void *, ResponseHandler *, uint16_t);
+    REAL("_ZN5XrdCl4File10VectorReadERKSt6vectorINS_9ChunkInfoESaIS2_EEPvPNS_15ResponseHandlerE",
+        File *, const ChunkList &, void *, ResponseHandler *, xrdcl_timeout_t);
     return run_async("VectorRead", h,
         [&] { return vector_info(this, 0, c); },
         [&](ResponseHandler *x) { return real(this, c, buf, x, to); });
 }
 
-XRootDStatus File::VectorWrite(const ChunkList &c, uint16_t to)
+XRootDStatus File::VectorWrite(const ChunkList &c, xrdcl_timeout_t to)
 {
-    REAL("_ZN5XrdCl4File11VectorWriteERKSt6vectorINS_9ChunkInfoESaIS2_EEt",
-        File *, const ChunkList &, uint16_t);
+    REAL("_ZN5XrdCl4File11VectorWriteERKSt6vectorINS_9ChunkInfoESaIS2_EE",
+        File *, const ChunkList &, xrdcl_timeout_t);
     return run_sync("VectorWrite",
         [&] { return real(this, c, to); },
         [&](bool ok, double t1, double t2) {
@@ -538,10 +563,10 @@ XRootDStatus File::VectorWrite(const ChunkList &c, uint16_t to)
             dispatch(i, ok, 0, t1, t2); });
 }
 
-XRootDStatus File::VectorWrite(const ChunkList &c, ResponseHandler *h, uint16_t to)
+XRootDStatus File::VectorWrite(const ChunkList &c, ResponseHandler *h, xrdcl_timeout_t to)
 {
-    REAL("_ZN5XrdCl4File11VectorWriteERKSt6vectorINS_9ChunkInfoESaIS2_EEPNS_15ResponseHandlerEt",
-        File *, const ChunkList &, ResponseHandler *, uint16_t);
+    REAL("_ZN5XrdCl4File11VectorWriteERKSt6vectorINS_9ChunkInfoESaIS2_EEPNS_15ResponseHandlerE",
+        File *, const ChunkList &, ResponseHandler *, xrdcl_timeout_t);
     return run_async("VectorWrite", h,
         [&] { return vector_info(this, 1, c); },
         [&](ResponseHandler *x) { return real(this, c, x, to); });
