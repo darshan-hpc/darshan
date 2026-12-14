@@ -181,7 +181,8 @@ struct darshan_base_record
     X(DARSHAN_HEATMAP_MOD,  "HEATMAP",    DARSHAN_HEATMAP_VER,   &heatmap_logutils) \
     X(DARSHAN_DFS_MOD,      "DFS",        DARSHAN_DFS_VER,       &dfs_logutils) \
     X(DARSHAN_DAOS_MOD,     "DAOS",       DARSHAN_DAOS_VER,      &daos_logutils) \
-    X(DARSHAN_XRDCL_MOD,    "XRDCL",      DARSHAN_XRDCL_VER,     &xrdcl_logutils)
+    X(DARSHAN_XRDCL_MOD,    "XRDCL",      DARSHAN_XRDCL_VER,     &xrdcl_logutils) \
+    X(DXT_XRDCL_MOD,        "DXT_XRDCL",  DXT_XRDCL_VER,         &dxt_xrdcl_logutils)
 
 /* unique identifiers to distinguish between available darshan modules */
 /* NOTES: - valid ids range from [0...DARSHAN_MAX_MODS-1]

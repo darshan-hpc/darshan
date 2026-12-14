@@ -47,11 +47,54 @@ top of the repository for the design.
 ## Result
 
 Last run: XRootD 5.8.4, GCC 15.2, non-MPI build, one local server:
-**83 checks passed, 0 failed.** This covers the plan's 6.1 to 6.8, including the
-optional monitoring-hook cross-check (6.7).
+**96 checks passed, 0 failed.** This covers the plan's 6.1 to 6.8, including the
+optional monitoring-hook cross-check (6.7), plus the DXT tracing checks in 6.9.
 
 The counters from `simple_client` match the table in the plan exactly, for both
 `root://` and `file://`. Full counters are in `sample-output.txt`.
+
+## DXT tracing (section 6.9)
+
+The `DXT_XRDCL` module records one trace segment per successful read or
+write, using the same on-disk format as `DXT_POSIX`/`DXT_MPIIO`. View it with
+`darshan-dxt-parser` or pydarshan (`report.records['DXT_XRDCL']`). It is off
+by default. Enable it with `DXT_ENABLE_IO_TRACE=1` (which turns on all DXT
+modules) or with `DARSHAN_MOD_ENABLE=DXT_XRDCL`.
+
+Section 6.9 checks:
+
+- **Off by default:** the plain 6.3 run produces no `DXT_XRDCL` data.
+- **`simple_client`:** 16 write segments (1 MiB in total) and 6 read
+  segments (8412 bytes in total). The 6 reads are the single `Read` plus one
+  segment for each of the 5 `VectorRead` chunks. All segments come from 1
+  thread.
+- **`async_client`:** 8 read segments (32 KiB in total), all from 1 thread.
+  The completions run on XrdCl worker threads, but each segment records the
+  thread that issued the operation.
+- **`darshan-parser`:** still prints the counters and skips the trace module.
+- **`darshan-convert`:** keeps all 22 segments.
+
+Design choices to review:
+
+1. **Vector operations become one segment per chunk.** All chunks of a call
+   share the call's start and end time. This matches the per-chunk
+   histogram/byte accounting of the counters. The catch is that
+   `darshan-dxt-parser` output shows more segments than there were calls.
+   The alternative is one segment per call, but a vector op has no single
+   offset to record.
+2. **Thread ID is the issuer's.** The wrappers capture `pthread_self()` when
+   an async operation is issued and pass it through the C API (new `tid`
+   argument on `darshan_xrdcl_record_rw`/`_vector`).
+3. **Segment order follows completion order** for async operations, the same
+   as the counters. Each segment's start time is when the operation was
+   issued, so sorting by start time recovers issue order.
+4. **Only successful reads and writes are traced.** Failures, metadata
+   operations and open/close are not.
+5. **DXT triggers don't apply.** `DXT_SMALL_IO_TRIGGER` and
+   `DXT_UNALIGNED_IO_TRIGGER` filter only POSIX/MPI-IO traces.
+6. **Only the module tables were updated in pydarshan.** The summary
+   report's DXT heat maps and the experimental DXT plots still only know
+   about `DXT_POSIX`/`DXT_MPIIO`.
 
 ## Observations
 

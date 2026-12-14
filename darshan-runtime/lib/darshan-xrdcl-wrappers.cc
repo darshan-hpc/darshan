@@ -20,6 +20,7 @@
 #include <XrdCl/XrdClFile.hh>
 #include <XrdCl/XrdClXRootDResponses.hh>
 #include <dlfcn.h>
+#include <pthread.h>
 #include <sys/uio.h>
 #include <cstdio>
 #include <cstdlib>
@@ -80,6 +81,7 @@ struct OpInfo
     std::string url;
     std::vector<uint64_t> offs;
     std::vector<uint32_t> lens;
+    uint64_t tid = 0;   /* issuing thread for DXT; 0 = the recording thread */
 };
 
 void dispatch(const OpInfo &i, bool ok, int is_async, double t1, double t2)
@@ -93,11 +95,11 @@ void dispatch(const OpInfo &i, bool ok, int is_async, double t1, double t2)
         darshan_xrdcl_record_close(i.fh, ok, is_async, t1, t2);
         break;
     case OpInfo::RW:
-        darshan_xrdcl_record_rw(i.fh, i.op, i.off, i.len, ok, is_async, t1, t2);
+        darshan_xrdcl_record_rw(i.fh, i.op, i.off, i.len, ok, is_async, t1, t2, i.tid);
         break;
     case OpInfo::VECTOR:
         darshan_xrdcl_record_vector(i.fh, i.is_write, (int)i.offs.size(),
-            i.offs.data(), i.lens.data(), ok, is_async, t1, t2);
+            i.offs.data(), i.lens.data(), ok, is_async, t1, t2, i.tid);
         break;
     case OpInfo::META:
         darshan_xrdcl_record_meta(i.fh, i.op, ok, is_async, t1, t2);
@@ -153,7 +155,11 @@ struct DarshanHandler : XrdCl::ResponseHandler
     double t1;
 
     DarshanHandler(XrdCl::ResponseHandler *h, OpInfo &&i)
-        : inner(h), info(std::move(i)), t1(darshan_xrdcl_wtime()) {}
+        : inner(h), info(std::move(i)), t1(darshan_xrdcl_wtime())
+    {
+        /* constructed on the issuing thread; completion runs elsewhere */
+        info.tid = (uint64_t)pthread_self();
+    }
 
     /* XrdCl delivers completions through either of these two entry points
      * (some code paths call HandleResponse directly), so both must record
@@ -380,7 +386,7 @@ XRootDStatus File::Read(uint64_t off, uint32_t size, void *buf, uint32_t &got, u
         [&] { return real(this, off, size, buf, got, to); },
         [&](bool ok, double t1, double t2) {
             darshan_xrdcl_record_rw(this, DARSHAN_XRDCL_OP_READ, off,
-                ok ? got : size, ok, 0, t1, t2); });
+                ok ? got : size, ok, 0, t1, t2, 0); });
 }
 
 XRootDStatus File::Read(uint64_t off, uint32_t size, void *buf, ResponseHandler *h, uint16_t to)
@@ -405,7 +411,7 @@ XRootDStatus File::PgRead(uint64_t off, uint32_t size, void *buf,
         [&] { return real(this, off, size, buf, cksums, got, to); },
         [&](bool ok, double t1, double t2) {
             darshan_xrdcl_record_rw(this, DARSHAN_XRDCL_OP_PGREAD, off,
-                ok ? got : size, ok, 0, t1, t2); });
+                ok ? got : size, ok, 0, t1, t2, 0); });
 }
 
 XRootDStatus File::PgRead(uint64_t off, uint32_t size, void *buf, ResponseHandler *h, uint16_t to)
@@ -425,7 +431,7 @@ XRootDStatus File::ReadV(uint64_t off, struct iovec *iov, int cnt, uint32_t &got
         [&] { return real(this, off, iov, cnt, got, to); },
         [&](bool ok, double t1, double t2) {
             darshan_xrdcl_record_rw(this, DARSHAN_XRDCL_OP_READV, off,
-                ok ? got : iov_total(iov, cnt), ok, 0, t1, t2); });
+                ok ? got : iov_total(iov, cnt), ok, 0, t1, t2, 0); });
 }
 
 XRootDStatus File::ReadV(uint64_t off, struct iovec *iov, int cnt, ResponseHandler *h, uint16_t to)
@@ -445,7 +451,7 @@ XRootDStatus File::Write(uint64_t off, uint32_t size, const void *buf, uint16_t 
     return run_sync("Write",
         [&] { return real(this, off, size, buf, to); },
         [&](bool ok, double t1, double t2) {
-            darshan_xrdcl_record_rw(this, DARSHAN_XRDCL_OP_WRITE, off, size, ok, 0, t1, t2); });
+            darshan_xrdcl_record_rw(this, DARSHAN_XRDCL_OP_WRITE, off, size, ok, 0, t1, t2, 0); });
 }
 
 XRootDStatus File::Write(uint64_t off, uint32_t size, const void *buf, ResponseHandler *h, uint16_t to)
@@ -465,7 +471,7 @@ XRootDStatus File::PgWrite(uint64_t off, uint32_t size, const void *buf,
     return run_sync("PgWrite",
         [&] { return real(this, off, size, buf, cksums, to); },
         [&](bool ok, double t1, double t2) {
-            darshan_xrdcl_record_rw(this, DARSHAN_XRDCL_OP_PGWRITE, off, size, ok, 0, t1, t2); });
+            darshan_xrdcl_record_rw(this, DARSHAN_XRDCL_OP_PGWRITE, off, size, ok, 0, t1, t2, 0); });
 }
 
 XRootDStatus File::PgWrite(uint64_t off, uint32_t size, const void *buf,
@@ -487,7 +493,7 @@ XRootDStatus File::WriteV(uint64_t off, const struct iovec *iov, int cnt, uint16
         [&] { return real(this, off, iov, cnt, to); },
         [&](bool ok, double t1, double t2) {
             darshan_xrdcl_record_rw(this, DARSHAN_XRDCL_OP_WRITEV, off,
-                iov_total(iov, cnt), ok, 0, t1, t2); });
+                iov_total(iov, cnt), ok, 0, t1, t2, 0); });
 }
 
 XRootDStatus File::WriteV(uint64_t off, const struct iovec *iov, int cnt, ResponseHandler *h, uint16_t to)

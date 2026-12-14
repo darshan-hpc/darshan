@@ -70,6 +70,26 @@ void dxt_mpiio_write(darshan_record_id rec_id, int64_t offset,
 void dxt_mpiio_read(darshan_record_id rec_id, int64_t offset,
         int64_t length, double start_time, double end_time);
 
+/* dxt_xrdcl_runtime_initialize()
+ *
+ * DXT function exposed to the XRDCL module for initializing DXT-XRDCL runtime.
+ */
+void dxt_xrdcl_runtime_initialize(void);
+
+/* dxt_xrdcl_write(), dxt_xrdcl_read()
+ *
+ * DXT function to trace an XrdCl::File write/read to file record 'rec_id'.
+ * Unlike the POSIX/MPIIO variants, the caller passes the thread id to
+ * record: XrdCl async operations complete (and are recorded) on an XrdCl
+ * worker thread, but the trace should name the thread that issued them.
+ */
+void dxt_xrdcl_write(darshan_record_id rec_id, int64_t offset,
+        int64_t length, double start_time, double end_time,
+        unsigned long pthread_id);
+void dxt_xrdcl_read(darshan_record_id rec_id, int64_t offset,
+        int64_t length, double start_time, double end_time,
+        unsigned long pthread_id);
+
 void dxt_posix_apply_trace_filter(struct dxt_trigger *trigger);
 
 #endif /* __DARSHAN_DXT_H */

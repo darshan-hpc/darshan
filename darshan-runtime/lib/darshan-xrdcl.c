@@ -10,7 +10,8 @@
  *
  * NOTE: operations are accounted for at completion time (which for async
  * operations is on an XrdCl thread), so the sequential/consecutive counters
- * follow completion order rather than issue order.
+ * follow completion order rather than issue order. The same holds for the
+ * order of DXT trace segments (each segment's start/end times are correct).
  */
 
 #define _XOPEN_SOURCE 500
@@ -29,6 +30,7 @@
 #include "uthash.h"
 #include "darshan.h"
 #include "darshan-common.h"
+#include "darshan-dxt.h"
 #include "darshan-xrdcl.h"
 
 /* runtime state kept for each file record. The same struct is reachable
@@ -279,9 +281,25 @@ void darshan_xrdcl_record_close(const void *fh, int ok, int is_async,
     XRDCL_POST_RECORD();
 }
 
+/* DXT: one segment per contiguous access, or per chunk of a vector op.
+ * Caller holds the XRDCL lock; dxt_xrdcl_* takes the DXT lock inside it,
+ * matching the POSIX -> DXT lock order.
+ */
+static void xrdcl_dxt_trace(struct xrdcl_file_record_ref *r, int is_write,
+    int64_t offset, int64_t length, double t1, double t2, uint64_t tid)
+{
+    darshan_record_id id = r->file_rec->base_rec.id;
+    unsigned long t = tid ? (unsigned long)tid : (unsigned long)pthread_self();
+
+    if(is_write)
+        dxt_xrdcl_write(id, offset, length, t1, t2, t);
+    else
+        dxt_xrdcl_read(id, offset, length, t1, t2, t);
+}
+
 void darshan_xrdcl_record_rw(const void *fh, enum darshan_xrdcl_op op,
     uint64_t offset, uint64_t length, int ok, int is_async,
-    double t1, double t2)
+    double t1, double t2, uint64_t tid)
 {
     struct xrdcl_file_record_ref *rec_ref;
     int is_write;
@@ -323,13 +341,15 @@ void darshan_xrdcl_record_rw(const void *fh, enum darshan_xrdcl_op op,
 
     xrdcl_account_access(rec_ref, is_write, (int64_t)offset, (int64_t)length);
     xrdcl_account_io_time(rec_ref, is_write, (int64_t)length, t1, t2);
+    xrdcl_dxt_trace(rec_ref, is_write, (int64_t)offset, (int64_t)length,
+        t1, t2, tid);
 
     XRDCL_POST_RECORD();
 }
 
 void darshan_xrdcl_record_vector(const void *fh, int is_write, int nseg,
     const uint64_t *offsets, const uint32_t *lengths, int ok, int is_async,
-    double t1, double t2)
+    double t1, double t2, uint64_t tid)
 {
     struct xrdcl_file_record_ref *rec_ref;
     int64_t *c;
@@ -371,6 +391,9 @@ void darshan_xrdcl_record_vector(const void *fh, int is_write, int nseg,
         xrdcl_account_access(rec_ref, is_write, (int64_t)offsets[i],
             (int64_t)lengths[i]);
         total += lengths[i];
+        /* every chunk gets its own DXT segment, all with the call's times */
+        xrdcl_dxt_trace(rec_ref, is_write, (int64_t)offsets[i],
+            (int64_t)lengths[i], t1, t2, tid);
     }
     /* time is attributed once for the whole call */
     xrdcl_account_io_time(rec_ref, is_write, total, t1, t2);
@@ -446,6 +469,9 @@ static void xrdcl_runtime_initialize(void)
         return;
     }
     memset(xrdcl_runtime, 0, sizeof(*xrdcl_runtime));
+
+    /* allow DXT module to initialize if needed */
+    dxt_xrdcl_runtime_initialize();
 }
 
 static struct xrdcl_file_record_ref *xrdcl_track_new_file_record(

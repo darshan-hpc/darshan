@@ -200,7 +200,7 @@ int main(int argc, char *argv[])
         for(i = 0; i < DARSHAN_KNOWN_MODULE_COUNT; i++)
         {
             /* skip the DXT modules -- we won't be diff'ing traces */
-            if(i == DXT_POSIX_MOD || i == DXT_MPIIO_MOD)
+            if(DARSHAN_MOD_IS_DXT(i))
                 continue;
 
             /* TODO: skip modules that don't have the same format version, for now */

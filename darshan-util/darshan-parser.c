@@ -326,7 +326,7 @@ int main(int argc, char **argv)
             continue;
         }
         /* always ignore DXT modules -- those have a standalone parsing utility */
-        else if (i == DXT_POSIX_MOD || i == DXT_MPIIO_MOD)
+        else if (DARSHAN_MOD_IS_DXT(i))
             continue;
         /* currently only POSIX, MPIIO, STDIO, and DAOS modules support non-base
          * parsing

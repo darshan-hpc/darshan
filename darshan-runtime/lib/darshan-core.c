@@ -2638,7 +2638,7 @@ int darshan_core_register_module(
 
     /* set module structure to register with Darshan core */
     mod->mod_funcs = mod_funcs;
-    if((mod_id != DXT_POSIX_MOD) && (mod_id != DXT_MPIIO_MOD))
+    if(!DARSHAN_MOD_IS_DXT(mod_id))
     {
         /* for traditional (non-DXT) modules, calculate how many module records
          * we can satisfy given our current global memory usage and set up
@@ -2768,7 +2768,7 @@ void *darshan_core_register_record(
     }
 
     __darshan_core->mod_array[mod_id]->rec_mem_avail -= rec_size;
-    if((mod_id != DXT_POSIX_MOD) && (mod_id != DXT_MPIIO_MOD))
+    if(!DARSHAN_MOD_IS_DXT(mod_id))
     {
         /* traditional (non-DXT) modules need to provide a record
          * pointer back to caller and update internal module structures

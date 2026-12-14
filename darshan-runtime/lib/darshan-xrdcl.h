@@ -34,6 +34,9 @@ double darshan_xrdcl_wtime(void);
  *  - fh is the XrdCl::File* used only as an opaque hash key
  *  - ok != 0 means the operation completed successfully
  *  - is_async != 0 means the caller used an async overload
+ *  - tid (rw/vector only) is the pthread id of the thread that issued the
+ *    call, for DXT tracing; 0 means "the calling thread". Async completions
+ *    run on XrdCl worker threads, so the wrappers capture the issuer's id.
  */
 void darshan_xrdcl_record_open(const void *fh, const char *url, int ok,
                                int is_async, double t1, double t2);
@@ -42,12 +45,14 @@ void darshan_xrdcl_record_close(const void *fh, int ok, int is_async,
 /* contiguous read/write: READ, PGREAD, READV, WRITE, PGWRITE, WRITEV */
 void darshan_xrdcl_record_rw(const void *fh, enum darshan_xrdcl_op op,
                              uint64_t offset, uint64_t length, int ok,
-                             int is_async, double t1, double t2);
+                             int is_async, double t1, double t2,
+                             uint64_t tid);
 /* VectorRead/VectorWrite: nseg chunks */
 void darshan_xrdcl_record_vector(const void *fh, int is_write, int nseg,
                                  const uint64_t *offsets,
                                  const uint32_t *lengths, int ok,
-                                 int is_async, double t1, double t2);
+                                 int is_async, double t1, double t2,
+                                 uint64_t tid);
 /* STAT, SYNC, TRUNCATE */
 void darshan_xrdcl_record_meta(const void *fh, enum darshan_xrdcl_op op,
                                int ok, int is_async, double t1, double t2);

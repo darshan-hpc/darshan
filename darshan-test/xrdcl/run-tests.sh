@@ -267,6 +267,58 @@ parse_log "$WORK/log-dis" > "$WORK/dis.parsed" || bad "no log"
 if grep -q '^XRDCL' "$WORK/dis.parsed"; then bad "XRDCL records present although disabled"; else ok "no XRDCL records"; fi
 
 # ---------------------------------------------------------------------------
+section "6.9 DXT tracing (DXT_XRDCL module)"
+DXTPARSER=$DARSHAN_INSTALL/bin/darshan-dxt-parser
+
+# dxt_hdr <dxt-parsed> <field>   -> value of "# DXT, <field>: <value>"
+dxt_hdr() { grep -o "$2: [0-9]*" "$1" | head -1 | awk '{print $NF}'; }
+# dxt_sum <dxt-parsed> write|read   -> total length of those segments
+dxt_sum() { awk -v k="$2" '$1=="X_XRDCL" && $3==k {s+=$6} END{print s+0}' "$1"; }
+dxt_expect() {  # label actual expected
+    if [ "$2" = "$3" ]; then ok "$1 = $3"; else bad "$1 = ${2:-<missing>}, expected $3"; fi
+}
+
+# off by default: the plain 6.3 run must not have produced DXT_XRDCL data
+if grep -q '^# DXT_XRDCL module' <("$PARSER" "$(ls -t "$WORK"/log-root/*.darshan | head -1)"); then
+    bad "DXT_XRDCL data present without enabling DXT"
+else ok "DXT_XRDCL is off by default"; fi
+
+# sync client, enabled the legacy way
+DXT_ENABLE_IO_TRACE=1 run_darshan "$WORK/log-dxt" "$HERE/simple_client" "$URL" > /dev/null 2>&1 \
+    || bad "simple_client failed with DXT enabled"
+L=$(ls -t "$WORK"/log-dxt/*.darshan 2>/dev/null | head -1)
+"$DXTPARSER" "$L" | sed -n '/^# DXT_XRDCL module data/,$p' > "$WORK/dxt.parsed"
+if grep -q "file_name: ${RNAME}\$" "$WORK/dxt.parsed"; then ok "trace record named $RNAME"
+else bad "no DXT_XRDCL trace for $RNAME"; fi
+dxt_expect "write_count"            "$(dxt_hdr "$WORK/dxt.parsed" write_count)" 16
+dxt_expect "read_count (1 + 5 vector chunks)" "$(dxt_hdr "$WORK/dxt.parsed" read_count)" 6
+dxt_expect "bytes in write segments" "$(dxt_sum "$WORK/dxt.parsed" write)" 1048576
+dxt_expect "bytes in read segments"  "$(dxt_sum "$WORK/dxt.parsed" read)" 8412
+dxt_expect "number of threads"       "$(dxt_hdr "$WORK/dxt.parsed" 'number of threads')" 1
+# darshan-parser must still show the counters and skip the trace module
+"$PARSER" "$L" > "$WORK/dxt-base.parsed"
+expect_eq "$WORK/dxt-base.parsed" XRDCL "$RNAME" XRDCL_WRITES 16
+if grep -q '^DXT_XRDCL' "$WORK/dxt-base.parsed"; then bad "darshan-parser printed DXT records"
+else ok "darshan-parser skips DXT_XRDCL"; fi
+
+# async client, enabled by module name. Completions run on XrdCl threads,
+# but every segment must carry the (single) issuing thread's id.
+DARSHAN_MOD_ENABLE=DXT_XRDCL run_darshan "$WORK/log-dxt-async" "$HERE/async_client" "$URL" \
+    > /dev/null 2>&1 || bad "async_client failed with DXT enabled"
+"$DXTPARSER" "$(ls -t "$WORK"/log-dxt-async/*.darshan | head -1)" |
+    sed -n '/^# DXT_XRDCL module data/,$p' > "$WORK/dxt-async.parsed"
+dxt_expect "async read_count"        "$(dxt_hdr "$WORK/dxt-async.parsed" read_count)" 8
+dxt_expect "async bytes in read segments" "$(dxt_sum "$WORK/dxt-async.parsed" read)" 32768
+dxt_expect "async number of threads (issuer only)" \
+    "$(dxt_hdr "$WORK/dxt-async.parsed" 'number of threads')" 1
+
+# the trace module must survive darshan-convert
+"$DARSHAN_INSTALL/bin/darshan-convert" "$L" "$WORK/converted.darshan" > /dev/null 2>&1
+if [ "$("$DXTPARSER" "$WORK/converted.darshan" | sed -n '/^# DXT_XRDCL module data/,$p' |
+        grep -c '^ X_XRDCL')" = 22 ]; then ok "darshan-convert keeps all 22 segments"
+else bad "darshan-convert lost DXT_XRDCL segments"; fi
+
+# ---------------------------------------------------------------------------
 echo
 echo "passed: $PASS   failed: $FAIL"
 [ $FAIL -eq 0 ]

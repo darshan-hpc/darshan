@@ -146,7 +146,7 @@ class DarshanRecordCollection(collections.abc.MutableSequence):
         if mod in ['LUSTRE']:
             for i, rec in enumerate(records):
                 pass
-        elif mod in ['DXT_POSIX', 'DXT_MPIIO']:
+        elif mod in ['DXT_POSIX', 'DXT_MPIIO', 'DXT_XRDCL']:
             ids = set()
             ranks = set()
             hostnames = set()
@@ -214,7 +214,7 @@ class DarshanRecordCollection(collections.abc.MutableSequence):
 
         if mod in ['LUSTRE']:
             raise NotImplementedError
-        elif mod in ['DXT_POSIX', 'DXT_MPIIO']:
+        elif mod in ['DXT_POSIX', 'DXT_MPIIO', 'DXT_XRDCL']:
             raise NotImplementedError
         else:
             for i, rec in enumerate(records):
@@ -228,7 +228,7 @@ class DarshanRecordCollection(collections.abc.MutableSequence):
         counters = self.report.counters[self.mod]
         if mod in ['LUSTRE']:
             raise NotImplementedError
-        elif mod in ['DXT_POSIX', 'DXT_MPIIO']:
+        elif mod in ['DXT_POSIX', 'DXT_MPIIO', 'DXT_XRDCL']:
             # format already in a dict format, but may offer switches for expansion
             logger.warn("WARNING: The output of DarshanRecordCollection.to_dict() may change in the future.")
         else:
@@ -267,7 +267,7 @@ class DarshanRecordCollection(collections.abc.MutableSequence):
 
             records = {"components": counter_df}
 
-        elif mod in ['DXT_POSIX', 'DXT_MPIIO']:
+        elif mod in ['DXT_POSIX', 'DXT_MPIIO', 'DXT_XRDCL']:
             for rec in records:
                 rec['read_segments'] = pd.DataFrame(rec['read_segments'])
                 rec['write_segments'] = pd.DataFrame(rec['write_segments'])
@@ -653,7 +653,7 @@ class DarshanReport(object):
             None
 
         """
-        unsupported =  ['DXT_POSIX', 'DXT_MPIIO', 'LUSTRE', 'APMPI', 'APXC', 'HEATMAP']
+        unsupported =  ['DXT_POSIX', 'DXT_MPIIO', 'DXT_XRDCL', 'LUSTRE', 'APMPI', 'APXC', 'HEATMAP']
 
         if mod in unsupported:
             if warnings:
@@ -843,7 +843,7 @@ class DarshanReport(object):
                 logger.warning(f" Skipping. Log does not contain data for mod: {mod}")
             return
 
-        supported =  ['DXT_POSIX', 'DXT_MPIIO']
+        supported =  ['DXT_POSIX', 'DXT_MPIIO', 'DXT_XRDCL']
 
         if mod not in supported:
             if warnings:

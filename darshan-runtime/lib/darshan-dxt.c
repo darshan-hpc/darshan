@@ -125,6 +125,9 @@ extern struct darshan_posix_file *darshan_posix_rec_id_to_file(
 
 static struct dxt_runtime *dxt_posix_runtime = NULL;
 static struct dxt_runtime *dxt_mpiio_runtime = NULL;
+#ifdef DARSHAN_XRDCL
+static struct dxt_runtime *dxt_xrdcl_runtime = NULL;
+#endif
 static pthread_mutex_t dxt_runtime_mutex =
             PTHREAD_RECURSIVE_MUTEX_INITIALIZER_NP;
 
@@ -405,6 +408,69 @@ void dxt_mpiio_read(darshan_record_id rec_id, int64_t offset,
 
     DXT_UNLOCK();
 }
+
+#ifdef DARSHAN_XRDCL
+/* XRDCL tracing uses the generic helpers at the end of this file, which take
+ * the runtime and module id as arguments. (POSIX and MPIIO still use their
+ * own copies of the same logic.)
+ */
+static struct dxt_runtime *dxt_generic_runtime_initialize(
+    darshan_module_id mod_id, darshan_module_funcs mod_funcs);
+static void dxt_generic_trace(struct dxt_runtime *runtime,
+    darshan_module_id mod_id, int is_write, darshan_record_id rec_id,
+    int64_t offset, int64_t length, double start_time, double end_time,
+    unsigned long pthread_id);
+static void dxt_generic_output(struct dxt_runtime *runtime,
+    void **dxt_buf, int *dxt_buf_sz);
+static void dxt_generic_cleanup(struct dxt_runtime **runtime_p);
+
+static void dxt_xrdcl_output(void **dxt_buf, int *dxt_buf_sz)
+{
+    dxt_generic_output(dxt_xrdcl_runtime, dxt_buf, dxt_buf_sz);
+}
+
+static void dxt_xrdcl_cleanup(void)
+{
+    dxt_generic_cleanup(&dxt_xrdcl_runtime);
+}
+
+void dxt_xrdcl_runtime_initialize()
+{
+    darshan_module_funcs mod_funcs = {
+#ifdef HAVE_MPI
+    .mod_redux_func = NULL,
+#endif
+    .mod_output_func = &dxt_xrdcl_output,
+    .mod_cleanup_func = &dxt_xrdcl_cleanup
+    };
+    struct dxt_runtime *rt;
+
+    rt = dxt_generic_runtime_initialize(DXT_XRDCL_MOD, mod_funcs);
+    DXT_LOCK();
+    dxt_xrdcl_runtime = rt;
+    DXT_UNLOCK();
+}
+
+void dxt_xrdcl_write(darshan_record_id rec_id, int64_t offset,
+        int64_t length, double start_time, double end_time,
+        unsigned long pthread_id)
+{
+    DXT_LOCK();
+    dxt_generic_trace(dxt_xrdcl_runtime, DXT_XRDCL_MOD, 1, rec_id, offset,
+        length, start_time, end_time, pthread_id);
+    DXT_UNLOCK();
+}
+
+void dxt_xrdcl_read(darshan_record_id rec_id, int64_t offset,
+        int64_t length, double start_time, double end_time,
+        unsigned long pthread_id)
+{
+    DXT_LOCK();
+    dxt_generic_trace(dxt_xrdcl_runtime, DXT_XRDCL_MOD, 0, rec_id, offset,
+        length, start_time, end_time, pthread_id);
+    DXT_UNLOCK();
+}
+#endif /* DARSHAN_XRDCL */
 
 static void dxt_posix_filter_traces_iterator(void *rec_ref_p, void *user_ptr)
 {
@@ -958,6 +1024,194 @@ static void dxt_mpiio_cleanup()
 
     return;
 }
+
+#ifdef DARSHAN_XRDCL
+/*******************************************************************
+ *  generic DXT helpers, parameterized by runtime and module id    *
+ *  (currently used by XRDCL only)                                 *
+ *******************************************************************/
+
+static struct dxt_runtime *dxt_generic_runtime_initialize(
+    darshan_module_id mod_id, darshan_module_funcs mod_funcs)
+{
+    size_t rec_count = DXT_IO_TRACE_MEM_MAX / DXT_DEF_RECORD_SIZE;
+    struct dxt_runtime *rt;
+    int ret;
+
+    ret = darshan_core_register_module(mod_id, mod_funcs,
+        DXT_DEF_RECORD_SIZE, &rec_count, &dxt_my_rank, NULL);
+    if(ret < 0)
+        return(NULL);
+
+    rt = calloc(1, sizeof(*rt));
+    if(!rt)
+    {
+        darshan_core_unregister_module(mod_id);
+        return(NULL);
+    }
+    rt->mem_allocated = rec_count * DXT_DEF_RECORD_SIZE;
+    return(rt);
+}
+
+/* caller holds DXT_LOCK */
+static struct dxt_file_record_ref *dxt_generic_track_new_file_record(
+    struct dxt_runtime *runtime, darshan_module_id mod_id,
+    darshan_record_id rec_id)
+{
+    struct dxt_file_record_ref *rec_ref;
+    struct dxt_file_record *file_rec;
+
+    rec_ref = calloc(1, sizeof(*rec_ref));
+    if(!rec_ref)
+        return(NULL);
+
+    if(!darshan_add_record_ref(&(runtime->rec_id_hash), &rec_id,
+            sizeof(darshan_record_id), rec_ref))
+    {
+        free(rec_ref);
+        return(NULL);
+    }
+
+    /* NOTE: register_record() does not allocate DXT memory, it only checks
+     * that there is enough left; the record name was already registered by
+     * the base (non-DXT) module
+     */
+    file_rec = NULL;
+    if(darshan_core_register_record(rec_id,
+            darshan_core_lookup_record_name(rec_id), mod_id,
+            sizeof(*file_rec), NULL) != NULL)
+        file_rec = calloc(1, sizeof(*file_rec));
+    if(!file_rec)
+    {
+        darshan_delete_record_ref(&(runtime->rec_id_hash), &rec_id,
+            sizeof(darshan_record_id));
+        free(rec_ref);
+        return(NULL);
+    }
+
+    runtime->file_rec_count++;
+    runtime->mem_used += sizeof(*file_rec);
+
+    file_rec->base_rec.id = rec_id;
+    file_rec->base_rec.rank = dxt_my_rank;
+    gethostname(file_rec->hostname, HOSTNAME_SIZE);
+    rec_ref->file_rec = file_rec;
+
+    return(rec_ref);
+}
+
+/* caller holds DXT_LOCK */
+static void dxt_generic_trace(struct dxt_runtime *runtime,
+    darshan_module_id mod_id, int is_write, darshan_record_id rec_id,
+    int64_t offset, int64_t length, double start_time, double end_time,
+    unsigned long pthread_id)
+{
+    struct dxt_file_record_ref *rec_ref;
+    segment_info *seg;
+    int64_t *count;
+
+    if(!runtime || runtime->frozen)
+        return;
+
+    rec_ref = darshan_lookup_record_ref(runtime->rec_id_hash, &rec_id,
+        sizeof(darshan_record_id));
+    if(!rec_ref)
+        rec_ref = dxt_generic_track_new_file_record(runtime, mod_id, rec_id);
+    if(!rec_ref)
+        return;
+
+    if(is_write)
+    {
+        check_wr_trace_buf(rec_ref, mod_id, runtime);
+        count = &rec_ref->file_rec->write_count;
+        if(*count == rec_ref->write_available_buf)
+            return; /* out of memory for trace segments */
+        seg = &rec_ref->write_traces[*count];
+    }
+    else
+    {
+        check_rd_trace_buf(rec_ref, mod_id, runtime);
+        count = &rec_ref->file_rec->read_count;
+        if(*count == rec_ref->read_available_buf)
+            return; /* out of memory for trace segments */
+        seg = &rec_ref->read_traces[*count];
+    }
+
+    seg->offset = offset;
+    seg->length = length;
+    seg->start_time = start_time;
+    seg->end_time = end_time;
+    seg->pthread_id = pthread_id;
+    *count += 1;
+}
+
+static void dxt_generic_serialize(void *rec_ref_p, void *user_ptr)
+{
+    struct dxt_file_record_ref *rec_ref = (struct dxt_file_record_ref *)rec_ref_p;
+    struct dxt_runtime *runtime = (struct dxt_runtime *)user_ptr;
+    struct dxt_file_record *file_rec = rec_ref->file_rec;
+    int64_t wc = file_rec->write_count;
+    int64_t rc = file_rec->read_count;
+    char *p;
+
+    if(wc == 0 && rc == 0)
+        return;
+
+    /* buffer format: dxt_file_record + write_traces + read_traces */
+    p = runtime->record_buf + runtime->record_buf_size;
+    memcpy(p, file_rec, sizeof(*file_rec));
+    p += sizeof(*file_rec);
+    memcpy(p, rec_ref->write_traces, wc * sizeof(segment_info));
+    p += wc * sizeof(segment_info);
+    memcpy(p, rec_ref->read_traces, rc * sizeof(segment_info));
+
+    runtime->record_buf_size +=
+        sizeof(*file_rec) + (wc + rc) * sizeof(segment_info);
+}
+
+static void dxt_generic_output(struct dxt_runtime *runtime,
+    void **dxt_buf, int *dxt_buf_sz)
+{
+    DXT_LOCK();
+    assert(runtime);
+
+    *dxt_buf_sz = 0;
+    /* stop tracing even if we can't produce output; late async
+     * completions must not touch the trace buffers after this point
+     */
+    runtime->frozen = 1;
+
+    runtime->record_buf = calloc(1, runtime->mem_allocated);
+    if(runtime->record_buf)
+    {
+        runtime->record_buf_size = 0;
+        darshan_iter_record_refs(runtime->rec_id_hash,
+            dxt_generic_serialize, runtime);
+        *dxt_buf = runtime->record_buf;
+        *dxt_buf_sz = runtime->record_buf_size;
+    }
+
+    DXT_UNLOCK();
+}
+
+static void dxt_generic_cleanup(struct dxt_runtime **runtime_p)
+{
+    struct dxt_runtime *runtime;
+
+    DXT_LOCK();
+    runtime = *runtime_p;
+    assert(runtime);
+
+    free(runtime->record_buf);
+    darshan_iter_record_refs(runtime->rec_id_hash,
+        dxt_free_record_data, NULL);
+    darshan_clear_record_refs(&(runtime->rec_id_hash), 1);
+
+    free(runtime);
+    *runtime_p = NULL;
+    DXT_UNLOCK();
+}
+#endif /* DARSHAN_XRDCL */
 
 /*
  * Local variables:
