@@ -72,6 +72,8 @@ _mod_names = [
     "HEATMAP",
     "DFS",
     "DAOS",
+    "XRDCL",
+    "DXT_XRDCL",
 ]
 def mod_name_to_idx(mod_name):
     return _mod_names.index(mod_name)
@@ -80,6 +82,7 @@ _structdefs = {
     "BG/Q": "struct darshan_bgq_record **",
     "DXT_MPIIO": "struct dxt_file_record **",
     "DXT_POSIX": "struct dxt_file_record **",
+    "DXT_XRDCL": "struct dxt_file_record **",
     "HEATMAP": "struct darshan_heatmap_record **",
     "H5F": "struct darshan_hdf5_file **",
     "H5D": "struct darshan_hdf5_dataset **",
@@ -90,6 +93,7 @@ _structdefs = {
     "POSIX": "struct darshan_posix_file **",
     "DFS": "struct darshan_dfs_file **",
     "DAOS": "struct darshan_daos_object **",
+    "XRDCL": "struct darshan_xrdcl_file **",
     "STDIO": "struct darshan_stdio_file **",
     "APXC-HEADER": "struct darshan_apxc_header_record **",
     "APXC-PERF": "struct darshan_apxc_perf_record **",
@@ -342,7 +346,7 @@ def log_get_record(log, mod, dtype='numpy'):
         rec = _log_get_lustre_record(log, dtype=dtype)
     elif mod in ['HEATMAP']:
         rec = _log_get_heatmap_record(log)
-    elif mod in ['DXT_POSIX', 'DXT_MPIIO']:
+    elif mod in ['DXT_POSIX', 'DXT_MPIIO', 'DXT_XRDCL']:
         rec = log_get_dxt_record(log, mod, dtype=dtype)
     else:
         rec = log_get_generic_record(log, mod, dtype=dtype)

@@ -540,6 +540,16 @@ POSIX modules, using a default memory limit of 2 MiB for each module (DXT_POSIX
 and DXT_MPIIO). Memory usage and a number of other aspects of DXT tracing can
 be configured as described in section :ref:`Sec Conf Runtime`.
 
+If Darshan was built with ``--enable-xrdcl-mod``, ``DXT_ENABLE_IO_TRACE`` also
+enables the DXT_XRDCL module, which traces reads and writes made through the
+XRootD client library (``XrdCl::File``). It can be enabled on its own with
+``DARSHAN_MOD_ENABLE=DXT_XRDCL``. Each chunk of a ``VectorRead`` or
+``VectorWrite`` call is traced as its own segment, and all chunks of one call
+share that call's start and end time. Segments for asynchronous operations are
+recorded when the operation completes, so they appear in completion order. They
+carry the ID of the thread that issued the operation. The DXT small-I/O and
+unaligned-I/O triggers do not apply to DXT_XRDCL.
+
 Using AutoPerf instrumentation modules
 ==============================================================================
 

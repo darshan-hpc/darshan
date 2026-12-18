@@ -95,6 +95,7 @@ void darshan_init_config(struct darshan_config *cfg)
     /* enable all modules except DXT by default */
     DARSHAN_MOD_FLAG_SET(cfg->mod_disabled, DXT_POSIX_MOD);
     DARSHAN_MOD_FLAG_SET(cfg->mod_disabled, DXT_MPIIO_MOD);
+    DARSHAN_MOD_FLAG_SET(cfg->mod_disabled, DXT_XRDCL_MOD);
 #ifndef DARSHAN_BGQ
     DARSHAN_MOD_FLAG_SET(cfg->mod_disabled, DARSHAN_BGQ_MOD);
 #endif
@@ -103,6 +104,9 @@ void darshan_init_config(struct darshan_config *cfg)
 #endif
 #ifndef DARSHAN_LUSTRE
     DARSHAN_MOD_FLAG_SET(cfg->mod_disabled, DARSHAN_LUSTRE_MOD);
+#endif
+#ifndef DARSHAN_XRDCL
+    DARSHAN_MOD_FLAG_SET(cfg->mod_disabled, DARSHAN_XRDCL_MOD);
 #endif
 #ifndef DARSHAN_HDF5
     DARSHAN_MOD_FLAG_SET(cfg->mod_disabled, DARSHAN_H5F_MOD);
@@ -407,6 +411,7 @@ void darshan_parse_config_env(struct darshan_config *cfg)
     {
         DARSHAN_MOD_FLAG_SET(cfg->mod_enabled_flags, DXT_POSIX_MOD);
         DARSHAN_MOD_FLAG_SET(cfg->mod_enabled_flags, DXT_MPIIO_MOD);
+        DARSHAN_MOD_FLAG_SET(cfg->mod_enabled_flags, DXT_XRDCL_MOD);
     }
     envstr = getenv("DARSHAN_DXT_SMALL_IO_TRIGGER");
     if(envstr)

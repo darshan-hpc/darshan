@@ -104,6 +104,13 @@ struct darshan_dfs_file
     unsigned char cont_uuid[16];
 };
 
+struct darshan_xrdcl_file
+{
+    struct darshan_base_record base_rec;
+    int64_t counters[59];
+    double fcounters[15];
+};
+
 struct darshan_daos_object
 {
     struct darshan_base_record base_rec;
@@ -228,6 +235,8 @@ extern char *dfs_counter_names[];
 extern char *dfs_f_counter_names[];
 extern char *daos_counter_names[];
 extern char *daos_f_counter_names[];
+extern char *xrdcl_counter_names[];
+extern char *xrdcl_f_counter_names[];
 extern char *stdio_counter_names[];
 extern char *stdio_f_counter_names[];
 

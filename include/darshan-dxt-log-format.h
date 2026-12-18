@@ -9,8 +9,16 @@
 /* current DXT log format version */
 #define DXT_POSIX_VER 2
 #define DXT_MPIIO_VER 3
+#define DXT_XRDCL_VER 1
 
 #define HOSTNAME_SIZE 64
+
+/* DXT modules allocate and serialize their own (variable-length) records;
+ * darshan-core and the utilities treat them specially. NOTE: the module ids
+ * are defined in darshan-log-format.h, after this header is included.
+ */
+#define DARSHAN_MOD_IS_DXT(id) \
+    ((id) == DXT_POSIX_MOD || (id) == DXT_MPIIO_MOD || (id) == DXT_XRDCL_MOD)
 
 /*
  * DXT, the segment_info structure maintains detailed Segment IO tracing

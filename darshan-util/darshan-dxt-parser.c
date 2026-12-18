@@ -172,7 +172,8 @@ int main(int argc, char **argv)
     }
 
     /* just exit if there is no DXT data in this log file */
-    if(fd->mod_map[DXT_POSIX_MOD].len == 0 && fd->mod_map[DXT_MPIIO_MOD].len == 0)
+    if(fd->mod_map[DXT_POSIX_MOD].len == 0 && fd->mod_map[DXT_MPIIO_MOD].len == 0 &&
+       fd->mod_map[DXT_XRDCL_MOD].len == 0)
     {
         printf("\n# no DXT module data available for this Darshan log.\n");
         goto cleanup;
@@ -200,7 +201,7 @@ int main(int argc, char **argv)
             continue;
         }
 
-        if (i == DXT_POSIX_MOD || i == DXT_MPIIO_MOD) {
+        if (DARSHAN_MOD_IS_DXT(i)) {
             printf("\n# ***************************************************\n");
             printf("# %s module data\n", darshan_module_names[i]);
             printf("# ***************************************************\n");
@@ -318,6 +319,9 @@ int main(int argc, char **argv)
                                          lustre_rec_ref, fd->mod_ver);
             } else if (i == DXT_MPIIO_MOD){
                 dxt_log_print_mpiio_file(mod_buf, rec_name, mnt_pt, fs_type,
+                                         fd->mod_ver);
+            } else if (i == DXT_XRDCL_MOD) {
+                dxt_log_print_xrdcl_file(mod_buf, rec_name, mnt_pt, fs_type,
                                          fd->mod_ver);
             }
 

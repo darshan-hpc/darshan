@@ -28,6 +28,13 @@ static int dxt_log_put_posix_file(darshan_fd fd, void* dxt_posix_buf);
 static int dxt_log_get_mpiio_file(darshan_fd fd, void** dxt_mpiio_buf_p);
 static int dxt_log_put_mpiio_file(darshan_fd fd, void* dxt_mpiio_buf);
 
+static int dxt_log_get_xrdcl_file(darshan_fd fd, void** dxt_xrdcl_buf_p);
+static int dxt_log_put_xrdcl_file(darshan_fd fd, void* dxt_xrdcl_buf);
+static void dxt_log_print_noop(void *file_rec,
+            char *file_name, char *mnt_pt, char *fs_type)
+{
+}
+
 static void dxt_log_print_posix_file_darshan(void *file_rec,
             char *file_name, char *mnt_pt, char *fs_type);
 static void dxt_log_print_mpiio_file_darshan(void *file_rec,
@@ -51,6 +58,16 @@ struct darshan_mod_logutil_funcs dxt_mpiio_logutils =
     .log_get_record = &dxt_log_get_mpiio_file,
     .log_put_record = &dxt_log_put_mpiio_file,
     .log_print_record = &dxt_log_print_mpiio_file_darshan,
+    .log_print_description = NULL,
+    .log_print_diff = NULL,
+    .log_agg_records = NULL,
+};
+
+struct darshan_mod_logutil_funcs dxt_xrdcl_logutils =
+{
+    .log_get_record = &dxt_log_get_xrdcl_file,
+    .log_put_record = &dxt_log_put_xrdcl_file,
+    .log_print_record = &dxt_log_print_noop,
     .log_print_description = NULL,
     .log_print_diff = NULL,
     .log_agg_records = NULL,
@@ -327,6 +344,85 @@ static int dxt_log_put_mpiio_file(darshan_fd fd, void* dxt_mpiio_buf)
     ret = darshan_log_put_mod(fd, DXT_MPIIO_MOD, file_rec,
                 rec_size, DXT_MPIIO_VER);
     if(ret < 0)
+        return(-1);
+
+    return(0);
+}
+
+/* DXT_XRDCL has only ever had one format version, which already includes
+ * the pthread id in segment_info, so no legacy conversion is needed here.
+ */
+static int dxt_log_get_xrdcl_file(darshan_fd fd, void** dxt_xrdcl_buf_p)
+{
+    struct dxt_file_record *rec = *((struct dxt_file_record **)dxt_xrdcl_buf_p);
+    struct dxt_file_record tmp_rec;
+    int64_t io_trace_size;
+    size_t rw_count;
+    int ret;
+
+    if(fd->mod_map[DXT_XRDCL_MOD].len == 0)
+        return(0);
+
+    if(fd->mod_ver[DXT_XRDCL_MOD] == 0 ||
+        fd->mod_ver[DXT_XRDCL_MOD] > DXT_XRDCL_VER)
+    {
+        fprintf(stderr, "Error: Invalid DXT XRDCL module version number (got %d)\n",
+            fd->mod_ver[DXT_XRDCL_MOD]);
+        return(-1);
+    }
+
+    ret = darshan_log_get_mod(fd, DXT_XRDCL_MOD, &tmp_rec,
+                sizeof(struct dxt_file_record));
+    if(ret < 0)
+        return(-1);
+    else if(ret < sizeof(struct dxt_file_record))
+        return(0);
+
+    if(fd->swap_flag)
+        dxt_swap_file_record(&tmp_rec);
+
+    rw_count = tmp_rec.write_count + tmp_rec.read_count;
+
+    if(*dxt_xrdcl_buf_p == NULL)
+    {
+        rec = malloc(sizeof(struct dxt_file_record) + rw_count * sizeof(segment_info));
+        if(!rec)
+            return(-1);
+    }
+    memcpy(rec, &tmp_rec, sizeof(struct dxt_file_record));
+
+    ret = 1;
+    if(rw_count > 0)
+    {
+        io_trace_size = rw_count * sizeof(segment_info);
+        if(darshan_log_get_mod(fd, DXT_XRDCL_MOD,
+                (char *)rec + sizeof(struct dxt_file_record),
+                io_trace_size) < io_trace_size)
+            ret = -1;
+        else if(fd->swap_flag)
+            dxt_swap_segments(rec);
+    }
+
+    if(*dxt_xrdcl_buf_p == NULL)
+    {
+        if(ret == 1)
+            *dxt_xrdcl_buf_p = rec;
+        else
+            free(rec);
+    }
+
+    return(ret);
+}
+
+static int dxt_log_put_xrdcl_file(darshan_fd fd, void* dxt_xrdcl_buf)
+{
+    struct dxt_file_record *file_rec =
+                (struct dxt_file_record *)dxt_xrdcl_buf;
+    int rec_size = sizeof(struct dxt_file_record) + (sizeof(segment_info) *
+        (file_rec->write_count + file_rec->read_count));
+
+    if(darshan_log_put_mod(fd, DXT_XRDCL_MOD, file_rec,
+            rec_size, DXT_XRDCL_VER) < 0)
         return(-1);
 
     return(0);
@@ -625,6 +721,43 @@ void dxt_log_print_mpiio_file(void *mpiio_file_rec, char *file_name,
     }
 
     return;
+}
+
+void dxt_log_print_xrdcl_file(void *xrdcl_file_rec, char *file_name,
+    char *mnt_pt, char *fs_type, uint32_t *mod_ver)
+{
+    struct dxt_file_record *file_rec =
+                (struct dxt_file_record *)xrdcl_file_rec;
+    int64_t write_count = file_rec->write_count;
+    int64_t read_count = file_rec->read_count;
+    segment_info *io_trace = (segment_info *)
+        ((char *)file_rec + sizeof(struct dxt_file_record));
+    int64_t rank = file_rec->base_rec.rank;
+    int nthreads = 1;
+    int64_t i;
+
+    if(write_count + read_count > 0)
+        nthreads = count_nthreads(io_trace, write_count + read_count);
+
+    printf("\n# DXT, file_id: %" PRIu64 ", file_name: %s\n",
+        file_rec->base_rec.id, file_name);
+    printf("# DXT, rank: %" PRId64 ", hostname: %s\n", rank, file_rec->hostname);
+    printf("# DXT, number of threads: %d\n", nthreads);
+    printf("# DXT, write_count: %" PRId64 ", read_count: %" PRId64 "\n",
+                write_count, read_count);
+    printf("# DXT, mnt_pt: %s, fs_type: %s\n", mnt_pt, fs_type);
+    printf("# Module    Rank  Wt/Rd  Segment          Offset          Length    Start(s)      End(s)   Pthread-ID\n");
+
+    for(i = 0; i < write_count + read_count; i++)
+    {
+        int is_write = (i < write_count);
+        printf("%8s%8" PRId64 "%7s%9" PRId64 "%16" PRId64 "%16" PRId64 "%12.4f%12.4f   %4lu\n",
+            "X_XRDCL", rank, is_write ? "write" : "read",
+            is_write ? i : i - write_count,
+            io_trace[i].offset, io_trace[i].length,
+            io_trace[i].start_time, io_trace[i].end_time,
+            io_trace[i].pthread_id);
+    }
 }
 
 /*

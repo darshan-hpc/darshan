@@ -2332,7 +2332,11 @@ static int darshan_core_name_is_excluded(const char *name, darshan_module_id mod
     if(!name)
         return(0);
 
-    /* set flag if this module's record names are based on file paths */
+    /* set flag if this module's record names are based on file paths
+     * NOTE: XRDCL record names are URLs (e.g. root://host//path), which are
+     * treated as paths here; the default exclusions are prefix matches on
+     * directories like "/etc/", so they never match a URL.
+     */
     name_is_path = 1;
     if((mod_id == DARSHAN_APMPI_MOD) ||
        (mod_id == DARSHAN_HEATMAP_MOD) || (mod_id == DARSHAN_MDHIM_MOD))
@@ -2634,7 +2638,7 @@ int darshan_core_register_module(
 
     /* set module structure to register with Darshan core */
     mod->mod_funcs = mod_funcs;
-    if((mod_id != DXT_POSIX_MOD) && (mod_id != DXT_MPIIO_MOD))
+    if(!DARSHAN_MOD_IS_DXT(mod_id))
     {
         /* for traditional (non-DXT) modules, calculate how many module records
          * we can satisfy given our current global memory usage and set up
@@ -2764,7 +2768,7 @@ void *darshan_core_register_record(
     }
 
     __darshan_core->mod_array[mod_id]->rec_mem_avail -= rec_size;
-    if((mod_id != DXT_POSIX_MOD) && (mod_id != DXT_MPIIO_MOD))
+    if(!DARSHAN_MOD_IS_DXT(mod_id))
     {
         /* traditional (non-DXT) modules need to provide a record
          * pointer back to caller and update internal module structures
@@ -2834,6 +2838,22 @@ extern int (*__real_vfprintf)(FILE *stream, const char *format, va_list);
 #else
 extern int __real_vfprintf(FILE *stream, const char *format, va_list);
 #endif
+int darshan_core_get_job_ident(int64_t *jobid, int64_t *start_time_sec)
+{
+    int ret = -1;
+
+    __DARSHAN_CORE_LOCK();
+    if(__darshan_core && __darshan_core->log_job_p)
+    {
+        *jobid = __darshan_core->log_job_p->jobid;
+        *start_time_sec = __darshan_core->log_job_p->start_time_sec;
+        ret = 0;
+    }
+    __DARSHAN_CORE_UNLOCK();
+
+    return(ret);
+}
+
 void darshan_core_fprintf(
     FILE *stream, const char *format, ...)
 {

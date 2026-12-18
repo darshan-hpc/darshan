@@ -457,7 +457,7 @@ int main(int argc, char **argv)
         /* for dxt, don't use static record buffer and instead have
          * darshan-logutils malloc us memory for the trace data
          */
-        if(i == DXT_POSIX_MOD || i == DXT_MPIIO_MOD)
+        if(DARSHAN_MOD_IS_DXT(i))
         {
             tmp_mod_buf = NULL;
         }
@@ -477,7 +477,7 @@ int main(int argc, char **argv)
                 ret = mod_logutils[i]->log_put_record(outfile, tmp_mod_buf);
                 if(ret < 0)
                 {
-                    if(i == DXT_POSIX_MOD || i == DXT_MPIIO_MOD)
+                    if(DARSHAN_MOD_IS_DXT(i))
                         free(tmp_mod_buf);
                     darshan_log_close(infile);
                     darshan_log_close(outfile);
@@ -486,7 +486,7 @@ int main(int argc, char **argv)
                 }
             }
 
-            if(i == DXT_POSIX_MOD || i == DXT_MPIIO_MOD)
+            if(DARSHAN_MOD_IS_DXT(i))
             {
                 free(tmp_mod_buf);
                 tmp_mod_buf = NULL;

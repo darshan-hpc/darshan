@@ -50,6 +50,10 @@ else
    AC_DEFINE([HAVE_MPI], [], [Define if build is MPI-enabled])
 fi
 
+# a C++ compiler is only needed by the optional XRDCL module, but AC_PROG_CXX
+# must be expanded unconditionally (and before LT_INIT) for libtool/automake
+AC_PROG_CXX
+
 # LT_INIT must be called after CC has been set
 LT_INIT([disable-static])
 
@@ -627,6 +631,36 @@ if test "x$enable_darshan_runtime" = xyes ; then
          [], [AC_MSG_ERROR([mdhim requested but headers cannot be found])])
    fi
 
+   # XRDCL module (XRootD client library, XrdCl::File)
+   AC_ARG_ENABLE([xrdcl-mod],
+      [AS_HELP_STRING([--enable-xrdcl-mod],
+                      [Enable XRootD client (XrdCl) module])],
+      [], [enable_xrdcl_mod=no]
+   )
+   AC_ARG_WITH([xrootd],
+      [AS_HELP_STRING([--with-xrootd=DIR],
+                      [XRootD installation prefix (for the XRDCL module)])]
+   )
+   XRDCL_CPPFLAGS=
+   if test "x$enable_xrdcl_mod" = xyes ; then
+      if test "x$ac_cv_prog_cxx_works" = xno || test "x$CXX" = x ; then
+         AC_MSG_ERROR([XRDCL module requested but no C++ compiler was found])
+      fi
+      if test "x$with_xrootd" != x && test "x$with_xrootd" != xyes ; then
+         XRDCL_CPPFLAGS="-I$with_xrootd/include/xrootd"
+      else
+         XRDCL_CPPFLAGS="-I/usr/include/xrootd"
+      fi
+      AC_LANG_PUSH([C++])
+      save_CPPFLAGS="$CPPFLAGS"
+      CPPFLAGS="$CPPFLAGS $XRDCL_CPPFLAGS"
+      AC_CHECK_HEADER([XrdCl/XrdClFile.hh], [],
+         [AC_MSG_ERROR([XRDCL module requested but XrdCl/XrdClFile.hh not found (try --with-xrootd=DIR)])])
+      CPPFLAGS="$save_CPPFLAGS"
+      AC_LANG_POP([C++])
+   fi
+   AC_SUBST(XRDCL_CPPFLAGS)
+
    # inform about LDMS installs not found in default locations
    AC_ARG_WITH([ldms],
       [AS_HELP_STRING([--with-ldms@<:@=DIR@:>@],
@@ -991,6 +1025,7 @@ else
    enable_bgq_mod=no
    enable_lustre_mod=no
    enable_mdhim_mod=no
+   enable_xrdcl_mod=no
    enable_ldms_mod=no
    with_log_path=
    with_jobid_env=
@@ -1050,6 +1085,7 @@ AM_CONDITIONAL(BUILD_PNETCDF_MODULE,[test "x$enable_pnetcdf_mod" = xyes])
 AM_CONDITIONAL(BUILD_BGQ_MODULE,    [test "x$enable_bgq_mod"     = xyes])
 AM_CONDITIONAL(BUILD_LUSTRE_MODULE, [test "x$enable_lustre_mod"  = xyes])
 AM_CONDITIONAL(BUILD_MDHIM_MODULE,  [test "x$enable_mdhim_mod"   = xyes])
+AM_CONDITIONAL(BUILD_XRDCL_MODULE,  [test "x$enable_xrdcl_mod"   = xyes])
 AM_CONDITIONAL(BUILD_APMPI_MODULE,  [test "x$enable_apmpi_mod"   = xyes])
 AM_CONDITIONAL(BUILD_HEATMAP_MODULE,[test "x$enable_heatmap_mod" = xyes])
 AM_CONDITIONAL(BUILD_DAOS_MODULE,   [test "x$enable_daos_mod"    = xyes])
@@ -1130,6 +1166,7 @@ if test "x$enable_darshan_runtime" = xyes ; then
            DAOS          module support  - $enable_daos_mod
            BG/Q          module support  - $enable_bgq_mod
            MDHIM         module support  - $enable_mdhim_mod
+           XRDCL         module support  - $enable_xrdcl_mod
            HEATMAP       module support  - $enable_heatmap_mod
            LDMS          runtime module  - $enable_ldms_mod
            Memory alignment in bytes     - $with_mem_align

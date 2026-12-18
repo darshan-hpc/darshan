@@ -363,6 +363,16 @@ void *darshan_core_register_record(
 char *darshan_core_lookup_record_name(
     darshan_record_id rec_id);
 
+/* darshan_core_get_job_ident
+ *
+ * Returns this process's job id and job start time (unix seconds), as
+ * stored in the log header. Under MPI the header's start time is later
+ * reduced to the minimum across ranks, so it can end up slightly earlier
+ * than the value returned here. Returns 0 on success, -1 if Darshan is not
+ * initialized.
+ */
+int darshan_core_get_job_ident(int64_t *jobid, int64_t *start_time_sec);
+
 /* darshan_core_disabled_instrumentation
  *
  * Returns true (1) if Darshan has currently disabled instrumentation,

@@ -1392,7 +1392,7 @@ The output format for each individual I/O operation segment is:
 
       # Module    Rank  Wt/Rd  Segment          Offset       Length    Start(s)      End(s)
 
-* Module: corresponding DXT module (DXT_POSIX or DXT_MPIIO)
+* Module: corresponding DXT module (DXT_POSIX, DXT_MPIIO or DXT_XRDCL)
 * Rank: process rank responsible for I/O operation
 * Wt/Rd: whether the operation was a write or read
 * Segment: The operation number for this segment (first operation is segment 0)
