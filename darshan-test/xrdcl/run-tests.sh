@@ -11,6 +11,9 @@
 #   XROOTD_PREFIX    XRootD install prefix (default: spack location -i xrootd)
 #   URL_BASE         server URL (default: root://localhost:11094/)
 #   MONITOR_LIB      libmonitor_plugin.so for the optional cross-check (6.7)
+#   REDIR_URL_BASE   a redirector that sends opens of URL_BASE's files to
+#                    another server, for the optional redirect test (6.11);
+#                    e.g. xrootd-sandbox/server/conf/xrootd-redir.cfg
 set -u
 
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -102,7 +105,10 @@ check_simple_client() {   # parsed name
     expect_eq  "$p" XRDCL "$n" XRDCL_READS 1
     expect_eq  "$p" XRDCL "$n" XRDCL_VECTOR_READS 1
     expect_eq  "$p" XRDCL "$n" XRDCL_VECTOR_READ_SEGS 5
+    expect_eq  "$p" XRDCL "$n" XRDCL_VECTOR_READ_BYTES 8156
     expect_eq  "$p" XRDCL "$n" XRDCL_BYTES_READ 8412
+    expect_eq  "$p" XRDCL "$n" XRDCL_REDIRECTED_OPENS 0
+    expect_eq  "$p" XRDCL "$n" XRDCL_SERVER_CHANGES 0
     expect_eq  "$p" XRDCL "$n" XRDCL_SIZE_READ_100_1K 4
     expect_eq  "$p" XRDCL "$n" XRDCL_SIZE_READ_1K_10K 2
     expect_eq  "$p" XRDCL "$n" XRDCL_MAX_BYTE_READ 1048499
@@ -317,6 +323,49 @@ dxt_expect "async number of threads (issuer only)" \
 if [ "$("$DXTPARSER" "$WORK/converted.darshan" | sed -n '/^# DXT_XRDCL module data/,$p' |
         grep -c '^ X_XRDCL')" = 22 ]; then ok "darshan-convert keeps all 22 segments"
 else bad "darshan-convert lost DXT_XRDCL segments"; fi
+
+# ---------------------------------------------------------------------------
+section "6.10 MonInfo tag for server-side monitoring"
+# The module hands XrdCl a MonInfo tag built from the log header, so the
+# server's monitoring stream can be joined back to this log.
+DARSHAN_XRDCL_DEBUG=1 run_darshan "$WORK/log-tag" "$HERE/simple_client" "$URL" \
+    > "$WORK/tag.out" 2>&1 || bad "simple_client failed"
+parse_log "$WORK/log-tag" > "$WORK/tag.parsed" || bad "no log"
+JOBID=$(awk '/^# jobid:/ {print $3}' "$WORK/tag.parsed")
+START=$(awk '/^# start_time:/ {print $3}' "$WORK/tag.parsed")
+TAG=$(sed -n 's/^darshan-xrdcl: MonInfo=\([^ ]*\) (set)$/\1/p' "$WORK/tag.out")
+if [ -n "$TAG" ] && [ "$TAG" = "darshan:$JOBID:0:$START" ]; then
+    ok "MonInfo tag $TAG matches the log header"
+else bad "MonInfo tag '${TAG}' vs header darshan:$JOBID:0:$START"; fi
+XRD_MONINFO=mine DARSHAN_XRDCL_DEBUG=1 run_darshan "$WORK/log-tag2" "$HERE/simple_client" "$URL" \
+    > "$WORK/tag2.out" 2>&1 || bad "simple_client failed"
+if grep -q 'MonInfo already set to "mine"' "$WORK/tag2.out"; then
+    ok "a user-set XRD_MONINFO is left alone"
+else bad "user-set XRD_MONINFO was not respected"; fi
+DARSHAN_XRDCL_MONINFO=0 DARSHAN_XRDCL_DEBUG=1 run_darshan "$WORK/log-tag3" "$HERE/simple_client" "$URL" \
+    > "$WORK/tag3.out" 2>&1 || bad "simple_client failed"
+if grep -q 'MonInfo' "$WORK/tag3.out"; then bad "DARSHAN_XRDCL_MONINFO=0 still set a tag"
+else ok "DARSHAN_XRDCL_MONINFO=0 disables the tag"; fi
+
+# ---------------------------------------------------------------------------
+section "6.11 redirected opens (optional)"
+if [ -n "${REDIR_URL_BASE:-}" ]; then
+    # add a user name too: it must not appear in the record name
+    RURL=$(sed 's#^\([a-z]*://\)#\1xrdcltest@#' <<< "${REDIR_URL_BASE}/client_test.dat")
+    run_darshan "$WORK/log-redir" "$HERE/simple_client" "$RURL" > "$WORK/redir.out" 2>&1 \
+        || bad "simple_client via redirector failed"
+    parse_log "$WORK/log-redir" > "$WORK/redir.parsed" || bad "no log"
+    DNAME=$(names "$WORK/redir.parsed" XRDCL)
+    info "asked for $RURL, record name: $DNAME"
+    if [ -n "$DNAME" ] && [ "$DNAME" != "$RURL" ] && ! grep -q '@' <<< "$DNAME"; then
+        ok "record is named after the data server, without user info"
+    else bad "unexpected record name for a redirected open"; fi
+    expect_eq "$WORK/redir.parsed" XRDCL "$DNAME" XRDCL_OPENS 2
+    expect_eq "$WORK/redir.parsed" XRDCL "$DNAME" XRDCL_REDIRECTED_OPENS 2
+    expect_eq "$WORK/redir.parsed" XRDCL "$DNAME" XRDCL_BYTES_READ 8412
+else
+    info "skipped: set REDIR_URL_BASE to a redirector (see xrootd-sandbox/server/conf/xrootd-redir.cfg)"
+fi
 
 # ---------------------------------------------------------------------------
 echo

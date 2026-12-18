@@ -2838,6 +2838,22 @@ extern int (*__real_vfprintf)(FILE *stream, const char *format, va_list);
 #else
 extern int __real_vfprintf(FILE *stream, const char *format, va_list);
 #endif
+int darshan_core_get_job_ident(int64_t *jobid, int64_t *start_time_sec)
+{
+    int ret = -1;
+
+    __DARSHAN_CORE_LOCK();
+    if(__darshan_core && __darshan_core->log_job_p)
+    {
+        *jobid = __darshan_core->log_job_p->jobid;
+        *start_time_sec = __darshan_core->log_job_p->start_time_sec;
+        ret = 0;
+    }
+    __DARSHAN_CORE_UNLOCK();
+
+    return(ret);
+}
+
 void darshan_core_fprintf(
     FILE *stream, const char *format, ...)
 {

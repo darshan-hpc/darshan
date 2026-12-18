@@ -128,7 +128,9 @@ static int darshan_log_get_xrdcl_file(darshan_fd fd, void** xrdcl_buf_p)
     if(fd->mod_map[DARSHAN_XRDCL_MOD].len == 0)
         return(0);
 
-    if(fd->mod_ver[DARSHAN_XRDCL_MOD] == 0 ||
+    /* version 1 (unreleased development logs) had a different counter
+     * layout and is not translated */
+    if(fd->mod_ver[DARSHAN_XRDCL_MOD] < DARSHAN_XRDCL_VER ||
         fd->mod_ver[DARSHAN_XRDCL_MOD] > DARSHAN_XRDCL_VER)
     {
         fprintf(stderr, "Error: Invalid XRDCL module version number (got %d)\n",
@@ -235,6 +237,10 @@ static void darshan_log_print_xrdcl_description(int ver)
     printf("#   XRDCL_PGREADS/PGWRITES/READVS/WRITEVS: subsets of READS/WRITES that used PgRead/PgWrite or iovec ReadV/WriteV.\n");
     printf("#   XRDCL_VECTOR_READS/WRITES: VectorRead/VectorWrite calls (not included in READS/WRITES).\n");
     printf("#   XRDCL_VECTOR_READ_SEGS/WRITE_SEGS: total chunks over all vector calls.\n");
+    printf("#   XRDCL_VECTOR_READ_BYTES: bytes read by VectorRead (subset of XRDCL_BYTES_READ).\n");
+    printf("#   XRDCL_REDIRECTED_OPENS: opens served by a different host:port than the URL named.\n");
+    printf("#   XRDCL_SERVER_CHANGES: closes where error recovery had moved the file to another server.\n");
+    printf("#   Record names are the URL of the server that served the open (after redirects).\n");
     printf("#   XRDCL_ERRORS: operations that completed with a non-OK status.\n");
     printf("#   XRDCL_ASYNC_OPS: operations issued through an async (ResponseHandler) overload.\n");
     printf("#   XRDCL_BYTES_*: total bytes read and written (vector chunks included).\n");
@@ -399,11 +405,14 @@ static void darshan_log_agg_xrdcl_files(void *rec, void *agg_rec, int init_flag)
         switch(i)
         {
             case XRDCL_OPENS:
+            case XRDCL_REDIRECTED_OPENS:
+            case XRDCL_SERVER_CHANGES:
             case XRDCL_READS:
             case XRDCL_PGREADS:
             case XRDCL_READVS:
             case XRDCL_VECTOR_READS:
             case XRDCL_VECTOR_READ_SEGS:
+            case XRDCL_VECTOR_READ_BYTES:
             case XRDCL_WRITES:
             case XRDCL_PGWRITES:
             case XRDCL_WRITEVS:

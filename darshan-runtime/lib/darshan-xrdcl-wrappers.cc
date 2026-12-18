@@ -18,12 +18,17 @@
  */
 
 #include <XrdCl/XrdClFile.hh>
+#include <XrdCl/XrdClFileSystem.hh>
+#include <XrdCl/XrdClEnv.hh>
 #include <XrdCl/XrdClXRootDResponses.hh>
 #include <dlfcn.h>
 #include <pthread.h>
 #include <sys/uio.h>
 #include <cstdio>
 #include <cstdlib>
+#include <atomic>
+#include <cstring>
+#include <mutex>
 #include <string>
 #include <type_traits>
 #include <typeinfo>
@@ -86,6 +91,26 @@ template <class F> F resolve(const char *sym)
     return reinterpret_cast<F>(p);
 }
 
+/* XrdCl's "LastURL" property for an open File: the URL of the data server
+ * it is talking to (after redirects), including the query string. Empty if
+ * the File is not open. Safe to call from an open completion: XrdCl drops
+ * the File's state lock before it calls the user's handler.
+ */
+std::string last_url(const void *fh)
+{
+    using get_prop_t = bool (*)(const XrdCl::File *, const std::string &,
+                                std::string &);
+    static auto get_prop = resolve<get_prop_t>(
+        "_ZNK5XrdCl4File11GetPropertyERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERS6_");
+    std::string v;
+    if(get_prop)
+    {
+        try { get_prop(static_cast<const XrdCl::File *>(fh), "LastURL", v); }
+        catch(...) { v.clear(); }
+    }
+    return v;
+}
+
 /* Everything needed to report one operation to the C module. All data is
  * copied, because by the time an async completion runs the caller's
  * arguments may be gone.
@@ -108,10 +133,12 @@ void dispatch(const OpInfo &i, bool ok, int is_async, double t1, double t2)
     switch(i.kind)
     {
     case OpInfo::OPEN:
-        darshan_xrdcl_record_open(i.fh, i.url.c_str(), ok, is_async, t1, t2);
+        darshan_xrdcl_record_open(i.fh, i.url.c_str(),
+            ok ? last_url(i.fh).c_str() : nullptr, ok, is_async, t1, t2);
         break;
     case OpInfo::CLOSE:
-        darshan_xrdcl_record_close(i.fh, ok, is_async, t1, t2);
+        /* for a close, url holds LastURL as of when the close was issued */
+        darshan_xrdcl_record_close(i.fh, i.url.c_str(), ok, is_async, t1, t2);
         break;
     case OpInfo::RW:
         darshan_xrdcl_record_rw(i.fh, i.op, i.off, i.len, ok, is_async, t1, t2, i.tid);
@@ -133,7 +160,8 @@ OpInfo open_info(const void *fh, const std::string &url)
 }
 OpInfo close_info(const void *fh)
 {
-    return OpInfo{OpInfo::CLOSE, fh, DARSHAN_XRDCL_OP_READ, 0, 0, 0, {}, {}, {}};
+    return OpInfo{OpInfo::CLOSE, fh, DARSHAN_XRDCL_OP_READ, 0, 0, 0,
+                  last_url(fh), {}, {}};
 }
 OpInfo rw_info(const void *fh, darshan_xrdcl_op op, uint64_t off, uint64_t len)
 {
@@ -285,6 +313,81 @@ XrdCl::XRootDStatus run_async(const char *name, XrdCl::ResponseHandler *h,
     return st;
 }
 
+/* Tag this process's XRootD sessions so server-side monitoring can be tied
+ * back to this Darshan log. XrdCl sends its "MonInfo" setting as xrd.info in
+ * every login request, and the server copies it into the "&y=" field of the
+ * user record in its UDP monitoring stream. The tag must therefore be in
+ * place before the first login, whichever API triggers it, so this runs from
+ * the File and FileSystem constructors (every XrdCl data or namespace
+ * operation needs one of them) as well as from Open. Sessions logged in some
+ * other way (e.g. a bare CopyProcess that never builds either) go untagged.
+ *
+ * A user-set XRD_MONINFO wins: XrdCl::Env::PutString refuses to override a
+ * value imported from the environment. DARSHAN_XRDCL_MONINFO=0 turns this off.
+ *
+ * If Darshan or XrdCl is not initialized yet (objects built during static
+ * initialization) nothing is marked done, so a later call tries again.
+ *
+ * Like the File methods, the Env calls go through dlsym so that libdarshan
+ * takes no link-time dependency on libXrdCl.
+ */
+void set_moninfo_once()
+{
+    static std::atomic<bool> done{false};
+    static std::mutex mu;
+    if(done.load(std::memory_order_acquire))
+        return;
+    std::lock_guard<std::mutex> guard(mu);
+    if(done.load(std::memory_order_relaxed))
+        return;
+
+    const char *e = getenv("DARSHAN_XRDCL_MONINFO");
+    if(e && strcmp(e, "0") == 0)
+    {
+        done.store(true, std::memory_order_release);
+        return;
+    }
+    char tag[300];
+    if(darshan_xrdcl_moninfo_tag(tag, sizeof(tag)) != 0)
+        return;     /* Darshan not ready (or module disabled): retry later */
+
+    using get_env_t = XrdCl::Env *(*)();
+    using get_str_t = bool (*)(XrdCl::Env *, const std::string &,
+                               std::string &);
+    using put_str_t = bool (*)(XrdCl::Env *, const std::string &,
+                               const std::string &);
+    static auto get_env = resolve<get_env_t>(
+        "_ZN5XrdCl10DefaultEnv6GetEnvEv");
+    static auto get_str = resolve<get_str_t>(
+        "_ZN5XrdCl3Env9GetStringERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERS6_");
+    static auto put_str = resolve<put_str_t>(
+        "_ZN5XrdCl3Env9PutStringERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_");
+    if(!get_env || !get_str || !put_str)
+    {
+        done.store(true, std::memory_order_release);   /* never will work */
+        return;
+    }
+    XrdCl::Env *env = get_env();
+    if(!env)
+        return;     /* XrdCl not initialized yet: retry later */
+
+    std::string cur;
+    if(get_str(env, "MonInfo", cur) && !cur.empty())
+    {
+        if(dbg_on())
+            fprintf(stderr, "darshan-xrdcl: MonInfo already set to "
+                    "\"%s\", leaving it\n", cur.c_str());
+    }
+    else
+    {
+        bool ok = put_str(env, "MonInfo", tag);
+        if(dbg_on())
+            fprintf(stderr, "darshan-xrdcl: MonInfo=%s (%s)\n", tag,
+                    ok ? "set" : "refused");
+    }
+    done.store(true, std::memory_order_release);
+}
+
 }  // namespace
 
 /* Resolve the real function (once) and bail out with an error status if
@@ -311,10 +414,12 @@ XRootDStatus File::Open(const std::string &url, OpenFlags::Flags f,
 {
     REAL("_ZN5XrdCl4File4OpenERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_9OpenFlags5FlagsENS_6Access4ModeE",
         File *, const std::string &, OpenFlags::Flags, Access::Mode, xrdcl_timeout_t);
+    set_moninfo_once();
     return run_sync("Open",
         [&] { return real(this, url, f, m, to); },
         [&](bool ok, double t1, double t2) {
-            darshan_xrdcl_record_open(this, url.c_str(), ok, 0, t1, t2); });
+            darshan_xrdcl_record_open(this, url.c_str(),
+                ok ? last_url(this).c_str() : nullptr, ok, 0, t1, t2); });
 }
 
 XRootDStatus File::Open(const std::string &url, OpenFlags::Flags f,
@@ -322,6 +427,7 @@ XRootDStatus File::Open(const std::string &url, OpenFlags::Flags f,
 {
     REAL("_ZN5XrdCl4File4OpenERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_9OpenFlags5FlagsENS_6Access4ModeEPNS_15ResponseHandlerE",
         File *, const std::string &, OpenFlags::Flags, Access::Mode, ResponseHandler *, xrdcl_timeout_t);
+    set_moninfo_once();
     return run_async("Open", h,
         [&] { return open_info(this, url); },
         [&](ResponseHandler *x) { return real(this, url, f, m, x, to); });
@@ -332,10 +438,12 @@ XRootDStatus File::Open(const std::string &url, OpenFlags::Flags f,
 XRootDStatus File::Close(xrdcl_timeout_t to)
 {
     REAL("_ZN5XrdCl4File5CloseE", File *, xrdcl_timeout_t);
+    /* the server may differ from open time if XrdCl recovered elsewhere */
+    std::string cur = xrdcl_depth ? std::string() : last_url(this);
     return run_sync("Close",
         [&] { return real(this, to); },
         [&](bool ok, double t1, double t2) {
-            darshan_xrdcl_record_close(this, ok, 0, t1, t2); });
+            darshan_xrdcl_record_close(this, cur.c_str(), ok, 0, t1, t2); });
 }
 
 XRootDStatus File::Close(ResponseHandler *h, xrdcl_timeout_t to)
@@ -573,3 +681,75 @@ XRootDStatus File::VectorWrite(const ChunkList &c, ResponseHandler *h, xrdcl_tim
 }
 
 }  // namespace XrdCl
+
+/* ---- File / FileSystem constructors ----------------------------------- */
+/*
+ * Interposed only to set the MonInfo tag before the first login (see
+ * set_moninfo_once). They are plain functions carrying the mangled names of
+ * the complete-object (C1) constructors rather than C++ constructor
+ * definitions, so the compiler adds no member initialization of its own:
+ * the real constructor does all of it on the same 'this'. Base-object (C2)
+ * calls, which only a class derived from File/FileSystem would make, are
+ * not interposed and simply go untagged.
+ */
+
+namespace {
+template <class F> F resolve_ctor(const char *sym)
+{
+    F f = resolve<F>(sym);
+    if(!f)
+        abort();    /* cannot construct the object; continuing would crash */
+    return f;
+}
+}  // namespace
+
+extern "C" {
+void darshan_xrdcl_File_ctor(XrdCl::File *self, bool plugins)
+    __asm__("_ZN5XrdCl4FileC1Eb");
+void darshan_xrdcl_File_ctor_virt(XrdCl::File *self,
+    XrdCl::File::VirtRedirect virt, bool plugins)
+    __asm__("_ZN5XrdCl4FileC1ENS0_12VirtRedirectEb");
+void darshan_xrdcl_File_ctor_str(XrdCl::File *self, const std::string &s,
+    bool plugins)
+    __asm__("_ZN5XrdCl4FileC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEb");
+void darshan_xrdcl_FileSystem_ctor(XrdCl::FileSystem *self,
+    const XrdCl::URL &url, bool plugins)
+    __asm__("_ZN5XrdCl10FileSystemC1ERKNS_3URLEb");
+}
+
+void darshan_xrdcl_File_ctor(XrdCl::File *self, bool plugins)
+{
+    static auto real = resolve_ctor<void (*)(XrdCl::File *, bool)>(
+        "_ZN5XrdCl4FileC1Eb");
+    set_moninfo_once();
+    real(self, plugins);
+}
+
+void darshan_xrdcl_File_ctor_virt(XrdCl::File *self,
+    XrdCl::File::VirtRedirect virt, bool plugins)
+{
+    static auto real = resolve_ctor<void (*)(XrdCl::File *,
+        XrdCl::File::VirtRedirect, bool)>(
+        "_ZN5XrdCl4FileC1ENS0_12VirtRedirectEb");
+    set_moninfo_once();
+    real(self, virt, plugins);
+}
+
+void darshan_xrdcl_File_ctor_str(XrdCl::File *self, const std::string &s,
+    bool plugins)
+{
+    static auto real = resolve_ctor<void (*)(XrdCl::File *,
+        const std::string &, bool)>(
+        "_ZN5XrdCl4FileC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEb");
+    set_moninfo_once();
+    real(self, s, plugins);
+}
+
+void darshan_xrdcl_FileSystem_ctor(XrdCl::FileSystem *self,
+    const XrdCl::URL &url, bool plugins)
+{
+    static auto real = resolve_ctor<void (*)(XrdCl::FileSystem *,
+        const XrdCl::URL &, bool)>("_ZN5XrdCl10FileSystemC1ERKNS_3URLEb");
+    set_moninfo_once();
+    real(self, url, plugins);
+}

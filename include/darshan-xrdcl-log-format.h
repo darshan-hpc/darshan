@@ -8,11 +8,18 @@
 #define __DARSHAN_XRDCL_LOG_FORMAT_H
 
 /* current XRDCL log format version */
-#define DARSHAN_XRDCL_VER 1
+#define DARSHAN_XRDCL_VER 2
 
 #define XRDCL_COUNTERS \
     /* count of successful opens */\
     X(XRDCL_OPENS) \
+    /* subset of XRDCL_OPENS served by a different host:port than the URL\
+     * named (i.e. a redirector sent the client elsewhere) */\
+    X(XRDCL_REDIRECTED_OPENS) \
+    /* closes where XrdCl had moved the file to a different server since\
+     * the open (error recovery); some bytes then came from a server other\
+     * than the one in the record name */\
+    X(XRDCL_SERVER_CHANGES) \
     /* count of contiguous reads (Read + PgRead + ReadV) */\
     X(XRDCL_READS) \
     /* subset of XRDCL_READS that were PgRead */\
@@ -23,6 +30,9 @@
     X(XRDCL_VECTOR_READS) \
     /* total chunks over all VectorRead calls */\
     X(XRDCL_VECTOR_READ_SEGS) \
+    /* bytes read by VectorRead calls (a subset of XRDCL_BYTES_READ); the\
+     * server reports vector-read bytes separately */\
+    X(XRDCL_VECTOR_READ_BYTES) \
     /* count of contiguous writes (Write + PgWrite + WriteV) */\
     X(XRDCL_WRITES) \
     /* subset of XRDCL_WRITES that were PgWrite */\
@@ -152,7 +162,15 @@ enum darshan_xrdcl_f_indices
 #undef X
 
 /* file record structure for XrdCl files. A record is created and stored for
- * every distinct URL (query string stripped) opened through XrdCl::File.
+ * every distinct (data server, path) opened through XrdCl::File. The record
+ * name is the URL of the server that actually served the open, after any
+ * redirects (XrdCl's "LastURL"), with user info, query string and fragment
+ * removed: e.g. root://ds07.example.org:1094//store/f.root. A failed open
+ * is named after the URL the caller asked for.
+ *
+ * Keying on the serving server makes a record line up with what that
+ * server's own monitoring sees: one client session (identified by the
+ * MonInfo tag "darshan:<jobid>:<rank>:<start_time>") opening one path.
  */
 struct darshan_xrdcl_file
 {
