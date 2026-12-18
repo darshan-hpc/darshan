@@ -334,9 +334,11 @@ parse_log "$WORK/log-tag" > "$WORK/tag.parsed" || bad "no log"
 JOBID=$(awk '/^# jobid:/ {print $3}' "$WORK/tag.parsed")
 START=$(awk '/^# start_time:/ {print $3}' "$WORK/tag.parsed")
 TAG=$(sed -n 's/^darshan-xrdcl: MonInfo=\([^ ]*\) (set)$/\1/p' "$WORK/tag.out")
-if [ -n "$TAG" ] && [ "$TAG" = "darshan:$JOBID:0:$START" ]; then
-    ok "MonInfo tag $TAG matches the log header"
-else bad "MonInfo tag '${TAG}' vs header darshan:$JOBID:0:$START"; fi
+# darshan:<jobid>:<rank>:<sec>.<nsec>, where <sec> is start_time or one less
+if [[ "$TAG" =~ ^darshan:${JOBID}:0:([0-9]+)\.[0-9]{9}$ ]] &&
+   [ $(( START - BASH_REMATCH[1] )) -ge 0 ] && [ $(( START - BASH_REMATCH[1] )) -le 1 ]; then
+    ok "MonInfo tag $TAG matches the log header (jobid $JOBID, start $START)"
+else bad "MonInfo tag '${TAG}' vs header jobid $JOBID start $START"; fi
 XRD_MONINFO=mine DARSHAN_XRDCL_DEBUG=1 run_darshan "$WORK/log-tag2" "$HERE/simple_client" "$URL" \
     > "$WORK/tag2.out" 2>&1 || bad "simple_client failed"
 if grep -q 'MonInfo already set to "mine"' "$WORK/tag2.out"; then

@@ -29,9 +29,13 @@ enum darshan_xrdcl_op {
 double darshan_xrdcl_wtime(void);
 
 /* Write this process's XRootD monitoring tag into buf:
- *   darshan:<jobid>:<rank>:<job start, unix seconds>
- * jobid and start time are the values in the log header (under MPI the
- * header's start time is the minimum over ranks, so match it loosely).
+ *   darshan:<jobid>:<rank>:<sec>.<nsec>
+ * jobid is the log header's. <sec>.<nsec> is the wall-clock time zero of
+ * this process's relative timestamps (what darshan_core_wtime() measures
+ * from), so a server can record times on the same scale. It precedes the
+ * header's start_time by a few milliseconds, so its <sec> equals start_time
+ * or start_time - 1 (under MPI the header's start_time is the minimum over
+ * ranks, so match it loosely).
  * The wrappers hand it to XrdCl as "MonInfo" so that it reaches the server's
  * monitoring stream (the "&y=" field of the user login record). The server's
  * monitoring identity replaces the client pid with a server session id, so

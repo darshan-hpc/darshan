@@ -100,6 +100,8 @@ double darshan_xrdcl_wtime(void)
 int darshan_xrdcl_moninfo_tag(char *buf, size_t len)
 {
     int64_t jobid, start;
+    long long zero_sec, zero_nsec;
+    double zero;
     int rank, n;
 
     if(darshan_core_disabled_instrumentation())
@@ -117,8 +119,15 @@ int darshan_xrdcl_moninfo_tag(char *buf, size_t len)
     if(darshan_core_get_job_ident(&jobid, &start) != 0)
         return -1;
 
-    n = snprintf(buf, len, "darshan:%lld:%d:%lld", (long long)jobid, rank,
-                 (long long)start);
+    /* time zero of this log's relative timestamps (darshan_core_wtime() is
+     * measured from it); a few ms before the header's start_time */
+    zero = darshan_core_wtime_absolute() - darshan_core_wtime();
+    zero_sec = (long long)zero;
+    zero_nsec = (long long)((zero - (double)zero_sec) * 1e9);
+    if(zero_nsec > 999999999) zero_nsec = 999999999;
+
+    n = snprintf(buf, len, "darshan:%lld:%d:%lld.%09lld", (long long)jobid,
+                 rank, zero_sec, zero_nsec);
     return (n > 0 && (size_t)n < len) ? 0 : -1;
 }
 
